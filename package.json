@@ -1,13 +1,31 @@
 {
   "name": "lost-and-found-board",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Tailwind build for the lost & found board (no client framework).",
+  "description": "Lost & found board with an indexed search, on Next.js + TypeScript.",
   "scripts": {
-    "css": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
-    "watch": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "seed": "bun scripts/seed.ts",
+    "check:snapshot": "bun scripts/check-snapshot.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

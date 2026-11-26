@@ -1,0 +1,30 @@
+import { SearchEngine, toPayload } from "@/lib/dsa/engine";
+import { MIN_QUERY_CHARS } from "@/lib/dsa/tokenize";
+import type { Filters } from "@/lib/dsa/types";
+import { errorResponse, json } from "@/lib/http";
+import { readBoard } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const params = new URL(request.url).searchParams;
+    const query = params.get("q") ?? "";
+    if (query.trim() && [...query.trim()].length < MIN_QUERY_CHARS) {
+      return json({ error: "a query needs at least 2 characters before either path runs" }, 400);
+    }
+
+    const filters: Filters = {
+      category: params.get("category") || null,
+      status: params.get("status") || null,
+      dateFrom: params.get("from") || null,
+      dateTo: params.get("to") || null,
+    };
+
+    const { items, board } = await readBoard();
+    const payload = toPayload(new SearchEngine(items).search(query, filters));
+    return json({ ...payload, store: board });
+  } catch (error) {
+    return errorResponse(error);
+  }
+}

@@ -1,0 +1,111 @@
+/**
+ * The committed 500 rows, shipped inside the function.
+ *
+ * Two uses, one module: `STORE=snapshot` is the deliberate offline demo
+ * (writes live in memory and die with the process, which the badge says out
+ * loud), and read-only is the degraded mode `readBoard` falls back to when the
+ * database is unreachable — there, a write is refused rather than invented,
+ * because the real database may already hold it.
+ */
+
+import rawSnapshot from "../../data/snapshot.json";
+import { fromRow, type Item, type ItemRow } from "../dsa/types";
+import { applyCleanFields, fieldsOf, validateNew, validatePatch } from "../validate";
+import { StoreError } from "./types";
+
+type SnapshotPayload = {
+  seed_version: string;
+  generator?: string;
+  seed?: number;
+  count: number;
+  sha256: string;
+  rows: ItemRow[];
+};
+
+const payload = rawSnapshot as unknown as SnapshotPayload;
+
+if (payload.count !== payload.rows.length) {
+  throw new Error("snapshot count does not match its rows");
+}
+
+export const SNAPSHOT_META = {
+  seed_version: payload.seed_version,
+  count: payload.count,
+  sha256: payload.sha256,
+};
+
+export function snapshotRows(): ItemRow[] {
+  return payload.rows;
+}
+
+export function snapshotItems(): Item[] {
+  return payload.rows.map((row) => fromRow(row));
+}
+
+// -- the offline demo's writable copy --------------------------------------
+let memory: Map<number, Item> | null = null;
+let nextId = 1;
+
+function ensureMemory(): Map<number, Item> {
+  if (memory) return memory;
+  const map = new Map<number, Item>();
+  for (const item of snapshotItems()) map.set(item.id, item);
+  memory = map;
+  nextId = (map.size ? Math.max(...map.keys()) : 0) + 1;
+  return map;
+}
+
+export function memoryList(): Item[] {
+  return [...ensureMemory().values()].sort((left, right) => left.id - right.id);
+}
+
+export function memoryGet(itemId: number): Item | undefined {
+  return ensureMemory().get(itemId);
+}
+
+export function memorySize(): number {
+  return ensureMemory().size;
+}
+
+export function memoryInsert(item: Item): Item {
+  if (!item.ownerToken) throw new StoreError("validation", "owner_token is required");
+  const clean = validateNew(fieldsOf(item));
+  const map = ensureMemory();
+  const itemId = nextId;
+  nextId += 1;
+  const created = applyCleanFields({ ...item, id: itemId, tokens: [], isSample: false }, clean);
+  map.set(itemId, created);
+  return created;
+}
+
+export function memoryUpdate(itemId: number, changes: unknown, ownerToken: string): Item {
+  const map = ensureMemory();
+  const item = map.get(itemId);
+  if (!item) throw new StoreError("not_found", `item ${itemId} does not exist`);
+  if (!ownerToken || ownerToken !== item.ownerToken) {
+    throw new StoreError("not_owner", "owner token does not match this item");
+  }
+  const clean = validatePatch(changes);
+  if (Object.keys(clean).length === 0) return item;
+  const updated = applyCleanFields(item, clean);
+  map.set(itemId, updated);
+  return updated;
+}
+
+export function memoryDelete(itemId: number, ownerToken: string): Item {
+  const map = ensureMemory();
+  const item = map.get(itemId);
+  if (!item) throw new StoreError("not_found", `item ${itemId} does not exist`);
+  if (!ownerToken || ownerToken !== item.ownerToken) {
+    throw new StoreError("not_owner", "owner token does not match this item");
+  }
+  map.delete(itemId);
+  return item;
+}
+
+export function memoryClearSamples(): number {
+  const map = ensureMemory();
+  const doomed = [...map.values()].filter((item) => item.isSample).map((item) => item.id);
+  for (const itemId of doomed) map.delete(itemId);
+  return doomed.length;
+}

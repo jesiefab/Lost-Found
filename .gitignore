@@ -6,6 +6,10 @@ venv/
 .env.local
 node_modules/
 .vercel/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.build.log
 .cloud-attachments/
 .freebuff/
 .DS_Store
