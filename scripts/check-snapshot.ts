@@ -22,7 +22,6 @@ const SNAPSHOT = join(process.cwd(), "data", "snapshot.json");
 
 type SnapshotPayload = {
   seed_version: string;
-  generator?: string;
   seed?: number;
   count: number;
   sha256: string;

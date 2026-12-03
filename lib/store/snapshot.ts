@@ -15,7 +15,6 @@ import { StoreError } from "./types";
 
 type SnapshotPayload = {
   seed_version: string;
-  generator?: string;
   seed?: number;
   count: number;
   sha256: string;
