@@ -14,3 +14,6 @@ next-env.d.ts
 .freebuff/
 .DS_Store
 Thumbs.db
+.dev.log
+.dev-db.log
+.typecheck.log
