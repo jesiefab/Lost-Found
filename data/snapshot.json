@@ -1,6 +1,6 @@
 {
   "seed_version": "lost-found-seed-v1",
-  "generator": "scripts/seed.py",
+  "generator": "committed fixture",
   "seed": 20261123,
   "count": 500,
   "sha256": "238c6e8cc516cf584991a946e1742d287c0ec237c955cc7f38a190fbbd6d5fbc",

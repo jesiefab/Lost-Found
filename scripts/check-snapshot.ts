@@ -29,7 +29,8 @@ type SnapshotPayload = {
   rows: ItemRow[];
 };
 
-/** Python's json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False). */
+/** Canonical JSON: sorted keys, no whitespace, non-ASCII kept as-is — the
+ * serialization the committed digest was produced with. */
 function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (value && typeof value === "object") {

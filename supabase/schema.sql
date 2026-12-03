@@ -2,7 +2,7 @@
 -- Run once in the Supabase SQL editor (project → SQL → New query).
 --
 -- RLS is enabled with NO policies on purpose: the anon key can read nothing.
--- Every read and write goes through the Flask function, which holds the
+-- Every read and write goes through the Next.js route handlers, which hold the
 -- service role key in Vercel's environment variables only.
 
 create table if not exists items (
@@ -26,7 +26,7 @@ alter table items enable row level security;  -- and no policies: anon does noth
 create index if not exists items_date_idx on items (date_iso desc);
 create index if not exists items_sample_idx on items (is_sample);
 
--- After `python scripts/seed.py --push` (which inserts explicit ids, so the
+-- After `bun run seed` (which inserts explicit ids, so the
 -- snapshot and the table share them), move the sequence past the seed:
 --
 --   select setval(pg_get_serial_sequence('items', 'id'), (select max(id) from items));

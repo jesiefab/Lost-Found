@@ -43,12 +43,23 @@ bun install
 bun run dev        # http://127.0.0.1:3000
 bun run build      # production build + type check
 bun run typecheck
+bun run seed       # push the committed fixture into Supabase as sample rows
 bun run check:snapshot   # verifies data/snapshot.json and prints its index properties
 ```
 
 `STORE=snapshot bun run dev` runs the offline demo: no network calls, rows served from the committed `data/snapshot.json`, writes kept in memory and lost on restart.
 
-The app reads the board from Supabase and falls back to the committed 500-row snapshot, per request, when the database does not answer. The source badge says which one answered.
+The app reads the board from Supabase and falls back to the committed 500-row snapshot, per request, when the database does not answer. The source badge says which one answered. Reads degrade; writes do not — while the fallback is in play a write is refused with `outcome_unknown`, because the database may already hold it.
+
+## Configuration
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `SUPABASE_URL` | the app, `bun run seed` | PostgREST endpoint |
+| `SUPABASE_SECRET_KEY` | the app, `bun run seed` | server-side key only; the older `SUPABASE_SERVICE_ROLE_KEY` is accepted too |
+| `STORE=snapshot` | the app | run entirely from the committed fixture, no network calls |
+
+These live in `.env`, which `bun` reads and git ignores — never in the browser. Create the table once by running `supabase/schema.sql` in the Supabase SQL editor: it turns on RLS with no policies, so the anon key reaches nothing and only the server key sees the rows. `bun run seed` copies the fixture in with its ids intact; the setval statement its output prints moves the sequence past them.
 
 ## Stack
 
