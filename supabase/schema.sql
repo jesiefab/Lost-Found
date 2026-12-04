@@ -26,6 +26,13 @@ alter table items enable row level security;  -- and no policies: anon does noth
 create index if not exists items_date_idx on items (date_iso desc);
 create index if not exists items_sample_idx on items (is_sample);
 
+-- A table created here is owned by postgres and does not pick up the API
+-- roles' default grants, so the service role needs them spelled out: without
+-- this the route handlers get 42501 "permission denied for table items".
+-- RLS no policies still keeps the anon key out.
+grant usage, select on all sequences in schema public to service_role;
+grant select, insert, update, delete on table public.items to service_role;
+
 -- After `bun run seed` (which inserts explicit ids, so the
 -- snapshot and the table share them), move the sequence past the seed:
 --
