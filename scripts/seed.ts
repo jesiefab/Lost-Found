@@ -15,6 +15,8 @@ import { join } from "node:path";
 
 const SNAPSHOT = join(process.cwd(), "data", "snapshot.json");
 const CHUNK = 100;
+const MANUAL_SETVAL =
+  "  or run it by hand: select setval(pg_get_serial_sequence('items', 'id'), coalesce((select max(id) from items), 0) + 1, false);"
 
 type Row = Record<string, unknown> & { id: number };
 
@@ -85,10 +87,57 @@ async function main(): Promise<number> {
     }
   }
 
+  const next = await setSequence(url, key);
+  if (next === null) return 1;
+
   console.log();
-  console.log("Move the sequence past the seed, once, in the Supabase SQL editor:");
-  console.log("  select setval(pg_get_serial_sequence('items', 'id'), (select max(id) from items));");
+  console.log(`id sequence resumes at ${next} — the next report gets that id.`);
   return 0;
+}
+
+/**
+ * The fixture is written with its own ids, which leaves items_id_seq at 1: the
+ * browser's next insert would ask for id 1 and collide with row 1 (23505).
+ * PostgREST cannot run setval, so schema.sql wraps it in a function and this
+ * calls it through /rest/v1/rpc — after every run, present rows or not, because
+ * a project can get the table right and the sequence wrong.
+ */
+async function setSequence(url: string, key: string): Promise<number | null> {
+  const headers = {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+    "Content-Type": "application/json",
+  };
+
+  let response: Response;
+  try {
+    response = await fetch(`${url}/rest/v1/rpc/set_items_sequence`, {
+      method: "POST",
+      headers,
+      body: "{}",
+    });
+  } catch (error) {
+    console.error(`could not reach the sequence helper: ${(error as Error).message}`);
+    console.error(MANUAL_SETVAL);
+    return null;
+  }
+
+  const text = (await response.text()).trim();
+  if (!response.ok) {
+    console.error(`could not move the id sequence: HTTP ${response.status} ${text}`);
+    if (response.status === 404) {
+      console.error("  re-run supabase/schema.sql: this project has no set_items_sequence() yet.");
+    }
+    console.error(MANUAL_SETVAL);
+    return null;
+  }
+
+  const next = Number(text);
+  if (!Number.isInteger(next)) {
+    console.error(`the sequence helper answered something unexpected: ${text}`);
+    return null;
+  }
+  return next;
 }
 
 process.exit(await main());

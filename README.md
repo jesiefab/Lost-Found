@@ -59,7 +59,7 @@ The app reads the board from Supabase and falls back to the committed 500-row sn
 | `SUPABASE_SECRET_KEY` | the app, `bun run seed` | server-side key only; the older `SUPABASE_SERVICE_ROLE_KEY` is accepted too |
 | `STORE=snapshot` | the app | run entirely from the committed fixture, no network calls |
 
-These live in `.env`, which `bun` reads and git ignores — never in the browser. Create the table once by running `supabase/schema.sql` in the Supabase SQL editor: it turns on RLS with no policies, so the anon key reaches nothing and only the server key sees the rows. `bun run seed` copies the fixture in with its ids intact; the setval statement its output prints moves the sequence past them.
+These live in `.env`, which `bun` reads and git ignores — never in the browser. Create the table once by running `supabase/schema.sql` in the Supabase SQL editor: it turns on RLS with no policies, so the anon key reaches nothing and only the server key sees the rows. `bun run seed` copies the fixture in with its ids intact, then moves the id sequence past them through the `set_items_sequence()` helper `schema.sql` defines — so the next report from the browser gets a free id instead of colliding with row 1.
 
 ## Stack
 

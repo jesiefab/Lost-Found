@@ -33,9 +33,26 @@ create index if not exists items_sample_idx on items (is_sample);
 grant usage, select on all sequences in schema public to service_role;
 grant select, insert, update, delete on table public.items to service_role;
 
--- After `bun run seed` (which inserts explicit ids, so the
--- snapshot and the table share them), move the sequence past the seed:
+-- PostgREST exposes tables and functions, never raw statements, so setval
+-- needs a wrapper to be reachable from `bun run seed`: that script writes the
+-- fixture with its own ids, which leaves items_id_seq at 1 and makes the
+-- browser's next insert collide with row 1 (23505). The seed calls this
+-- through /rest/v1/rpc/set_items_sequence once its rows are in.
 --
---   select setval(pg_get_serial_sequence('items', 'id'), (select max(id) from items));
---
--- Without that line the next insert from the browser would collide with id 1.
+-- SECURITY DEFINER because only the table's owner may call setval; execute is
+-- then granted to the service role alone, like the table.
+create or replace function public.set_items_sequence()
+returns bigint
+language sql
+security definer
+set search_path = public
+as $$
+  select setval(
+    pg_get_serial_sequence('public.items', 'id'),
+    coalesce(max(id), 0) + 1,
+    false
+  ) from public.items;
+$$;
+
+revoke all on function public.set_items_sequence() from public, anon, authenticated;
+grant execute on function public.set_items_sequence() to service_role;
