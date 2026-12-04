@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import NotificationBell from "@/components/NotificationBell";
+import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
 
@@ -67,6 +68,7 @@ export default function ItemDetailPage() {
   const [draft, setDraft] = useState("");
   const [posting, setPosting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
@@ -157,6 +159,25 @@ export default function ItemDetailPage() {
     }
   }
 
+  async function submitEdit(values: EditValues) {
+    try {
+      await api(`/api/items/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(values),
+      });
+      showToast("Item updated");
+      setEditOpen(false);
+      void loadItem();
+    } catch (error) {
+      if ((error as Error).message.includes("401") || (error as Error).message.toLowerCase().includes("sign in")) {
+        showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
+      } else {
+        showToast((error as Error).message, "error");
+      }
+      throw error;
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -223,6 +244,15 @@ export default function ItemDetailPage() {
             <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
               {item.status} · #{item.id}
             </span>
+            {item.mine && (
+              <button
+                type="button"
+                onClick={() => setEditOpen(true)}
+                className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-700"
+              >
+                Update
+              </button>
+            )}
           </div>
 
           <p className="mt-1 text-xs text-slate-500">
@@ -321,6 +351,13 @@ export default function ItemDetailPage() {
           )}
         </section>
       </main>
+
+      <EditItemDialog
+        open={editOpen}
+        item={item}
+        onClose={() => setEditOpen(false)}
+        onSubmit={submitEdit}
+      />
 
       {toast && (
         <div
