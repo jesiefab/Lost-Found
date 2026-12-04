@@ -8,7 +8,7 @@
 
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus } from "../dsa/types";
+import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus, type Notification, type NotificationType } from "../dsa/types";
 import { fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
@@ -300,6 +300,121 @@ export async function deleteComment(
   }
   try {
     await run(prisma.comment.delete({ where: { id: BigInt(commentId) } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function claimItem(itemId: number): Promise<Item> {
+  try {
+    const updated = await run(
+      prisma.item.update({ where: { id: BigInt(itemId) }, data: { status: "claimed" } }),
+    );
+    return prismaToItem(updated);
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function listNotifications(recipientToken: string): Promise<Notification[]> {
+  try {
+    const rows = await run(
+      prisma.notification.findMany({
+        where: { recipientToken },
+        orderBy: { createdAt: "desc" },
+        take: 50,
+      }),
+    );
+    return rows.map((row) => ({
+      id: Number(row.id),
+      recipientToken: row.recipientToken,
+      type: row.type as NotificationType,
+      itemId: Number(row.itemId),
+      actorToken: row.actorToken,
+      actorName: row.actorName,
+      message: row.message,
+      read: row.read,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function countUnreadNotifications(recipientToken: string): Promise<number> {
+  try {
+    return await run(prisma.notification.count({ where: { recipientToken, read: false } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function insertNotification(input: {
+  recipientToken: string;
+  type: NotificationType;
+  itemId: number;
+  actorToken: string;
+  actorName: string;
+  message: string;
+}): Promise<Notification> {
+  try {
+    const created = await run(
+      prisma.notification.create({
+        data: {
+          recipientToken: input.recipientToken,
+          type: input.type,
+          itemId: BigInt(input.itemId),
+          actorToken: input.actorToken,
+          actorName: input.actorName,
+          message: input.message,
+        },
+      }),
+    );
+    return {
+      id: Number(created.id),
+      recipientToken: created.recipientToken,
+      type: created.type as NotificationType,
+      itemId: Number(created.itemId),
+      actorToken: created.actorToken,
+      actorName: created.actorName,
+      message: created.message,
+      read: created.read,
+      createdAt: created.createdAt.toISOString(),
+    };
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function markNotificationRead(id: number, recipientToken: string): Promise<void> {
+  try {
+    await run(
+      prisma.notification.updateMany({
+        where: { id: BigInt(id), recipientToken },
+        data: { read: true },
+      }),
+    );
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function markAllNotificationsRead(recipientToken: string): Promise<void> {
+  try {
+    await run(
+      prisma.notification.updateMany({
+        where: { recipientToken, read: false },
+        data: { read: true },
+      }),
+    );
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function deleteNotificationsForItem(itemId: number): Promise<void> {
+  try {
+    await run(prisma.notification.deleteMany({ where: { itemId: BigInt(itemId) } }));
   } catch (error) {
     throw toStoreError(error);
   }

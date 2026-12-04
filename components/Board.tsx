@@ -6,6 +6,7 @@ import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
+import NotificationBell from "./NotificationBell";
 import AuthButton from "./AuthButton";
 import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
@@ -220,6 +221,24 @@ export default function Board() {
     [runSearch, showToast],
   );
 
+  const claimItemHandler = useCallback(
+    async (item: PublicItem) => {
+      try {
+        await api(`/api/items/${item.id}/claim`, { method: "POST" });
+        showToast(`#${item.id} marked claimed`);
+        void runSearch();
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
+          void signInWithGoogle();
+          return;
+        }
+        showToast((error as Error).message, "error");
+      }
+    },
+    [runSearch, showToast],
+  );
+
   const removeItem = useCallback(
     async (item: PublicItem) => {
       if (!window.confirm(`Delete #${item.id} “${item.title}”?`)) return;
@@ -309,6 +328,7 @@ export default function Board() {
           </button>
           {signedIn ? (
             <>
+              <NotificationBell signedIn={signedIn} />
               <a
                 href="/my-reports"
                 className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
@@ -392,6 +412,7 @@ export default function Board() {
             payload={payload}
             loading={loading}
             onStatus={markStatus}
+            onClaim={claimItemHandler}
             onDelete={removeItem}
           />
         </section>

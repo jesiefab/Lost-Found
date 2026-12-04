@@ -9,7 +9,7 @@
  */
 
 import rawSnapshot from "../../data/snapshot.json";
-import { fromRow, type Comment, type Item, type ItemRow } from "../dsa/types";
+import { fromRow, type Comment, type Item, type ItemRow, type Notification, type NotificationType } from "../dsa/types";
 import { applyCleanFields, fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
@@ -99,7 +99,71 @@ export function memoryDelete(itemId: number, ownerToken: string): Item {
     throw new StoreError("not_owner", "owner token does not match this item");
   }
   map.delete(itemId);
+  memoryDeleteNotificationsForItem(itemId);
   return item;
+}
+
+export function memoryClaimItem(itemId: number): Item {
+  const map = ensureMemory();
+  const item = map.get(itemId);
+  if (!item) throw new StoreError("not_found", `item ${itemId} does not exist`);
+  const updated = { ...item, status: "claimed" as Item["status"] };
+  map.set(itemId, updated);
+  return updated;
+}
+
+// -- notifications (in-memory, for the offline demo / degraded reads) ------
+let notificationMemory: Notification[] = [];
+let nextNotificationId = 1;
+
+export function memoryListNotifications(recipientToken: string): Notification[] {
+  return notificationMemory
+    .filter((n) => n.recipientToken === recipientToken)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 50);
+}
+
+export function memoryCountUnreadNotifications(recipientToken: string): number {
+  return notificationMemory.filter((n) => n.recipientToken === recipientToken && !n.read).length;
+}
+
+export function memoryInsertNotification(input: {
+  recipientToken: string;
+  type: NotificationType;
+  itemId: number;
+  actorToken: string;
+  actorName: string;
+  message: string;
+}): Notification {
+  const created: Notification = {
+    id: nextNotificationId++,
+    recipientToken: input.recipientToken,
+    type: input.type,
+    itemId: input.itemId,
+    actorToken: input.actorToken,
+    actorName: input.actorName,
+    message: input.message,
+    read: false,
+    createdAt: new Date().toISOString(),
+  };
+  notificationMemory = [created, ...notificationMemory];
+  return created;
+}
+
+export function memoryMarkNotificationRead(id: number, recipientToken: string): void {
+  notificationMemory = notificationMemory.map((n) =>
+    n.id === id && n.recipientToken === recipientToken ? { ...n, read: true } : n,
+  );
+}
+
+export function memoryMarkAllNotificationsRead(recipientToken: string): void {
+  notificationMemory = notificationMemory.map((n) =>
+    n.recipientToken === recipientToken ? { ...n, read: true } : n,
+  );
+}
+
+export function memoryDeleteNotificationsForItem(itemId: number): void {
+  notificationMemory = notificationMemory.filter((n) => n.itemId !== itemId);
 }
 
 export function memoryClearSamples(): number {

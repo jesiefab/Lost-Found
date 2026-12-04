@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { errorResponse, itemId, json, readJson } from "@/lib/http";
-import { getItem, insertComment, listComments } from "@/lib/store";
+import { getItem, insertComment, insertNotification, listComments } from "@/lib/store";
 import { StoreError } from "@/lib/store/types";
 import { validateCommentBody } from "@/lib/validate";
 
@@ -56,6 +56,22 @@ export async function POST(request: Request, { params }: Context): Promise<Respo
       authorToken: userId,
       authorName: session.user?.name ?? session.user?.email ?? userId,
     });
+
+    if (item.ownerToken && item.ownerToken !== userId) {
+      try {
+        await insertNotification({
+          recipientToken: item.ownerToken,
+          type: "comment",
+          itemId: targetId,
+          actorToken: userId,
+          actorName: session.user?.name ?? session.user?.email ?? userId,
+          message: `${session.user?.name ?? session.user?.email ?? "Someone"} commented on your report #${targetId} “${item.title}”`,
+        });
+      } catch {
+        // notification failure must not fail the comment
+      }
+    }
+
     return json(
       {
         comment: {

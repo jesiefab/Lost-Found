@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import NotificationBell from "@/components/NotificationBell";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
 
@@ -187,6 +188,7 @@ export default function ItemDetailPage() {
           </Link>
           <h1 className="text-sm font-medium text-slate-500">Report #{item.id}</h1>
           <span className="ml-auto" />
+          <NotificationBell signedIn={signedIn} />
           {signedIn ? (
             <button
               type="button"

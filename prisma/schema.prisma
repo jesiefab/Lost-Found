@@ -27,7 +27,8 @@ model Item {
 
 
 
-  comments Comment[]
+  comments       Comment[]
+  notifications  Notification[]
 
   @@map("items")
   @@index([dateIso(sort: Desc)], map: "items_date_idx")
@@ -45,4 +46,21 @@ model Comment {
 
   @@map("comments")
   @@index([itemId], map: "comments_item_idx")
+}
+
+model Notification {
+  id             BigInt   @id @default(autoincrement())
+  recipientToken String   @map("recipient_token")
+  type           String
+  itemId         BigInt   @map("item_id")
+  item           Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  actorToken     String   @map("actor_token")
+  actorName      String   @map("actor_name")
+  message        String
+  read           Boolean  @default(false)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("notifications")
+  @@index([recipientToken, read], map: "notifications_recipient_read_idx")
+  @@index([recipientToken, createdAt(sort: Desc)], map: "notifications_recipient_created_idx")
 }

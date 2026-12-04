@@ -8,6 +8,7 @@ type Props = {
   payload: SearchPayload | null;
   loading: boolean;
   onStatus: (item: PublicItem, status: ItemStatus) => void;
+  onClaim: (item: PublicItem) => void;
   onDelete: (item: PublicItem) => void;
 };
 
@@ -38,10 +39,12 @@ function Action({
 function Card({
   item,
   onStatus,
+  onClaim,
   onDelete,
 }: {
   item: PublicItem;
   onStatus: Props["onStatus"];
+  onClaim: Props["onClaim"];
   onDelete: Props["onDelete"];
 }) {
   return (
@@ -89,7 +92,7 @@ function Card({
 
       <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
         {!item.mine && (
-          <Action label="I think this is mine" onClick={() => onStatus(item, "claimed")} />
+          <Action label="I think this is mine" onClick={() => onClaim(item)} />
         )}
         {item.mine && (
           <>
@@ -102,7 +105,7 @@ function Card({
   );
 }
 
-export default function ResultsList({ payload, loading, onStatus, onDelete }: Props) {
+export default function ResultsList({ payload, loading, onStatus, onClaim, onDelete }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -158,7 +161,7 @@ export default function ResultsList({ payload, loading, onStatus, onDelete }: Pr
         )}
 
         {shown.map((item) => (
-          <Card key={item.id} item={item} onStatus={onStatus} onDelete={onDelete} />
+          <Card key={item.id} item={item} onStatus={onStatus} onClaim={onClaim} onDelete={onDelete} />
         ))}
 
         {hasMore && (

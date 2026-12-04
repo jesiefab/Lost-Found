@@ -57,6 +57,22 @@ export type Comment = {
   createdAt: string;
 };
 
+export type NotificationType = "claim" | "comment";
+
+export type Notification = {
+  id: number;
+  recipientToken: string;
+  type: NotificationType;
+  itemId: number;
+  actorToken: string;
+  actorName: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+};
+
+export type PublicNotification = Omit<Notification, "recipientToken">;
+
 export type Filters = {
   category?: string | null;
   status?: string | null;

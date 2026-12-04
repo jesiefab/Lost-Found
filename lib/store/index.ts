@@ -12,23 +12,37 @@
  * dropped.
  */
 
-import type { Comment, Item } from "../dsa/types";
+import type { Comment, Item, Notification, NotificationType } from "../dsa/types";
 import {
+  claimItem as prismaClaimItem,
   clearSamples as prismaClearSamples,
+  countUnreadNotifications as prismaCountUnreadNotifications,
   deleteComment as prismaDeleteComment,
   deleteItem as prismaDelete,
+  deleteNotificationsForItem as prismaDeleteNotificationsForItem,
   getItem as prismaGetItem,
   insertComment as prismaInsertComment,
   insertItem as prismaInsert,
+  insertNotification as prismaInsertNotification,
   listComments as prismaListComments,
   listItems,
+  listNotifications as prismaListNotifications,
+  markAllNotificationsRead as prismaMarkAllNotificationsRead,
+  markNotificationRead as prismaMarkNotificationRead,
   updateItem as prismaUpdate,
 } from "./prisma";
 import {
   SNAPSHOT_META,
+  memoryClaimItem,
   memoryClearSamples,
+  memoryCountUnreadNotifications,
   memoryDelete,
   memoryDeleteComment,
+  memoryDeleteNotificationsForItem,
+  memoryInsertNotification,
+  memoryListNotifications,
+  memoryMarkAllNotificationsRead,
+  memoryMarkNotificationRead,
   memoryGet,
   memoryInsert,
   memoryInsertComment,
@@ -124,9 +138,15 @@ export async function updateRow(
 }
 
 export async function deleteRow(itemId: number, ownerToken: string): Promise<Item> {
-  if (snapshotMode()) return memoryDelete(itemId, ownerToken);
+  if (snapshotMode()) {
+    const item = memoryDelete(itemId, ownerToken);
+    memoryDeleteNotificationsForItem(itemId);
+    return item;
+  }
   try {
-    return await prismaDelete(itemId, ownerToken);
+    const item = await prismaDelete(itemId, ownerToken);
+    await prismaDeleteNotificationsForItem(itemId).catch(() => undefined);
+    return item;
   } catch (error) {
     return refuseWrite(error);
   }
@@ -183,6 +203,98 @@ export async function deleteComment(
     await prismaDeleteComment(itemId, commentId, requesterToken);
   } catch (error) {
     refuseWrite(error);
+  }
+}
+
+export async function claimItem(itemId: number): Promise<Item> {
+  if (snapshotMode()) return memoryClaimItem(itemId);
+  try {
+    return await prismaClaimItem(itemId);
+  } catch (error) {
+    return refuseWrite(error) as never;
+  }
+}
+
+export async function listNotifications(recipientToken: string): Promise<Notification[]> {
+  if (snapshotMode()) return memoryListNotifications(recipientToken);
+  try {
+    return await prismaListNotifications(recipientToken);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryListNotifications(recipientToken);
+    }
+    throw error;
+  }
+}
+
+export async function countUnreadNotifications(recipientToken: string): Promise<number> {
+  if (snapshotMode()) return memoryCountUnreadNotifications(recipientToken);
+  try {
+    return await prismaCountUnreadNotifications(recipientToken);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryCountUnreadNotifications(recipientToken);
+    }
+    throw error;
+  }
+}
+
+export async function insertNotification(input: {
+  recipientToken: string;
+  type: NotificationType;
+  itemId: number;
+  actorToken: string;
+  actorName: string;
+  message: string;
+}): Promise<Notification> {
+  if (snapshotMode()) return memoryInsertNotification(input);
+  try {
+    return await prismaInsertNotification(input);
+  } catch (error) {
+    return refuseWrite(error) as never;
+  }
+}
+
+export async function markNotificationRead(id: number, recipientToken: string): Promise<void> {
+  if (snapshotMode()) {
+    memoryMarkNotificationRead(id, recipientToken);
+    return;
+  }
+  try {
+    await prismaMarkNotificationRead(id, recipientToken);
+  } catch (error) {
+    refuseWrite(error);
+  }
+}
+
+export async function markAllNotificationsRead(recipientToken: string): Promise<void> {
+  if (snapshotMode()) {
+    memoryMarkAllNotificationsRead(recipientToken);
+    return;
+  }
+  try {
+    await prismaMarkAllNotificationsRead(recipientToken);
+  } catch (error) {
+    refuseWrite(error);
+  }
+}
+
+export async function deleteNotificationsForItem(itemId: number): Promise<void> {
+  if (snapshotMode()) {
+    memoryDeleteNotificationsForItem(itemId);
+    return;
+  }
+  try {
+    await prismaDeleteNotificationsForItem(itemId);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      memoryDeleteNotificationsForItem(itemId);
+      return;
+    }
+    throw error;
   }
 }
 
