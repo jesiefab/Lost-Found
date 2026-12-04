@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 type Props = {
   query: string;
   onQuery: (value: string) => void;
@@ -11,15 +15,7 @@ type Props = {
   onTo: (value: string) => void;
 };
 
-const CHIPS = [
-  { value: "payong", label: "payong", warn: false },
-  { value: "payo", label: "payo", warn: false },
-  { value: "pa", label: "pa ⚠ worst case", warn: true },
-  { value: "carved handle", label: "carved handle", warn: false },
-  { value: "cellphone", label: "cellphone", warn: false },
-];
-
-const CATEGORIES = ["umbrella", "phone", "id", "bag", "paper", "other"];
+const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
 const STATUSES = ["open", "claimed", "returned"];
 
 export default function SearchBar({
@@ -34,78 +30,107 @@ export default function SearchBar({
   to,
   onTo,
 }: Props) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handler = (event: MouseEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [open]);
+
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="sr-only" htmlFor="search">
-          Search
-        </label>
-        <input
-          id="search"
-          type="search"
-          autoComplete="off"
-          placeholder="payong, carved handle, cellphone…"
-          className="field w-full max-w-md"
-          value={query}
-          onChange={(event) => onQuery(event.target.value)}
-        />
+    <div ref={containerRef} className="relative flex flex-wrap items-center gap-2">
+      <label className="sr-only" htmlFor="search">
+        Search
+      </label>
+      <input
+        id="search"
+        type="search"
+        autoComplete="off"
+        placeholder="payong, carved handle, cellphone…"
+        className="field w-full max-w-md"
+        value={query}
+        onChange={(event) => onQuery(event.target.value)}
+      />
 
-        <label className="sr-only" htmlFor="category">
-          Category
-        </label>
-        <select
-          id="category"
-          className="field"
-          value={category}
-          onChange={(event) => onCategory(event.target.value)}
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        className="field"
+        aria-expanded={open}
+        aria-controls="filters-panel"
+      >
+        Filters {open ? "▲" : "▼"}
+      </button>
+
+      {open && (
+        <div
+          id="filters-panel"
+          className="absolute left-0 top-full z-20 mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
         >
-          <option value="">any category</option>
-          {CATEGORIES.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
+          <label className="sr-only" htmlFor="category">
+            Category
+          </label>
+          <select
+            id="category"
+            className="field"
+            value={category}
+            onChange={(event) => onCategory(event.target.value)}
+          >
+            <option value="">any category</option>
+            {CATEGORIES.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
 
-        <label className="sr-only" htmlFor="status">
-          Status
-        </label>
-        <select
-          id="status"
-          className="field"
-          value={status}
-          onChange={(event) => onStatus(event.target.value)}
-        >
-          <option value="">any status</option>
-          {STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
+          <label className="sr-only" htmlFor="status">
+            Status
+          </label>
+          <select
+            id="status"
+            className="field"
+            value={status}
+            onChange={(event) => onStatus(event.target.value)}
+          >
+            <option value="">any status</option>
+            {STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
 
-        <label className="sr-only" htmlFor="from">
-          From date
-        </label>
-        <input
-          id="from"
-          type="date"
-          className="field"
-          value={from}
-          onChange={(event) => onFrom(event.target.value)}
-        />
+          <label className="sr-only" htmlFor="from">
+            From date
+          </label>
+          <input
+            id="from"
+            type="date"
+            className="field"
+            value={from}
+            onChange={(event) => onFrom(event.target.value)}
+          />
 
-        <label className="sr-only" htmlFor="to">
-          To date
-        </label>
-        <input
-          id="to"
-          type="date"
-          className="field"
-          value={to}
-          onChange={(event) => onTo(event.target.value)}
-        />
-      </div>
-    </>
+          <label className="sr-only" htmlFor="to">
+            To date
+          </label>
+          <input
+            id="to"
+            type="date"
+            className="field"
+            value={to}
+            onChange={(event) => onTo(event.target.value)}
+          />
+        </div>
+      )}
+    </div>
   );
 }
