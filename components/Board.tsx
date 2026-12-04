@@ -66,6 +66,21 @@ async function signInWithGoogle() {
   form.submit();
 }
 
+async function signOutWithGoogle() {
+  const csrfRes = await fetch("/api/auth/csrf");
+  const { csrfToken } = (await csrfRes.json()) as { csrfToken: string };
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = "/api/auth/signout";
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "csrfToken";
+  input.value = csrfToken;
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+}
+
 
 export default function Board() {
   const [query, setQuery] = useState("");
@@ -264,13 +279,22 @@ export default function Board() {
             Clear sample rows
           </button>
           {signedIn ? (
-            <button
-              type="button"
-              onClick={() => setReportOpen(true)}
-              className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
-            >
-              + Report
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setReportOpen(true)}
+                className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+              >
+                + Report
+              </button>
+              <button
+                type="button"
+                onClick={() => { void signOutWithGoogle(); }}
+                className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Sign out
+              </button>
+            </>
           ) : (
             <button
               type="button"
@@ -298,8 +322,6 @@ export default function Board() {
           onFrom={setFrom}
           to={to}
           onTo={setTo}
-          activeChip={activeChip}
-          onChip={pickChip}
         />
       </section>
 

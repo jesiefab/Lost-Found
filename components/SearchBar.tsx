@@ -9,8 +9,6 @@ type Props = {
   onFrom: (value: string) => void;
   to: string;
   onTo: (value: string) => void;
-  activeChip: string | null;
-  onChip: (value: string) => void;
 };
 
 const CHIPS = [
@@ -35,8 +33,6 @@ export default function SearchBar({
   onFrom,
   to,
   onTo,
-  activeChip,
-  onChip,
 }: Props) {
   return (
     <>
@@ -109,24 +105,6 @@ export default function SearchBar({
           value={to}
           onChange={(event) => onTo(event.target.value)}
         />
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        {CHIPS.map((chip) => (
-          <button
-            key={chip.value}
-            type="button"
-            title={chip.warn ? "worst case: matches most of the vocabulary" : undefined}
-            onClick={() => onChip(chip.value)}
-            className={
-              "chip" +
-              (chip.warn ? " chip-warn" : "") +
-              (activeChip === chip.value ? " chip-active" : "")
-            }
-          >
-            {chip.label}
-          </button>
-        ))}
       </div>
     </>
   );
