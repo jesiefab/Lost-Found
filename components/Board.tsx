@@ -99,6 +99,7 @@ export default function Board() {
   const [reportOpen, setReportOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [signedInUser, setSignedInUser] = useState("");
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const controller = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -184,6 +185,13 @@ export default function Board() {
   }, [runSearch]);
 
   useEffect(() => () => controller.current?.abort(), []);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const markStatus = useCallback(
     async (item: PublicItem, next: ItemStatus) => {
@@ -405,6 +413,17 @@ export default function Board() {
         >
           {toast.message}
         </div>
+      )}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+          className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-md hover:bg-slate-100"
+        >
+          ↑ Top
+        </button>
       )}
     </div>
   );
