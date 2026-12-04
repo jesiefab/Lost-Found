@@ -1,16 +1,30 @@
+import { auth } from "@/auth";
 import { toPublic } from "@/lib/dsa/types";
-import { errorResponse, itemId, json, ownerToken, readJson } from "@/lib/http";
+import { errorResponse, itemId, json, readJson } from "@/lib/http";
 import { currentBoard, deleteRow, updateRow } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };
 
+async function requireOwner(itemIdValue: number): Promise<{ userId: string } | Response> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  const email = session?.user?.email ?? "";
+  if (!userId || !email.toLowerCase().endsWith("@g.msuiit.edu.ph")) {
+    return json({ error: "sign in with a @g.msuiit.edu.ph Google account" }, 401);
+  }
+  return { userId };
+}
+
 export async function PATCH(request: Request, { params }: Context): Promise<Response> {
   try {
     const { id } = await params;
+    const targetId = itemId(id);
+    const owner = await requireOwner(targetId);
+    if (owner instanceof Response) return owner;
     const body = await readJson(request);
-    const updated = await updateRow(itemId(id), body, ownerToken(request));
+    const updated = await updateRow(targetId, body, owner.userId);
     return json({ item: toPublic(updated), store: currentBoard() });
   } catch (error) {
     return errorResponse(error);
@@ -20,7 +34,10 @@ export async function PATCH(request: Request, { params }: Context): Promise<Resp
 export async function DELETE(request: Request, { params }: Context): Promise<Response> {
   try {
     const { id } = await params;
-    const removed = await deleteRow(itemId(id), ownerToken(request));
+    const targetId = itemId(id);
+    const owner = await requireOwner(targetId);
+    if (owner instanceof Response) return owner;
+    const removed = await deleteRow(targetId, owner.userId);
     return json({ deleted: toPublic(removed), store: currentBoard() });
   } catch (error) {
     return errorResponse(error);

@@ -25,6 +25,8 @@ model Item {
   isSample    Boolean  @default(false) @map("is_sample")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
+
+
   @@map("items")
   @@index([dateIso(sort: Desc)], map: "items_date_idx")
   @@index([isSample], map: "items_sample_idx")

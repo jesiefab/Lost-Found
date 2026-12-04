@@ -6,10 +6,10 @@ import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
+import AuthButton from "./AuthButton";
 import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
-const OWNER_KEY = "lf-owner-token";
 const DEBOUNCE_MS = 250;
 
 type SearchResponse = SearchPayload & { store: StoreState };
@@ -51,23 +51,21 @@ async function api(path: string, options: RequestInit = {}): Promise<unknown> {
   return body;
 }
 
-function ownerToken(): string {
-  let token = localStorage.getItem(OWNER_KEY);
-  if (!token) {
-    token =
-      typeof crypto !== "undefined" && crypto.randomUUID
-        ? crypto.randomUUID()
-        : `t-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    localStorage.setItem(OWNER_KEY, token);
-  }
-  return token;
+async function signInWithGoogle() {
+  const csrfRes = await fetch("/api/auth/csrf");
+  const { csrfToken } = (await csrfRes.json()) as { csrfToken: string };
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = "/api/auth/signin/google";
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "csrfToken";
+  input.value = csrfToken;
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
 }
 
-// Seed rows are written with a predictable token (sample-001 …) so the demo can
-// exercise update and delete on them; they have no real owner.
-function tokenFor(item: PublicItem): string {
-  return item.is_sample ? `sample-${String(item.id).padStart(3, "0")}` : ownerToken();
-}
 
 export default function Board() {
   const [query, setQuery] = useState("");
@@ -83,7 +81,15 @@ export default function Board() {
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState<Toast | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const controller = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/session")
+      .then((r) => r.json())
+      .then((data: { user?: unknown } | null) => setSignedIn(Boolean(data?.user)))
+      .catch(() => setSignedIn(false));
+  }, []);
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
@@ -159,12 +165,16 @@ export default function Board() {
       try {
         await api(`/api/items/${item.id}`, {
           method: "PATCH",
-          headers: { "X-Owner-Token": tokenFor(item) },
           body: JSON.stringify({ status: next }),
         });
         showToast(`#${item.id} marked ${next}`);
         void runSearch();
       } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
+          void signInWithGoogle();
+          return;
+        }
         const unknown = error instanceof ApiError && Boolean(error.body.outcome_unknown);
         showToast(
           unknown
@@ -183,11 +193,15 @@ export default function Board() {
       try {
         await api(`/api/items/${item.id}`, {
           method: "DELETE",
-          headers: { "X-Owner-Token": tokenFor(item) },
         });
         showToast(`#${item.id} deleted`);
         void runSearch();
       } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
+          void signInWithGoogle();
+          return;
+        }
         showToast((error as Error).message, "error");
       }
     },
@@ -207,14 +221,22 @@ export default function Board() {
 
   const submitReport = useCallback(
     async (values: ReportValues) => {
-      const created = (await api("/api/items", {
-        method: "POST",
-        headers: { "X-Owner-Token": ownerToken() },
-        body: JSON.stringify(values),
-      })) as { item: { id: number } };
-      setReportOpen(false);
-      showToast(`Reported #${created.item.id}`);
-      void runSearch();
+      try {
+        const created = (await api("/api/items", {
+          method: "POST",
+          body: JSON.stringify(values),
+        })) as { item: { id: number } };
+        setReportOpen(false);
+        showToast(`Reported #${created.item.id}`);
+        void runSearch();
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          showToast("Sign in with a @g.msuiit.edu.ph Google account to report an item", "error");
+          void signInWithGoogle();
+          return;
+        }
+        throw error;
+      }
     },
     [runSearch, showToast],
   );
@@ -241,13 +263,23 @@ export default function Board() {
           >
             Clear sample rows
           </button>
-          <button
-            type="button"
-            onClick={() => setReportOpen(true)}
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
-          >
-            + Report
-          </button>
+          {signedIn ? (
+            <button
+              type="button"
+              onClick={() => setReportOpen(true)}
+              className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+            >
+              + Report
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => { void signInWithGoogle(); }}
+              className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+            >
+              Sign in to report
+            </button>
+          )}
         </div>
       </header>
 

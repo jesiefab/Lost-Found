@@ -1,11 +1,12 @@
+import { auth } from "@/auth";
 import { toPublic, type Item, type ItemKind, type ItemStatus } from "@/lib/dsa/types";
-import { errorResponse, json, ownerToken, readJson } from "@/lib/http";
+import { errorResponse, json, readJson } from "@/lib/http";
 import { currentBoard, insertRow } from "@/lib/store";
 import { normalizeTags } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
 
-function toItem(body: Record<string, unknown>, token: string): Item {
+function toItem(body: Record<string, unknown>, owner: string): Item {
   const value = (key: string): string =>
     body[key] === null || body[key] === undefined ? "" : String(body[key]);
   return {
@@ -20,15 +21,21 @@ function toItem(body: Record<string, unknown>, token: string): Item {
     reporter: value("reporter"),
     tags: normalizeTags(body.tags),
     isSample: false,
-    ownerToken: token,
+    ownerToken: owner,
     tokens: [],
   };
 }
 
 export async function POST(request: Request): Promise<Response> {
   try {
+    const session = await auth();
+    const userId = session?.user?.id;
+    const email = session?.user?.email ?? "";
+    if (!userId || !email.toLowerCase().endsWith("@g.msuiit.edu.ph")) {
+      return json({ error: "sign in with a @g.msuiit.edu.ph Google account to report an item" }, 401);
+    }
     const body = await readJson(request);
-    const created = await insertRow(toItem(body, ownerToken(request)));
+    const created = await insertRow(toItem(body, userId));
     return json({ item: toPublic(created), store: currentBoard() }, 201);
   } catch (error) {
     return errorResponse(error);
