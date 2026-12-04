@@ -46,7 +46,7 @@ export type ItemRow = {
 };
 
 /** What the browser sees: no owner token and no derived tokens. */
-export type PublicItem = Omit<ItemRow, "owner_token">;
+export type PublicItem = Omit<ItemRow, "owner_token"> & { mine?: boolean };
 
 export type Comment = {
   id: number;

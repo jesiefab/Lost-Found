@@ -149,7 +149,7 @@ export function validateNew(fields: unknown): CleanFields {
   }
   clean.date_iso =
     date_iso === null || date_iso === undefined || String(date_iso).trim() === ""
-      ? new Date().toISOString().slice(0, 10)
+      ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date())
       : isoDate(date_iso);
   if (!clean.title) throw new StoreError("validation", "title is required");
   if (clean.description === undefined) clean.description = "";

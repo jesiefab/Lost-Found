@@ -87,9 +87,15 @@ function Card({
       )}
 
       <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
-        <Action label="I think this is mine" onClick={() => onStatus(item, "claimed")} />
-        <Action label="Returned" onClick={() => onStatus(item, "returned")} />
-        <Action label="Delete" onClick={() => onDelete(item)} danger />
+        {!item.mine && (
+          <Action label="I think this is mine" onClick={() => onStatus(item, "claimed")} />
+        )}
+        {item.mine && (
+          <>
+            <Action label="Returned" onClick={() => onStatus(item, "returned")} />
+            <Action label="Delete" onClick={() => onDelete(item)} danger />
+          </>
+        )}
       </div>
     </article>
   );

@@ -204,27 +204,33 @@ export default function MyReportsPage() {
                 )}
 
                 <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => void markStatus(item, "claimed")}
-                    className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
-                  >
-                    I think this is mine
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void markStatus(item, "returned")}
-                    className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
-                  >
-                    Returned
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void removeItem(item)}
-                    className="rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
-                  >
-                    Delete
-                  </button>
+                  {!item.mine && (
+                    <button
+                      type="button"
+                      onClick={() => void markStatus(item, "claimed")}
+                      className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      I think this is mine
+                    </button>
+                  )}
+                  {item.mine && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => void markStatus(item, "returned")}
+                        className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                      >
+                        Returned
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void removeItem(item)}
+                        className="rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
                 </div>
               </article>
             ))}

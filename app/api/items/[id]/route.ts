@@ -8,13 +8,15 @@ export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };
 
-export async function GET(_request: Request, { params }: Context): Promise<Response> {
+export async function GET(request: Request, { params }: Context): Promise<Response> {
   try {
     const { id } = await params;
     const targetId = itemId(id);
     const item = await getItem(targetId);
     if (!item) throw new StoreError("not_found", `item ${targetId} does not exist`);
-    return json({ item: toPublic(item) });
+    const session = await auth();
+    const userId = session?.user?.id ?? "";
+    return json({ item: { ...toPublic(item), mine: Boolean(userId) && item.ownerToken === userId } });
   } catch (error) {
     return errorResponse(error);
   }

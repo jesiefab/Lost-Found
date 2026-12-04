@@ -36,7 +36,7 @@ export async function POST(request: Request): Promise<Response> {
     }
     const body = await readJson(request);
     const item = toItem(body, userId);
-    item.dateIso = new Date().toISOString().slice(0, 10);
+    item.dateIso = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date());
     item.reporter = session.user?.name ?? session.user?.email ?? item.reporter;
     const created = await insertRow(item);
     return json({ item: toPublic(created), store: currentBoard() }, 201);

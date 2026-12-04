@@ -14,6 +14,8 @@ export async function GET(): Promise<Response> {
   }
 
   const { items } = await readBoard();
-  const mine = items.filter((item) => item.ownerToken === userId).map(toPublic);
+  const mine = items
+    .filter((item) => item.ownerToken === userId)
+    .map((item) => ({ ...toPublic(item), mine: true }));
   return json({ items: mine });
 }

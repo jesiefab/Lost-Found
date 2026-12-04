@@ -1,6 +1,7 @@
 import { SearchEngine, toPayload } from "@/lib/dsa/engine";
 import { MIN_QUERY_CHARS } from "@/lib/dsa/tokenize";
 import type { Filters } from "@/lib/dsa/types";
+import { auth } from "@/auth";
 import { errorResponse, json } from "@/lib/http";
 import { readBoard } from "@/lib/store";
 
@@ -22,7 +23,15 @@ export async function GET(request: Request): Promise<Response> {
     };
 
     const { items, board } = await readBoard();
+    const session = await auth();
+    const userId = session?.user?.id ?? "";
     const payload = toPayload(new SearchEngine(items).search(query, filters));
+    if (userId) {
+      const owned = new Set(
+        items.filter((item) => item.ownerToken === userId).map((item) => item.id),
+      );
+      payload.items = payload.items.map((item) => ({ ...item, mine: owned.has(item.id) }));
+    }
     return json({ ...payload, store: board });
   } catch (error) {
     return errorResponse(error);

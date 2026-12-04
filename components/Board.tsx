@@ -94,6 +94,7 @@ export default function Board() {
   const [suggestionNote, setSuggestionNote] = useState("type to see suggestions");
   const [roundTrip, setRoundTrip] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
@@ -165,6 +166,7 @@ export default function Board() {
       if (next.signal.aborted) return;
       setRoundTrip(performance.now() - started);
       setPayload(response);
+      setHasLoadedOnce(true);
       void loadSuggestions(trimmed);
     } catch (error) {
       if ((error as Error).name === "AbortError") return;
@@ -268,6 +270,17 @@ export default function Board() {
     setActiveChip(value);
     setQuery(value);
   }, []);
+
+  if (!hasLoadedOnce && loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <p className="text-sm text-slate-500">Loading…</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-full">
