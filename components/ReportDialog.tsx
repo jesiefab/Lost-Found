@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export type ReportValues = {
-  kind: string;
+  type: string;
   category: string;
   title: string;
   description: string;
@@ -17,14 +17,16 @@ type Props = {
   open: boolean;
   onClose: () => void;
   onSubmit: (values: ReportValues) => Promise<void>;
+  reporterDefault?: string;
 };
 
-const CATEGORIES = ["umbrella", "phone", "id", "bag", "paper", "other"];
+const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
 
-export default function ReportDialog({ open, onClose, onSubmit }: Props) {
+export default function ReportDialog({ open, onClose, onSubmit, reporterDefault }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
+  const reporterRef = useRef<HTMLInputElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,6 +38,7 @@ export default function ReportDialog({ open, onClose, onSubmit }: Props) {
       setError("");
       formRef.current?.reset();
       if (dateRef.current) dateRef.current.value = new Date().toISOString().slice(0, 10);
+      if (reporterRef.current && reporterDefault) reporterRef.current.value = reporterDefault;
       if (!dialog.open) dialog.showModal();
       titleRef.current?.focus();
     } else if (dialog.open) {
@@ -47,7 +50,7 @@ export default function ReportDialog({ open, onClose, onSubmit }: Props) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const values: ReportValues = {
-      kind: String(data.get("kind") ?? "lost"),
+      type: String(data.get("type") ?? "lost"),
       category: String(data.get("category") ?? "other"),
       title: String(data.get("title") ?? ""),
       description: String(data.get("description") ?? ""),
@@ -91,10 +94,10 @@ export default function ReportDialog({ open, onClose, onSubmit }: Props) {
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-slate-600">
-            kind
-            <select name="kind" className="field mt-1 w-full" defaultValue="lost" required>
-              <option value="lost">lost</option>
-              <option value="found">found</option>
+            type
+            <select name="type" className="field mt-1 w-full" defaultValue="lost" required>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
             </select>
           </label>
           <label className="block text-xs font-medium text-slate-600">
@@ -138,21 +141,6 @@ export default function ReportDialog({ open, onClose, onSubmit }: Props) {
               name="location"
               className="field mt-1 w-full"
               placeholder="covered court, bench 3"
-            />
-          </label>
-          <label className="block text-xs font-medium text-slate-600">
-            date
-            <input ref={dateRef} name="date_iso" type="date" className="field mt-1 w-full" required />
-          </label>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs font-medium text-slate-600">
-            reporter
-            <input
-              name="reporter"
-              className="field mt-1 w-full"
-              placeholder="your name or handle"
             />
           </label>
           <label className="block text-xs font-medium text-slate-600">

@@ -97,13 +97,21 @@ export default function Board() {
   const [toast, setToast] = useState<Toast | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [signedInUser, setSignedInUser] = useState("");
   const controller = useRef<AbortController | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/session")
       .then((r) => r.json())
-      .then((data: { user?: unknown } | null) => setSignedIn(Boolean(data?.user)))
-      .catch(() => setSignedIn(false));
+      .then((data: { user?: { name?: string | null; email?: string | null } | null } | null) => {
+        const user = data?.user ?? null;
+        setSignedIn(Boolean(user));
+        setSignedInUser(user?.name || user?.email || "");
+      })
+      .catch(() => {
+        setSignedIn(false);
+        setSignedInUser("");
+      });
   }, []);
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
@@ -366,6 +374,7 @@ export default function Board() {
         open={reportOpen}
         onClose={() => setReportOpen(false)}
         onSubmit={submitReport}
+        reporterDefault={signedInUser}
       />
 
       {toast && (
