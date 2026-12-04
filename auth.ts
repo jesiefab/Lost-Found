@@ -10,12 +10,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      // Explicit endpoints skip OIDC discovery, which avoids requiring the
+      // `iss` response parameter that Google may omit (see oauth4webapi).
       authorization: {
+        url: "https://accounts.google.com/o/oauth2/v2/auth",
         params: {
           hd: "g.msuiit.edu.ph",
           prompt: "select_account",
         },
       },
+      token: "https://oauth2.googleapis.com/token",
+      userinfo: "https://openidconnect.googleapis.com/v1/userinfo",
     }),
   ],
   callbacks: {
@@ -48,5 +53,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   pages: {
     signIn: "/",
+    error: "/auth/error",
   },
 });
