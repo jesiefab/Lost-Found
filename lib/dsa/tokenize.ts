@@ -19,8 +19,7 @@ const STOPWORDS = new Set(
     whose which what when where why how not no nor so too very just also only
     again still as all any some each every few more most other such own same
     there here now
-    ang mga ng nang sa na si sina ni nina kay kina ko mo niya namin natin ninyo
-    nila ako ikaw siya kami tayo kayo sila ito iyan iyon yung yun lang din rin
+    ang mga ng nang sa na si sina kay kina ito iyan iyon yung yun lang din rin
     daw raw naman kasi pero tapos ba po opo oo hindi hinde para
     `.split(/\s+/),
 );

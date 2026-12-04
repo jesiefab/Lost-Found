@@ -4,6 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Lost & Found — indexed search",
+  icons: {
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/logo.png", type: "image/png", sizes: "256x256" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

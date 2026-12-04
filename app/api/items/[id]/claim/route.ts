@@ -22,6 +22,9 @@ export async function POST(_request: Request, { params }: Context): Promise<Resp
 
     const item = await getItem(targetId);
     if (!item) throw new StoreError("not_found", `item ${targetId} does not exist`);
+    if (item.kind === "lost") {
+      return json({ error: "lost reports cannot be claimed" }, 400);
+    }
 
     const wasClaimed = item.status === "claimed";
     const updated = await claimItem(targetId);

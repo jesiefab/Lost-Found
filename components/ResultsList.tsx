@@ -92,7 +92,7 @@ function Card({
       )}
 
       <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
-        {!item.mine && (
+        {!item.mine && item.kind !== "lost" && (
           <Action label="I think this is mine" onClick={() => onClaim(item)} />
         )}
         {item.mine && (
@@ -155,9 +155,10 @@ export default function ResultsList({ payload, loading, onStatus, onClaim, onDel
       <div className="space-y-2" aria-live="polite">
         {payload && payload.count === 0 && (
           <p className="rounded-lg border border-dashed border-slate-300 px-3 py-6 text-sm text-slate-500">
-            {payload.mode === "browse"
-              ? "The board is empty. Clear sample rows removed everything — report an item to start again."
-              : "Nothing matches. Prefix matching means “payo” finds “payong”, but “yong” does not."}
+            {payload.note ||
+              (payload.mode === "browse"
+                ? "The board is empty. Clear sample rows removed everything — report an item to start again."
+                : "Nothing matches. Prefix matching means “payo” finds “payong”, but “yong” does not.")}
           </p>
         )}
 

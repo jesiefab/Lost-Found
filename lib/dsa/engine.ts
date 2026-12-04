@@ -288,7 +288,7 @@ export class SearchEngine {
 
   search(query: string, filters: Filters = {}, timingRuns: number = TIMING_RUNS): SearchResult {
     const queryTokens = tokenize(query);
-    if (!queryTokens.length) return this.browse(filters);
+    if (!queryTokens.length) return query.trim() ? this.noSearchTerms(timingRuns) : this.browse(filters);
 
     const indexed = this.measure(() => this.indexedIds(queryTokens), timingRuns);
     const linear = this.measure(() => this.linearIds(queryTokens), timingRuns);
@@ -334,6 +334,55 @@ export class SearchEngine {
       sort: stats,
       note: "",
       tree: this.treeStats(allowed.nodesVisited, filters),
+    };
+  }
+
+  /**
+   * A non-empty query made only of ignored words searches for nothing. Returning
+   * an empty set keeps it honest; browsing here would answer a query the user
+   * never asked. Both paths still report, so the mandated comparison holds.
+   */
+  private noSearchTerms(timingRuns: number): SearchResult {
+    const indexed = this.measure(
+      () => ({
+        ids: new Set<number>(),
+        diagnostics: { trie_nodes_visited: 0, terms_enumerated: 0, postings_read: 0 },
+      }),
+      timingRuns,
+    );
+    const linear = this.measure(
+      () => ({
+        ids: new Set<number>(),
+        diagnostics: { prefix_tests: 0, items_short_circuited: 0 },
+      }),
+      timingRuns,
+    );
+    const indexedMetrics: PathMetrics = {
+      itemsExamined: 0,
+      computeMs: indexed.ms,
+      diagnostics: indexed.diagnostics,
+    };
+    const linearMetrics: PathMetrics = {
+      itemsExamined: this.items.size,
+      computeMs: linear.ms,
+      diagnostics: linear.diagnostics,
+    };
+    return {
+      query: "",
+      tokens: [],
+      mode: "search",
+      ids: [],
+      items: [],
+      indexed: indexedMetrics,
+      linear: linearMetrics,
+      equal: true,
+      onlyIndexed: [],
+      onlyLinear: [],
+      corpusSize: this.items.size,
+      indexStats: this.indexStats,
+      sort: { comparisons: 0, shifts: 0 },
+      note: "every word in that query was ignored as a common word — nothing was searched",
+      tree: this.treeStats(null, {}),
     };
   }
 

@@ -11,8 +11,6 @@ type Props = {
   onStatus: (value: string) => void;
   from: string;
   onFrom: (value: string) => void;
-  to: string;
-  onTo: (value: string) => void;
   sort: string;
   onSort: (value: string) => void;
 };
@@ -29,8 +27,6 @@ export default function SearchBar({
   onStatus,
   from,
   onFrom,
-  to,
-  onTo,
   sort,
   onSort,
 }: Props) {
@@ -121,17 +117,6 @@ export default function SearchBar({
             className="field"
             value={from}
             onChange={(event) => onFrom(event.target.value)}
-          />
-
-          <label className="sr-only" htmlFor="to">
-            To date
-          </label>
-          <input
-            id="to"
-            type="date"
-            className="field"
-            value={to}
-            onChange={(event) => onTo(event.target.value)}
           />
 
           <label className="sr-only" htmlFor="sort">
