@@ -13,6 +13,8 @@ type Props = {
   onFrom: (value: string) => void;
   to: string;
   onTo: (value: string) => void;
+  sort: string;
+  onSort: (value: string) => void;
 };
 
 const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
@@ -29,6 +31,8 @@ export default function SearchBar({
   onFrom,
   to,
   onTo,
+  sort,
+  onSort,
 }: Props) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -129,6 +133,19 @@ export default function SearchBar({
             value={to}
             onChange={(event) => onTo(event.target.value)}
           />
+
+          <label className="sr-only" htmlFor="sort">
+            Sort order
+          </label>
+          <select
+            id="sort"
+            className="field"
+            value={sort}
+            onChange={(event) => onSort(event.target.value)}
+          >
+            <option value="newest">newest first</option>
+            <option value="oldest">oldest first</option>
+          </select>
         </div>
       )}
     </div>

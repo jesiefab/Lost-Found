@@ -89,6 +89,7 @@ export default function Board() {
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [sort, setSort] = useState("newest");
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [payload, setPayload] = useState<SearchResponse | null>(null);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
@@ -158,6 +159,7 @@ export default function Board() {
     if (status) params.set("status", status);
     if (from) params.set("from", from);
     if (to) params.set("to", to);
+    if (sort && sort !== "newest") params.set("sort", sort);
 
     setLoading(true);
     const started = performance.now();
@@ -176,7 +178,7 @@ export default function Board() {
     } finally {
       if (!next.signal.aborted) setLoading(false);
     }
-  }, [query, category, status, from, to, loadSuggestions, showToast]);
+  }, [query, category, status, from, to, sort, loadSuggestions, showToast]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -377,6 +379,8 @@ export default function Board() {
           onFrom={setFrom}
           to={to}
           onTo={setTo}
+          sort={sort}
+          onSort={setSort}
         />
       </section>
 
@@ -414,6 +418,7 @@ export default function Board() {
             onStatus={markStatus}
             onClaim={claimItemHandler}
             onDelete={removeItem}
+            sort={sort}
           />
         </section>
       </main>

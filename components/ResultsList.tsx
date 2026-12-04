@@ -10,6 +10,7 @@ type Props = {
   onStatus: (item: PublicItem, status: ItemStatus) => void;
   onClaim: (item: PublicItem) => void;
   onDelete: (item: PublicItem) => void;
+  sort?: string;
 };
 
 function Action({
@@ -105,7 +106,7 @@ function Card({
   );
 }
 
-export default function ResultsList({ payload, loading, onStatus, onClaim, onDelete }: Props) {
+export default function ResultsList({ payload, loading, onStatus, onClaim, onDelete, sort }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -137,7 +138,7 @@ export default function ResultsList({ payload, loading, onStatus, onClaim, onDel
     : payload.count > shown.length
       ? `showing ${shown.length} of ${payload.count} — the panel's numbers describe all ${payload.count}`
       : payload.mode === "browse"
-        ? "browse order, newest first"
+        ? `browse order, ${sort === "oldest" ? "oldest first" : "newest first"}`
         : "";
 
   return (

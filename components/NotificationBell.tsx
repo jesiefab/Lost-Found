@@ -57,7 +57,7 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
   }, [open]);
 
   async function markRead(id: number) {
-    await fetch("/api/notifications/read", {
+    await fetch("/api/notifications", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
@@ -67,7 +67,7 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
   }
 
   async function markAllRead() {
-    await fetch("/api/notifications/read", {
+    await fetch("/api/notifications", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ all: true }),

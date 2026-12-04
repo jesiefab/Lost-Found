@@ -78,6 +78,7 @@ export type Filters = {
   status?: string | null;
   dateFrom?: string | null;
   dateTo?: string | null;
+  sort?: "newest" | "oldest" | null;
 };
 
 /** One path's numbers. `diagnostics` are native to that path only. */

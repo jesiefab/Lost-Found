@@ -261,8 +261,8 @@ export class SearchEngine {
   private browse(filters: Filters): SearchResult {
     const allowed = this.allowedIds(filters);
     const allowedIds = allowed.ids;
-    const ids = this.tree
-      .newestFirst()
+    const traversal = filters.sort === "oldest" ? this.tree.oldestFirst() : this.tree.newestFirst();
+    const ids = traversal
       .filter((itemId) => allowedIds === null || allowedIds.has(itemId));
     const items = ids
       .filter((itemId) => this.items.has(itemId))
@@ -304,7 +304,8 @@ export class SearchEngine {
       .filter((itemId) => this.items.has(itemId))
       .map((itemId) => this.items.get(itemId) as Item);
     const counts = SearchEngine.matchedCounts(candidates, queryTokens);
-    const { ordered, stats } = sortRanked(candidates, counts);
+    const newestFirst = filters.sort !== "oldest";
+    const { ordered, stats } = sortRanked(candidates, counts, newestFirst);
 
     const indexedMetrics: PathMetrics = {
       itemsExamined: indexed.ids.size,

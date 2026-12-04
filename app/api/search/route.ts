@@ -15,11 +15,13 @@ export async function GET(request: Request): Promise<Response> {
       return json({ error: "a query needs at least 2 characters before either path runs" }, 400);
     }
 
+    const sortParam = params.get("sort");
     const filters: Filters = {
       category: params.get("category") || null,
       status: params.get("status") || null,
       dateFrom: params.get("from") || null,
       dateTo: params.get("to") || null,
+      sort: sortParam === "oldest" ? "oldest" : sortParam === "newest" ? "newest" : null,
     };
 
     const { items, board } = await readBoard();
