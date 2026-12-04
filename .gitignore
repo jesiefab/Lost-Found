@@ -5,6 +5,7 @@ node_modules/
 .vercel/
 .next/
 next-env.d.ts
+lib/generated/
 *.tsbuildinfo
 .build.log
 .cloud-attachments/
@@ -14,3 +15,5 @@ Thumbs.db
 .dev.log
 .dev-db.log
 .typecheck.log
+
+/lib/generated/prisma

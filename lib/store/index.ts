@@ -14,12 +14,12 @@
 
 import type { Item } from "../dsa/types";
 import {
-  clearSamples as supabaseClearSamples,
-  deleteItem as supabaseDelete,
-  insertItem as supabaseInsert,
+  clearSamples as prismaClearSamples,
+  deleteItem as prismaDelete,
+  insertItem as prismaInsert,
   listItems,
-  updateItem as supabaseUpdate,
-} from "./supabase";
+  updateItem as prismaUpdate,
+} from "./prisma";
 import {
   SNAPSHOT_META,
   memoryClearSamples,
@@ -51,7 +51,7 @@ function snapshotBoard(): StoreState {
 
 export function currentBoard(): StoreState {
   if (snapshotMode()) return snapshotBoard();
-  return { source: "supabase", writable: true, degraded: false, reason: "" };
+  return { source: "prisma", writable: true, degraded: false, reason: "" };
 }
 
 export async function readBoard(): Promise<BoardRead> {
@@ -62,7 +62,7 @@ export async function readBoard(): Promise<BoardRead> {
     const items = await listItems();
     return {
       items,
-      board: { source: "supabase", writable: true, degraded: false, reason: "", rows: items.length },
+      board: {     source: "prisma", writable: true, degraded: false, reason: "", rows: items.length },
     };
   } catch (error) {
     if (!(error instanceof StoreError) || error.code !== "unavailable") throw error;
@@ -96,7 +96,7 @@ function refuseWrite(error: unknown): never {
 export async function insertRow(item: Item): Promise<Item> {
   if (snapshotMode()) return memoryInsert(item);
   try {
-    return await supabaseInsert(item);
+    return await prismaInsert(item);
   } catch (error) {
     return refuseWrite(error);
   }
@@ -109,7 +109,7 @@ export async function updateRow(
 ): Promise<Item> {
   if (snapshotMode()) return memoryUpdate(itemId, changes, ownerToken);
   try {
-    return await supabaseUpdate(itemId, changes, ownerToken);
+    return await prismaUpdate(itemId, changes, ownerToken);
   } catch (error) {
     return refuseWrite(error);
   }
@@ -118,7 +118,7 @@ export async function updateRow(
 export async function deleteRow(itemId: number, ownerToken: string): Promise<Item> {
   if (snapshotMode()) return memoryDelete(itemId, ownerToken);
   try {
-    return await supabaseDelete(itemId, ownerToken);
+    return await prismaDelete(itemId, ownerToken);
   } catch (error) {
     return refuseWrite(error);
   }
@@ -127,7 +127,7 @@ export async function deleteRow(itemId: number, ownerToken: string): Promise<Ite
 export async function clearSampleRows(): Promise<number> {
   if (snapshotMode()) return memoryClearSamples();
   try {
-    return await supabaseClearSamples();
+    return await prismaClearSamples();
   } catch (error) {
     return refuseWrite(error);
   }

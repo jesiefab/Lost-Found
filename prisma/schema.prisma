@@ -1,0 +1,31 @@
+// This is your Prisma schema file.
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Item {
+  id          BigInt   @id @default(autoincrement())
+  kind        String
+  title       String
+  description String   @default("")
+  category    String   @default("other")
+  location    String   @default("")
+  dateIso     DateTime @map("date_iso") @db.Date
+  status      String   @default("open")
+  reporter    String   @default("")
+  tags        Json     @default("[]")
+  ownerToken  String   @map("owner_token")
+  isSample    Boolean  @default(false) @map("is_sample")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("items")
+  @@index([dateIso(sort: Desc)], map: "items_date_idx")
+  @@index([isSample], map: "items_sample_idx")
+}

@@ -5,25 +5,31 @@
   "description": "Lost & found board with an indexed search, on Next.js + TypeScript.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "seed": "bun scripts/seed.ts",
-    "check:snapshot": "bun scripts/check-snapshot.ts"
+    "check:snapshot": "bun scripts/check-snapshot.ts",
+    "prisma:generate": "prisma generate",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@supabase/server": "^1.10.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24",
+    "@types/pg": "^8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10",
+    "dotenv": "^18.0.10",
     "postcss": "^8",
-    "supabase": "^3.5.0",
+    "prisma": "^7.10.1",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
   },
