@@ -12,11 +12,15 @@
  * dropped.
  */
 
-import type { Item } from "../dsa/types";
+import type { Comment, Item } from "../dsa/types";
 import {
   clearSamples as prismaClearSamples,
+  deleteComment as prismaDeleteComment,
   deleteItem as prismaDelete,
+  getItem as prismaGetItem,
+  insertComment as prismaInsertComment,
   insertItem as prismaInsert,
+  listComments as prismaListComments,
   listItems,
   updateItem as prismaUpdate,
 } from "./prisma";
@@ -24,8 +28,12 @@ import {
   SNAPSHOT_META,
   memoryClearSamples,
   memoryDelete,
+  memoryDeleteComment,
+  memoryGet,
   memoryInsert,
+  memoryInsertComment,
   memoryList,
+  memoryListComments,
   memorySize,
   memoryUpdate,
   snapshotItems,
@@ -121,6 +129,60 @@ export async function deleteRow(itemId: number, ownerToken: string): Promise<Ite
     return await prismaDelete(itemId, ownerToken);
   } catch (error) {
     return refuseWrite(error);
+  }
+}
+
+export async function getItem(itemId: number): Promise<Item | null> {
+  if (snapshotMode()) return memoryGet(itemId) ?? null;
+  try {
+    return await prismaGetItem(itemId);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryGet(itemId) ?? null;
+    }
+    throw error;
+  }
+}
+
+export async function listComments(itemId: number): Promise<Comment[]> {
+  if (snapshotMode()) return memoryListComments(itemId);
+  try {
+    return await prismaListComments(itemId);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryListComments(itemId);
+    }
+    throw error;
+  }
+}
+
+export async function insertComment(
+  itemId: number,
+  comment: { body: string; authorToken: string; authorName: string },
+): Promise<Comment> {
+  if (snapshotMode()) return memoryInsertComment(itemId, comment);
+  try {
+    return await prismaInsertComment(itemId, comment);
+  } catch (error) {
+    return refuseWrite(error) as never;
+  }
+}
+
+export async function deleteComment(
+  itemId: number,
+  commentId: number,
+  requesterToken: string,
+): Promise<void> {
+  if (snapshotMode()) {
+    memoryDeleteComment(itemId, commentId, requesterToken);
+    return;
+  }
+  try {
+    await prismaDeleteComment(itemId, commentId, requesterToken);
+  } catch (error) {
+    refuseWrite(error);
   }
 }
 

@@ -9,8 +9,8 @@
  */
 
 import rawSnapshot from "../../data/snapshot.json";
-import { fromRow, type Item, type ItemRow } from "../dsa/types";
-import { applyCleanFields, fieldsOf, validateNew, validatePatch } from "../validate";
+import { fromRow, type Comment, type Item, type ItemRow } from "../dsa/types";
+import { applyCleanFields, fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
 type SnapshotPayload = {
@@ -107,4 +107,64 @@ export function memoryClearSamples(): number {
   const doomed = [...map.values()].filter((item) => item.isSample).map((item) => item.id);
   for (const itemId of doomed) map.delete(itemId);
   return doomed.length;
+}
+
+// -- comments (in-memory, for the offline demo / degraded reads) -------------
+let commentMemory: Map<number, Comment[]> | null = null;
+let nextCommentId = 1;
+
+function ensureCommentMemory(): Map<number, Comment[]> {
+  if (commentMemory) return commentMemory;
+  commentMemory = new Map<number, Comment[]>();
+  return commentMemory;
+}
+
+export function memoryListComments(itemId: number): Comment[] {
+  const map = ensureCommentMemory();
+  return [...(map.get(itemId) ?? [])].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+  );
+}
+
+export function memoryInsertComment(
+  itemId: number,
+  comment: { body: string; authorToken: string; authorName: string },
+): Comment {
+  const body = validateCommentBody(comment.body);
+  if (!comment.authorToken) throw new StoreError("validation", "author_token is required");
+  const map = ensureCommentMemory();
+  const created: Comment = {
+    id: nextCommentId++,
+    itemId,
+    body,
+    authorToken: comment.authorToken,
+    authorName: comment.authorName || comment.authorToken,
+    createdAt: new Date().toISOString(),
+  };
+  const list = map.get(itemId) ?? [];
+  list.push(created);
+  map.set(itemId, list);
+  return created;
+}
+
+export function memoryDeleteComment(
+  itemId: number,
+  commentId: number,
+  requesterToken: string,
+): void {
+  const map = ensureCommentMemory();
+  const list = map.get(itemId);
+  if (!list) throw new StoreError("not_found", `comment ${commentId} does not exist`);
+  const idx = list.findIndex((c) => c.id === commentId);
+  if (idx === -1) throw new StoreError("not_found", `comment ${commentId} does not exist`);
+  const target = list[idx];
+  // need item owner check; item may be in memory
+  const item = ensureMemory().get(itemId);
+  const isAuthor = requesterToken && requesterToken === target.authorToken;
+  const isOwner = requesterToken && item && requesterToken === item.ownerToken;
+  if (!isAuthor && !isOwner) {
+    throw new StoreError("not_owner", "you cannot delete this comment");
+  }
+  list.splice(idx, 1);
+  map.set(itemId, list);
 }

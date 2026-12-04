@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export type ReportValues = {
-  type: string;
+  kind: string;
   category: string;
   title: string;
   description: string;
   location: string;
-  date_iso: string;
   reporter: string;
   tags: string[];
 };
@@ -25,7 +24,6 @@ const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
 export default function ReportDialog({ open, onClose, onSubmit, reporterDefault }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const dateRef = useRef<HTMLInputElement>(null);
   const reporterRef = useRef<HTMLInputElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
@@ -37,7 +35,6 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
     if (open) {
       setError("");
       formRef.current?.reset();
-      if (dateRef.current) dateRef.current.value = new Date().toISOString().slice(0, 10);
       if (reporterRef.current && reporterDefault) reporterRef.current.value = reporterDefault;
       if (!dialog.open) dialog.showModal();
       titleRef.current?.focus();
@@ -50,12 +47,11 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const values: ReportValues = {
-      type: String(data.get("type") ?? "lost"),
+      kind: String(data.get("kind") ?? "lost"),
       category: String(data.get("category") ?? "other"),
       title: String(data.get("title") ?? ""),
       description: String(data.get("description") ?? ""),
       location: String(data.get("location") ?? ""),
-      date_iso: String(data.get("date_iso") ?? ""),
       reporter: String(data.get("reporter") ?? ""),
       tags: String(data.get("tags") ?? "")
         .split(",")
@@ -94,8 +90,8 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-slate-600">
-            type
-            <select name="type" className="field mt-1 w-full" defaultValue="lost" required>
+            Type
+            <select name="kind" className="field mt-1 w-full" defaultValue="lost" required>
               <option value="lost">Lost</option>
               <option value="found">Found</option>
             </select>

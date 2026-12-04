@@ -288,6 +288,12 @@ export default function Board() {
           </button>
           {signedIn ? (
             <>
+              <a
+                href="/my-reports"
+                className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              >
+                My reports
+              </a>
               <button
                 type="button"
                 onClick={() => setReportOpen(true)}

@@ -48,6 +48,15 @@ export type ItemRow = {
 /** What the browser sees: no owner token and no derived tokens. */
 export type PublicItem = Omit<ItemRow, "owner_token">;
 
+export type Comment = {
+  id: number;
+  itemId: number;
+  body: string;
+  authorToken: string;
+  authorName: string;
+  createdAt: string;
+};
+
 export type Filters = {
   category?: string | null;
   status?: string | null;

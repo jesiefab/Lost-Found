@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
 const RENDER_LIMIT = 50; // 275 cards is an INP problem; the count stays exact
@@ -43,7 +44,7 @@ function Card({
   onDelete: Props["onDelete"];
 }) {
   return (
-    <article className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+    <article className="relative rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-slate-300 hover:shadow">
       <div className="flex flex-wrap items-start gap-2">
         <span
           className={
@@ -54,7 +55,9 @@ function Card({
         >
           {item.kind}
         </span>
-        <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug">{item.title}</h3>
+        <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug">
+          <Link href={`/items/${item.id}`} className="hover:underline after:absolute after:inset-0">{item.title}</Link>
+        </h3>
         <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
           {item.status} · #{item.id}
         </span>
@@ -83,7 +86,7 @@ function Card({
         </p>
       )}
 
-      <div className="mt-2 flex flex-wrap gap-1.5">
+      <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
         <Action label="I think this is mine" onClick={() => onStatus(item, "claimed")} />
         <Action label="Returned" onClick={() => onStatus(item, "returned")} />
         <Action label="Delete" onClick={() => onDelete(item)} danger />

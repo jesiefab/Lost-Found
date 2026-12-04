@@ -27,7 +27,22 @@ model Item {
 
 
 
+  comments Comment[]
+
   @@map("items")
   @@index([dateIso(sort: Desc)], map: "items_date_idx")
   @@index([isSample], map: "items_sample_idx")
+}
+
+model Comment {
+  id          BigInt   @id @default(autoincrement())
+  itemId      BigInt   @map("item_id")
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  body        String
+  authorToken String   @map("author_token")
+  authorName  String   @map("author_name")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("comments")
+  @@index([itemId], map: "comments_item_idx")
 }

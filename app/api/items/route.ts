@@ -16,7 +16,7 @@ function toItem(body: Record<string, unknown>, owner: string): Item {
     description: value("description"),
     category: value("category").trim() || "other",
     location: value("location"),
-    dateIso: value("date_iso"),
+    dateIso: "",
     status: (value("status").trim() || "open") as ItemStatus,
     reporter: value("reporter"),
     tags: normalizeTags(body.tags),
@@ -36,6 +36,7 @@ export async function POST(request: Request): Promise<Response> {
     }
     const body = await readJson(request);
     const item = toItem(body, userId);
+    item.dateIso = new Date().toISOString().slice(0, 10);
     item.reporter = session.user?.name ?? session.user?.email ?? item.reporter;
     const created = await insertRow(item);
     return json({ item: toPublic(created), store: currentBoard() }, 201);

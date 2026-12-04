@@ -1,11 +1,24 @@
 import { auth } from "@/auth";
 import { toPublic } from "@/lib/dsa/types";
 import { errorResponse, itemId, json, readJson } from "@/lib/http";
-import { currentBoard, deleteRow, updateRow } from "@/lib/store";
+import { currentBoard, deleteRow, getItem, updateRow } from "@/lib/store";
+import { StoreError } from "@/lib/store/types";
 
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };
+
+export async function GET(_request: Request, { params }: Context): Promise<Response> {
+  try {
+    const { id } = await params;
+    const targetId = itemId(id);
+    const item = await getItem(targetId);
+    if (!item) throw new StoreError("not_found", `item ${targetId} does not exist`);
+    return json({ item: toPublic(item) });
+  } catch (error) {
+    return errorResponse(error);
+  }
+}
 
 async function requireOwner(itemIdValue: number): Promise<{ userId: string } | Response> {
   const session = await auth();

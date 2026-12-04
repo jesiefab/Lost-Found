@@ -23,7 +23,6 @@ export const EDITABLE_FIELDS = [
   "description",
   "category",
   "location",
-  "date_iso",
   "status",
   "reporter",
   "tags",
@@ -31,6 +30,7 @@ export const EDITABLE_FIELDS = [
 
 export const MAX_TITLE = 160;
 export const MAX_TEXT = 2000;
+export const MAX_COMMENT = 1000;
 
 /** Clean fields still in column (snake_case) form. */
 export type CleanFields = {
@@ -44,6 +44,16 @@ export type CleanFields = {
   reporter?: string;
   tags?: string[];
 };
+
+export function validateCommentBody(value: unknown): string {
+  if (typeof value !== "string") throw new StoreError("validation", "body must be text");
+  const trimmed = value.trim();
+  if (!trimmed) throw new StoreError("validation", "comment cannot be empty");
+  if (trimmed.length > MAX_COMMENT) {
+    throw new StoreError("validation", `comment is longer than ${MAX_COMMENT} characters`);
+  }
+  return trimmed;
+}
 
 export function normalizeTags(value: unknown): string[] {
   if (value === null || value === undefined) return [];
@@ -113,9 +123,6 @@ export function validatePatch(changes: unknown): CleanFields {
       case "tags":
         clean.tags = normalizeTags(value);
         break;
-      case "date_iso":
-        clean.date_iso = isoDate(value);
-        break;
       case "title":
         clean.title = text(value, field, MAX_TITLE);
         break;
@@ -132,13 +139,18 @@ export function validatePatch(changes: unknown): CleanFields {
 
 /** Clean a whole record. Same rules as an update, plus the required parts. */
 export function validateNew(fields: unknown): CleanFields {
-  const clean = validatePatch(fields);
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
+    throw new StoreError("validation", "fields must be an object");
+  }
+  const { date_iso, ...rest } = fields as Record<string, unknown>;
+  const clean = validatePatch(rest);
   if (clean.kind === undefined) {
     throw new StoreError("validation", "kind is required ('lost' or 'found')");
   }
-  if (clean.date_iso === undefined) {
-    throw new StoreError("validation", "date_iso is required");
-  }
+  clean.date_iso =
+    date_iso === null || date_iso === undefined || String(date_iso).trim() === ""
+      ? new Date().toISOString().slice(0, 10)
+      : isoDate(date_iso);
   if (!clean.title) throw new StoreError("validation", "title is required");
   if (clean.description === undefined) clean.description = "";
   if (clean.category === undefined) clean.category = "other";

@@ -8,8 +8,8 @@
 
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { fromRow, type Item, type ItemKind, type ItemRow, type ItemStatus } from "../dsa/types";
-import { fieldsOf, validateNew, validatePatch } from "../validate";
+import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus } from "../dsa/types";
+import { fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
 const TIMEOUT_MS = 5000;
@@ -219,6 +219,90 @@ export async function deleteItem(itemId: number, ownerToken: string): Promise<It
     throw toStoreError(error);
   }
   return prismaToItem(row);
+}
+
+export async function listComments(itemId: number): Promise<Comment[]> {
+  try {
+    const rows = await run(
+      prisma.comment.findMany({
+        where: { itemId: BigInt(itemId) },
+        orderBy: { createdAt: "asc" },
+      }),
+    );
+    return rows.map((row) => ({
+      id: Number(row.id),
+      itemId: Number(row.itemId),
+      body: row.body,
+      authorToken: row.authorToken,
+      authorName: row.authorName,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function insertComment(
+  itemId: number,
+  comment: { body: string; authorToken: string; authorName: string },
+): Promise<Comment> {
+  const cleanBody = validateCommentBody(comment.body);
+  if (!comment.authorToken) throw new StoreError("validation", "author_token is required");
+  try {
+    const created = await run(
+      prisma.comment.create({
+        data: {
+          itemId: BigInt(itemId),
+          body: cleanBody,
+          authorToken: comment.authorToken,
+          authorName: comment.authorName || comment.authorToken,
+        },
+      }),
+    );
+    return {
+      id: Number(created.id),
+      itemId: Number(created.itemId),
+      body: created.body,
+      authorToken: created.authorToken,
+      authorName: created.authorName,
+      createdAt: created.createdAt.toISOString(),
+    };
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function deleteComment(
+  itemId: number,
+  commentId: number,
+  requesterToken: string,
+): Promise<void> {
+  let row;
+  try {
+    row = await run(prisma.comment.findUnique({ where: { id: BigInt(commentId) } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+  if (!row || Number(row.itemId) !== itemId) {
+    throw new StoreError("not_found", `comment ${commentId} does not exist`);
+  }
+  // author or item owner may delete
+  let itemRow;
+  try {
+    itemRow = await run(prisma.item.findUnique({ where: { id: BigInt(itemId) } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+  const isAuthor = requesterToken && requesterToken === row.authorToken;
+  const isOwner = requesterToken && itemRow && requesterToken === itemRow.ownerToken;
+  if (!isAuthor && !isOwner) {
+    throw new StoreError("not_owner", "you cannot delete this comment");
+  }
+  try {
+    await run(prisma.comment.delete({ where: { id: BigInt(commentId) } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
 }
 
 export async function clearSamples(): Promise<number> {
