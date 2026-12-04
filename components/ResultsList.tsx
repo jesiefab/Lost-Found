@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
-const RENDER_LIMIT = 50; // 275 cards is an INP problem; the count stays exact
+const PAGE_SIZE = 20; // cards revealed per scroll step
 
 type Props = {
   payload: SearchPayload | null;
@@ -102,7 +103,32 @@ function Card({
 }
 
 export default function ResultsList({ payload, loading, onStatus, onDelete }: Props) {
-  const shown = payload ? payload.items.slice(0, RENDER_LIMIT) : [];
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [payload]);
+
+  const cap = payload ? payload.items.length : 0;
+  const shown = payload ? payload.items.slice(0, Math.min(visibleCount, cap)) : [];
+  const hasMore = visibleCount < cap;
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !hasMore) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((count) => Math.min(count + PAGE_SIZE, cap));
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, cap]);
+
   const note = !payload
     ? ""
     : payload.count > shown.length
@@ -134,6 +160,13 @@ export default function ResultsList({ payload, loading, onStatus, onDelete }: Pr
         {shown.map((item) => (
           <Card key={item.id} item={item} onStatus={onStatus} onDelete={onDelete} />
         ))}
+
+        {hasMore && (
+          <>
+            <div ref={sentinelRef} className="h-1" aria-hidden="true" />
+            <p className="py-2 text-center text-xs text-slate-400">Loading more…</p>
+          </>
+        )}
       </div>
     </>
   );
