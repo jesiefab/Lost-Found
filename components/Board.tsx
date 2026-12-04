@@ -306,10 +306,6 @@ export default function Board() {
             onDelete={removeItem}
           />
         </section>
-
-        <aside className="order-3">
-          <AlgorithmsPanel payload={payload} roundTrip={roundTrip} />
-        </aside>
       </main>
 
       <ReportDialog
