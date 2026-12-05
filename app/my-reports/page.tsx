@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import NotificationBell from "@/components/NotificationBell";
+import MessagesButton from "@/components/MessagesButton";
 import { useCallback, useEffect, useState } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 
@@ -116,6 +117,7 @@ export default function MyReportsPage() {
           <h1 className="text-sm font-medium text-slate-500">My reports</h1>
           <span className="ml-auto" />
           <NotificationBell signedIn={signedIn} />
+          <MessagesButton signedIn={signedIn} />
           {signedIn ? (
             <button
               type="button"

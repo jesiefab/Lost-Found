@@ -9,8 +9,8 @@
  */
 
 import rawSnapshot from "../../data/snapshot.json";
-import { fromRow, type Comment, type Item, type ItemRow, type Notification, type NotificationType } from "../dsa/types";
-import { applyCleanFields, fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
+import { fromRow, type Comment, type Item, type ItemRow, type Message, type Notification, type NotificationType } from "../dsa/types";
+import { applyCleanFields, fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
 type SnapshotPayload = {
@@ -173,6 +173,63 @@ export function memoryClearSamples(): number {
   return doomed.length;
 }
 
+// -- private messages (in-memory, for the offline demo / degraded reads) ----
+let messageMemory: Message[] = [];
+let nextMessageId = 1;
+
+export function memoryInsertMessage(input: {
+  fromToken: string;
+  fromName: string;
+  toToken: string;
+  toName: string;
+  body: string;
+}): Message {
+  const body = validateMessageBody(input.body);
+  if (!input.fromToken || !input.toToken) {
+    throw new StoreError("validation", "both sender and recipient are required");
+  }
+  const created: Message = {
+    id: nextMessageId++,
+    fromToken: input.fromToken,
+    fromName: input.fromName || input.fromToken,
+    toToken: input.toToken,
+    toName: input.toName || input.toToken,
+    body,
+    read: false,
+    createdAt: new Date().toISOString(),
+  };
+  messageMemory = [...messageMemory, created];
+  return created;
+}
+
+export function memoryListUserMessages(userToken: string): Message[] {
+  return messageMemory
+    .filter((m) => m.fromToken === userToken || m.toToken === userToken)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() || b.id - a.id)
+    .slice(0, 500);
+}
+
+export function memoryListThread(userToken: string, peerToken: string): Message[] {
+  return messageMemory
+    .filter(
+      (m) =>
+        (m.fromToken === userToken && m.toToken === peerToken) ||
+        (m.fromToken === peerToken && m.toToken === userToken),
+    )
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.id - b.id)
+    .slice(-300);
+}
+
+export function memoryMarkThreadRead(userToken: string, peerToken: string): void {
+  messageMemory = messageMemory.map((m) =>
+    m.toToken === userToken && m.fromToken === peerToken && !m.read ? { ...m, read: true } : m,
+  );
+}
+
+export function memoryCountUnreadMessages(userToken: string): number {
+  return messageMemory.filter((m) => m.toToken === userToken && !m.read).length;
+}
+
 // -- comments (in-memory, for the offline demo / degraded reads) -------------
 let commentMemory: Map<number, Comment[]> | null = null;
 let nextCommentId = 1;
@@ -188,6 +245,15 @@ export function memoryListComments(itemId: number): Comment[] {
   return [...(map.get(itemId) ?? [])].sort(
     (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
   );
+}
+
+export function memoryGetComment(commentId: number): Comment | null {
+  if (!commentMemory) return null;
+  for (const list of commentMemory.values()) {
+    const found = list.find((comment) => comment.id === commentId);
+    if (found) return found;
+  }
+  return null;
 }
 
 export function memoryInsertComment(

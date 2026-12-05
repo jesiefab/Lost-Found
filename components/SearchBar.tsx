@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 type Props = {
   query: string;
   onQuery: (value: string) => void;
+  kind: string;
+  onKind: (value: string) => void;
   category: string;
   onCategory: (value: string) => void;
   status: string;
@@ -15,12 +17,15 @@ type Props = {
   onSort: (value: string) => void;
 };
 
+const KINDS = ["lost", "found"];
 const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
 const STATUSES = ["open", "claimed", "returned"];
 
 export default function SearchBar({
   query,
   onQuery,
+  kind,
+  onKind,
   category,
   onCategory,
   status,
@@ -74,6 +79,23 @@ export default function SearchBar({
           id="filters-panel"
           className="absolute left-0 top-full z-20 mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
         >
+          <label className="sr-only" htmlFor="kind">
+            Kind
+          </label>
+          <select
+            id="kind"
+            className="field"
+            value={kind}
+            onChange={(event) => onKind(event.target.value)}
+          >
+            <option value="">lost or found</option>
+            {KINDS.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+
           <label className="sr-only" htmlFor="category">
             Category
           </label>

@@ -12,21 +12,27 @@
  * dropped.
  */
 
-import type { Comment, Item, Notification, NotificationType } from "../dsa/types";
+import type { Comment, Item, Message, Notification, NotificationType } from "../dsa/types";
 import {
   claimItem as prismaClaimItem,
   clearSamples as prismaClearSamples,
+  countUnreadMessages as prismaCountUnreadMessages,
   countUnreadNotifications as prismaCountUnreadNotifications,
   deleteComment as prismaDeleteComment,
   deleteItem as prismaDelete,
   deleteNotificationsForItem as prismaDeleteNotificationsForItem,
+  getComment as prismaGetComment,
   getItem as prismaGetItem,
   insertComment as prismaInsertComment,
+  insertMessage as prismaInsertMessage,
   insertItem as prismaInsert,
   insertNotification as prismaInsertNotification,
   listComments as prismaListComments,
   listItems,
   listNotifications as prismaListNotifications,
+  listThread as prismaListThread,
+  listUserMessages as prismaListUserMessages,
+  markThreadRead as prismaMarkThreadRead,
   markAllNotificationsRead as prismaMarkAllNotificationsRead,
   markNotificationRead as prismaMarkNotificationRead,
   updateItem as prismaUpdate,
@@ -44,9 +50,15 @@ import {
   memoryMarkAllNotificationsRead,
   memoryMarkNotificationRead,
   memoryGet,
+  memoryGetComment,
   memoryInsert,
   memoryInsertComment,
+  memoryInsertMessage,
   memoryList,
+  memoryCountUnreadMessages,
+  memoryListThread,
+  memoryListUserMessages,
+  memoryMarkThreadRead,
   memoryListComments,
   memorySize,
   memoryUpdate,
@@ -178,6 +190,11 @@ export async function listComments(itemId: number): Promise<Comment[]> {
   }
 }
 
+export async function getComment(commentId: number): Promise<Comment | null> {
+  if (snapshotMode()) return memoryGetComment(commentId);
+  return prismaGetComment(commentId);
+}
+
 export async function insertComment(
   itemId: number,
   comment: { body: string; authorToken: string; authorName: string },
@@ -293,6 +310,74 @@ export async function deleteNotificationsForItem(itemId: number): Promise<void> 
     if (se instanceof StoreError && se.code === "unavailable") {
       memoryDeleteNotificationsForItem(itemId);
       return;
+    }
+    throw error;
+  }
+}
+
+// -- private messages --------------------------------------------------------
+
+export async function insertMessage(input: {
+  fromToken: string;
+  fromName: string;
+  toToken: string;
+  toName: string;
+  body: string;
+}): Promise<Message> {
+  if (snapshotMode()) return memoryInsertMessage(input);
+  try {
+    return await prismaInsertMessage(input);
+  } catch (error) {
+    return refuseWrite(error) as never;
+  }
+}
+
+export async function listUserMessages(userToken: string): Promise<Message[]> {
+  if (snapshotMode()) return memoryListUserMessages(userToken);
+  try {
+    return await prismaListUserMessages(userToken);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryListUserMessages(userToken);
+    }
+    throw error;
+  }
+}
+
+export async function listThread(userToken: string, peerToken: string): Promise<Message[]> {
+  if (snapshotMode()) return memoryListThread(userToken, peerToken);
+  try {
+    return await prismaListThread(userToken, peerToken);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryListThread(userToken, peerToken);
+    }
+    throw error;
+  }
+}
+
+export async function markThreadRead(userToken: string, peerToken: string): Promise<void> {
+  if (snapshotMode()) {
+    memoryMarkThreadRead(userToken, peerToken);
+    return;
+  }
+  try {
+    await prismaMarkThreadRead(userToken, peerToken);
+  } catch (error) {
+    refuseWrite(error);
+  }
+}
+
+export async function countUnreadMessages(userToken: string): Promise<number> {
+  if (snapshotMode()) return memoryCountUnreadMessages(userToken);
+  try {
+    return await prismaCountUnreadMessages(userToken);
+  } catch (error) {
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryCountUnreadMessages(userToken);
     }
     throw error;
   }

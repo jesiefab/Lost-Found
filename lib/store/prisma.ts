@@ -8,8 +8,8 @@
 
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus, type Notification, type NotificationType } from "../dsa/types";
-import { fieldsOf, validateCommentBody, validateNew, validatePatch } from "../validate";
+import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus, type Message, type Notification, type NotificationType } from "../dsa/types";
+import { fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
 const TIMEOUT_MS = 5000;
@@ -242,6 +242,23 @@ export async function listComments(itemId: number): Promise<Comment[]> {
   }
 }
 
+export async function getComment(commentId: number): Promise<Comment | null> {
+  try {
+    const row = await run(prisma.comment.findUnique({ where: { id: BigInt(commentId) } }));
+    if (!row) return null;
+    return {
+      id: Number(row.id),
+      itemId: Number(row.itemId),
+      body: row.body,
+      authorToken: row.authorToken,
+      authorName: row.authorName,
+      createdAt: row.createdAt.toISOString(),
+    };
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
 export async function insertComment(
   itemId: number,
   comment: { body: string; authorToken: string; authorName: string },
@@ -415,6 +432,121 @@ export async function markAllNotificationsRead(recipientToken: string): Promise<
 export async function deleteNotificationsForItem(itemId: number): Promise<void> {
   try {
     await run(prisma.notification.deleteMany({ where: { itemId: BigInt(itemId) } }));
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+// -- private messages --------------------------------------------------------
+
+type MessageRowShape = {
+  id: bigint;
+  fromToken: string;
+  fromName: string;
+  toToken: string;
+  toName: string;
+  body: string;
+  read: boolean;
+  createdAt: Date;
+};
+
+function toMessage(row: MessageRowShape): Message {
+  return {
+    id: Number(row.id),
+    fromToken: row.fromToken,
+    fromName: row.fromName,
+    toToken: row.toToken,
+    toName: row.toName,
+    body: row.body,
+    read: row.read,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+export async function insertMessage(input: {
+  fromToken: string;
+  fromName: string;
+  toToken: string;
+  toName: string;
+  body: string;
+}): Promise<Message> {
+  const body = validateMessageBody(input.body);
+  if (!input.fromToken || !input.toToken) {
+    throw new StoreError("validation", "both sender and recipient are required");
+  }
+  try {
+    const created = await run(
+      prisma.message.create({
+        data: {
+          fromToken: input.fromToken,
+          fromName: input.fromName || input.fromToken,
+          toToken: input.toToken,
+          toName: input.toName || input.toToken,
+          body,
+        },
+      }),
+    );
+    return toMessage(created);
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+/** Newest 500 messages involving the user; the inbox folds these into rows. */
+export async function listUserMessages(userToken: string): Promise<Message[]> {
+  try {
+    const rows = await run(
+      prisma.message.findMany({
+        where: { OR: [{ fromToken: userToken }, { toToken: userToken }] },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: 500,
+      }),
+    );
+    return rows.map(toMessage);
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+/** One thread, oldest first. Scoped to the user so it cannot read someone else's. */
+export async function listThread(userToken: string, peerToken: string): Promise<Message[]> {
+  try {
+    // Newest 300 first, then reversed to reading order: `asc` + take would keep
+    // the oldest 300 and hide the messages a user just sent.
+    const rows = await run(
+      prisma.message.findMany({
+        where: {
+          OR: [
+            { fromToken: userToken, toToken: peerToken },
+            { fromToken: peerToken, toToken: userToken },
+          ],
+        },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: 300,
+      }),
+    );
+    return rows.reverse().map(toMessage);
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function markThreadRead(userToken: string, peerToken: string): Promise<void> {
+  try {
+    await run(
+      prisma.message.updateMany({
+        where: { toToken: userToken, fromToken: peerToken, read: false },
+        data: { read: true },
+      }),
+    );
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function countUnreadMessages(userToken: string): Promise<number> {
+  try {
+    return await run(prisma.message.count({ where: { toToken: userToken, read: false } }));
   } catch (error) {
     throw toStoreError(error);
   }

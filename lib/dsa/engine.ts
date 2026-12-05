@@ -217,6 +217,14 @@ export class SearchEngine {
       allowed = new Set(range.ids);
       nodesVisited = range.nodesVisited;
     }
+    if (filters.kind) {
+      const wanted = filters.kind.trim().toLowerCase();
+      const subset = new Set<number>();
+      for (const [itemId, item] of this.items) {
+        if (item.kind.toLowerCase() === wanted) subset.add(itemId);
+      }
+      allowed = allowed === null ? subset : intersect(allowed, subset);
+    }
     if (filters.category) {
       const wanted = filters.category.trim().toLowerCase();
       const subset = new Set<number>();

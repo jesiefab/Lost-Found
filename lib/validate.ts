@@ -31,6 +31,7 @@ export const EDITABLE_FIELDS = [
 export const MAX_TITLE = 160;
 export const MAX_TEXT = 2000;
 export const MAX_COMMENT = 1000;
+export const MAX_MESSAGE = 2000;
 
 /** Clean fields still in column (snake_case) form. */
 export type CleanFields = {
@@ -51,6 +52,16 @@ export function validateCommentBody(value: unknown): string {
   if (!trimmed) throw new StoreError("validation", "comment cannot be empty");
   if (trimmed.length > MAX_COMMENT) {
     throw new StoreError("validation", `comment is longer than ${MAX_COMMENT} characters`);
+  }
+  return trimmed;
+}
+
+export function validateMessageBody(value: unknown): string {
+  if (typeof value !== "string") throw new StoreError("validation", "message must be text");
+  const trimmed = value.trim();
+  if (!trimmed) throw new StoreError("validation", "message cannot be empty");
+  if (trimmed.length > MAX_MESSAGE) {
+    throw new StoreError("validation", `message is longer than ${MAX_MESSAGE} characters`);
   }
   return trimmed;
 }

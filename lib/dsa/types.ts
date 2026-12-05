@@ -73,7 +73,57 @@ export type Notification = {
 
 export type PublicNotification = Omit<Notification, "recipientToken">;
 
+/** One private message between two signed-in users. */
+export type Message = {
+  id: number;
+  fromToken: string;
+  fromName: string;
+  toToken: string;
+  toName: string;
+  body: string;
+  read: boolean;
+  createdAt: string;
+};
+
+/** The inbox row: the other person, their latest line, and unread count. */
+export type Conversation = {
+  token: string;
+  name: string;
+  preview: string;
+  lastAt: string;
+  unread: number;
+};
+
+/**
+ * Fold a user's messages into one row per other person. `messages` must be
+ * newest first, which is how both stores return them.
+ */
+export function toConversations(messages: Message[], userToken: string): Conversation[] {
+  const rows = new Map<string, Conversation>();
+  for (const message of messages) {
+    const outgoing = message.fromToken === userToken;
+    const peerToken = outgoing ? message.toToken : message.fromToken;
+    if (!peerToken || peerToken === userToken) continue;
+    const existing = rows.get(peerToken);
+    if (!existing) {
+      rows.set(peerToken, {
+        token: peerToken,
+        name: (outgoing ? message.toName : message.fromName) || "Unknown user",
+        preview: message.body.slice(0, 120),
+        lastAt: message.createdAt,
+        unread: !outgoing && !message.read ? 1 : 0,
+      });
+    } else if (!outgoing && !message.read) {
+      existing.unread += 1;
+    }
+  }
+  return [...rows.values()].sort(
+    (left, right) => new Date(right.lastAt).getTime() - new Date(left.lastAt).getTime(),
+  );
+}
+
 export type Filters = {
+  kind?: string | null;
   category?: string | null;
   status?: string | null;
   dateFrom?: string | null;

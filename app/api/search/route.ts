@@ -17,6 +17,7 @@ export async function GET(request: Request): Promise<Response> {
 
     const sortParam = params.get("sort");
     const filters: Filters = {
+      kind: params.get("kind") || null,
       category: params.get("category") || null,
       status: params.get("status") || null,
       dateFrom: params.get("from") || null,

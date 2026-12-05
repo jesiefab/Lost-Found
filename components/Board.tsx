@@ -7,6 +7,7 @@ import AlgorithmsPanel from "./AlgorithmsPanel";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
 import NotificationBell from "./NotificationBell";
+import MessagesButton from "./MessagesButton";
 import AuthButton from "./AuthButton";
 import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
@@ -85,6 +86,7 @@ async function signOutWithGoogle() {
 
 export default function Board() {
   const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
@@ -154,6 +156,7 @@ export default function Board() {
     const params = new URLSearchParams();
     const trimmed = query.trim();
     if (trimmed) params.set("q", trimmed);
+    if (kind) params.set("kind", kind);
     if (category) params.set("category", category);
     if (status) params.set("status", status);
     if (from) params.set("from", from);
@@ -176,7 +179,7 @@ export default function Board() {
     } finally {
       if (!next.signal.aborted) setLoading(false);
     }
-  }, [query, category, status, from, sort, loadSuggestions, showToast]);
+  }, [query, kind, category, status, from, sort, loadSuggestions, showToast]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -329,6 +332,7 @@ export default function Board() {
           {signedIn ? (
             <>
               <NotificationBell signedIn={signedIn} />
+              <MessagesButton signedIn={signedIn} />
               <a
                 href="/my-reports"
                 className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
@@ -369,6 +373,8 @@ export default function Board() {
             setQuery(value);
             setActiveChip(null);
           }}
+          kind={kind}
+          onKind={setKind}
           category={category}
           onCategory={setCategory}
           status={status}

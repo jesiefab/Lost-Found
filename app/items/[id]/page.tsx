@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import NotificationBell from "@/components/NotificationBell";
+import MessagesButton from "@/components/MessagesButton";
 import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
@@ -57,6 +58,7 @@ async function postAuth(path: string) {
 export default function ItemDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id ?? "";
+  const router = useRouter();
 
   const [item, setItem] = useState<PublicItem | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -69,6 +71,11 @@ export default function ItemDetailPage() {
   const [posting, setPosting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [editOpen, setEditOpen] = useState(false);
+  const [messageTarget, setMessageTarget] = useState<{ commentId?: number; name: string } | null>(
+    null,
+  );
+  const [messageDraft, setMessageDraft] = useState("");
+  const [messageSending, setMessageSending] = useState(false);
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
@@ -159,6 +166,52 @@ export default function ItemDetailPage() {
     }
   }
 
+  async function markReturned() {
+    try {
+      await api(`/api/items/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: "returned" }),
+      });
+      showToast(`#${id} marked returned`);
+      void loadItem();
+    } catch (error) {
+      showToast((error as Error).message, "error");
+    }
+  }
+
+  async function deleteItem() {
+    if (!item) return;
+    if (!window.confirm(`Delete #${item.id} “${item.title}”?`)) return;
+    try {
+      await api(`/api/items/${id}`, { method: "DELETE" });
+      router.push("/");
+    } catch (error) {
+      showToast((error as Error).message, "error");
+    }
+  }
+
+  async function sendMessage() {
+    const text = messageDraft.trim();
+    if (!text || !messageTarget) return;
+    const recipient = messageTarget.commentId
+      ? { commentId: messageTarget.commentId }
+      : { itemId: Number(id) };
+    setMessageSending(true);
+    try {
+      await api("/api/messages", {
+        method: "POST",
+        body: JSON.stringify({ ...recipient, body: text }),
+      });
+      setMessageDraft("");
+      setMessageTarget(null);
+      showToast("Message sent");
+    } catch (error) {
+      showToast((error as Error).message, "error");
+    } finally {
+      setMessageSending(false);
+    }
+  }
+
   async function submitEdit(values: EditValues) {
     try {
       await api(`/api/items/${id}`, {
@@ -210,6 +263,7 @@ export default function ItemDetailPage() {
           <h1 className="text-sm font-medium text-slate-500">Report #{item.id}</h1>
           <span className="ml-auto" />
           <NotificationBell signedIn={signedIn} />
+          <MessagesButton signedIn={signedIn} />
           {signedIn ? (
             <button
               type="button"
@@ -244,14 +298,41 @@ export default function ItemDetailPage() {
             <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
               {item.status} · #{item.id}
             </span>
-            {item.mine && (
+            {signedIn && !item.mine && (
               <button
                 type="button"
-                onClick={() => setEditOpen(true)}
-                className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-700"
+                onClick={() => setMessageTarget({ name: item.reporter || "the reporter" })}
+                className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
-                Update
+                Message reporter
               </button>
+            )}
+            {item.mine && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setEditOpen(true)}
+                  className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-700"
+                >
+                  Update
+                </button>
+                {item.status !== "returned" && (
+                  <button
+                    type="button"
+                    onClick={() => void markReturned()}
+                    className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  >
+                    Mark returned
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void deleteItem()}
+                  className="rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+                >
+                  Delete
+                </button>
+              </>
             )}
           </div>
 
@@ -299,15 +380,26 @@ export default function ItemDetailPage() {
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-slate-700 whitespace-pre-wrap">{c.body}</p>
-                  {c.canDelete && (
-                    <div className="mt-2">
-                      <button
-                        type="button"
-                        onClick={() => void deleteComment(c.id)}
-                        className="rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
-                      >
-                        Delete
-                      </button>
+                  {(c.canDelete || (signedIn && !c.mine)) && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {signedIn && !c.mine && (
+                        <button
+                          type="button"
+                          onClick={() => setMessageTarget({ commentId: c.id, name: c.author })}
+                          className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                        >
+                          Message
+                        </button>
+                      )}
+                      {c.canDelete && (
+                        <button
+                          type="button"
+                          onClick={() => void deleteComment(c.id)}
+                          className="rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      )}
                     </div>
                   )}
                 </li>
@@ -351,6 +443,52 @@ export default function ItemDetailPage() {
           )}
         </section>
       </main>
+
+      {messageTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+          <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-sm font-semibold text-slate-800">
+                Message {messageTarget.name}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setMessageTarget(null)}
+                className="text-xs text-slate-500 hover:text-slate-800"
+              >
+                Close
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              About report #{item.id} “{item.title}”. Only the two of you can read this.
+            </p>
+            <textarea
+              value={messageDraft}
+              onChange={(event) => setMessageDraft(event.target.value)}
+              rows={4}
+              placeholder="Write a private message…"
+              className="mt-3 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+            />
+            <div className="mt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setMessageTarget(null)}
+                className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => void sendMessage()}
+                disabled={messageSending || !messageDraft.trim()}
+                className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
+              >
+                {messageSending ? "Sending…" : "Send"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <EditItemDialog
         open={editOpen}
