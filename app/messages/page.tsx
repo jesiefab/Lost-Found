@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import type { Conversation, Message } from "@/lib/dsa/types";
 
 type Toast = { message: string; kind: "info" | "error" };
@@ -147,8 +148,8 @@ export default function MessagesPage() {
     return (
       <div className="flex min-h-screen items-center justify-center" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-white" />
-          <p className="text-sm text-white/70">Loading messages…</p>
+          <LoadingSpinner />
+          <p className="text-sm text-slate-500">Loading messages…</p>
         </div>
       </div>
     );
