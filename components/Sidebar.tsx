@@ -10,9 +10,10 @@ type SessionUser = {
   image?: string | null;
 } | null;
 
-type NavKey = "finds" | "losts" | "messages" | "notifications";
+type NavKey = "browse" | "finds" | "losts" | "messages" | "notifications";
 
 const NAV: { key: NavKey; href: string; label: string }[] = [
+  { key: "browse", href: "/", label: "Browse" },
   { key: "finds", href: "/my-reports?kind=found", label: "My Finds" },
   { key: "losts", href: "/my-reports?kind=lost", label: "My Losts" },
   { key: "messages", href: "/messages", label: "Messages" },
@@ -73,6 +74,25 @@ function PersonIcon() {
 }
 
 function NavIcon({ name }: { name: NavKey }) {
+  if (name === "browse") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={ICON_CLASS}
+        aria-hidden="true"
+      >
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+      </svg>
+    );
+  }
   if (name === "finds") {
     return (
       <svg
@@ -240,15 +260,17 @@ export default function Sidebar({
     return () => document.removeEventListener("mousedown", handler);
   }, [menuOpen]);
 
-  const activeKey: NavKey | null = pathname.startsWith("/messages")
-    ? "messages"
-    : pathname.startsWith("/notifications")
-      ? "notifications"
-      : pathname === "/my-reports" && kind === "found"
-        ? "finds"
-        : pathname === "/my-reports" && kind === "lost"
-          ? "losts"
-          : null;
+  const activeKey: NavKey | null = pathname === "/"
+    ? "browse"
+    : pathname.startsWith("/messages")
+      ? "messages"
+      : pathname.startsWith("/notifications")
+        ? "notifications"
+        : pathname === "/my-reports" && kind === "found"
+          ? "finds"
+          : pathname === "/my-reports" && kind === "lost"
+            ? "losts"
+            : null;
 
   const displayName = user
     ? user.name?.trim() || user.email?.split("@")[0] || "Signed in"
