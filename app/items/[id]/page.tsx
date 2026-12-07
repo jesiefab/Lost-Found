@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
 
@@ -233,7 +234,7 @@ export default function ItemDetailPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <LoadingSpinner />
           <p className="text-sm text-slate-500">Loading…</p>
         </div>
       </div>

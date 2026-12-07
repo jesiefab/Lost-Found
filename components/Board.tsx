@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
+import LoadingSpinner from "./LoadingSpinner";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
 import SearchBar from "./SearchBar";
@@ -287,7 +288,7 @@ export default function Board() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <LoadingSpinner />
           <p className="text-sm text-slate-500">Loading…</p>
         </div>
       </div>
