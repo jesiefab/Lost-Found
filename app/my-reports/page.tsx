@@ -158,22 +158,6 @@ function MyReportsContent() {
         ) : (
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              {KIND_FILTERS.map((option) => {
-                const active = option.value === kind;
-                return (
-                  <button
-                    key={option.label}
-                    type="button"
-                    onClick={() =>
-                      router.replace(option.value ? `/my-reports?kind=${option.value}` : "/my-reports")
-                    }
-                    aria-pressed={active}
-                    className={active ? "chip chip-active" : "chip"}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
               <span className="ml-auto text-xs text-slate-500">
                 {visible.length} {visible.length === 1 ? "item" : "items"} reported by you
               </span>

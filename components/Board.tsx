@@ -296,6 +296,11 @@ export default function Board() {
 
   return (
     <div className="min-h-full">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10"
+        style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}
+      />
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <StoreBadge store={payload?.store ?? null} />
@@ -333,10 +338,11 @@ export default function Board() {
         />
       </section>
 
-      <main className="mx-auto grid max-w-7xl gap-4 px-4 py-4 lg:grid-cols-[15rem_minmax(0,1fr)_23rem]">
-        <aside className="order-2 lg:order-1">
-          <h2 className="panel-label mb-2">suggestions</h2>
-          <div className="space-y-0.5 text-sm text-slate-500">
+      <div className="mx-auto max-w-7xl px-4 pt-4">
+          <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/50">
+            suggestions
+          </h2>
+          <div className="flex flex-wrap items-center gap-1.5 text-sm text-white/55">
             {suggestions.length === 0 ? (
               <p>{suggestionNote}</p>
             ) : (
@@ -348,19 +354,20 @@ export default function Board() {
                     setQuery(suggestion.term);
                     setActiveChip(null);
                   }}
-                  className="flex w-full items-baseline justify-between gap-2 rounded px-1 py-0.5 text-left hover:bg-slate-100"
+                  className="inline-flex max-w-[16rem] items-baseline gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[13px] text-white/90 transition hover:border-white/40 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                 >
-                  <span className="truncate text-sm text-slate-700">{suggestion.term}</span>
-                  <span className="font-mono text-[11px] tabular-nums text-slate-500">
+                  <span className="truncate">{suggestion.term}</span>
+                  <span className="font-mono text-[10px] tabular-nums text-white/55">
                     {suggestion.df}
                   </span>
                 </button>
               ))
             )}
           </div>
-        </aside>
+      </div>
 
-        <section className="order-1 min-w-0 lg:order-2">
+      <main className="mx-auto max-w-7xl px-4 py-4">
+        <section className="min-w-0">
           <ResultsList
             payload={payload}
             loading={loading}
