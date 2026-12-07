@@ -28,12 +28,34 @@ function Action({
       onClick={onClick}
       className={
         danger
-          ? "rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
-          : "rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+          ? "rounded border border-[#e5b8b2] bg-[#fdf5ee] px-2.5 py-1 text-[12px] font-medium text-[#a32a25] hover:bg-[#fbe9e5]"
+          : "rounded border border-[#d9d5c4] bg-[#fdfbf1] px-2.5 py-1 text-[12px] font-medium text-[#3c3c32] shadow-sm hover:bg-white"
       }
     >
       {label}
     </button>
+  );
+}
+
+function KindBadge({ kind }: { kind: PublicItem["kind"] }) {
+  return (
+    <span
+      className={
+        "shrink-0 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] " +
+        (kind === "lost" ? "bg-[#f7e0a8] text-[#7a5312]" : "bg-[#d9e6c9] text-[#2f5a35]")
+      }
+    >
+      {kind}
+    </span>
+  );
+}
+
+function StatusBadge({ status }: { status: ItemStatus }) {
+  if (status !== "returned") return <span>{status}</span>;
+  return (
+    <span className="rounded bg-[#3f7a4c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-white">
+      {status}
+    </span>
   );
 }
 
@@ -48,50 +70,50 @@ function Card({
   onClaim: Props["onClaim"];
   onDelete: Props["onDelete"];
 }) {
+  const meta = [item.category, item.location, item.date_iso, item.reporter ? `by ${item.reporter}` : ""]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
-    <article className="relative rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-slate-300 hover:shadow">
-      <div className="flex flex-wrap items-start gap-2">
-        <span
-          className={
-            item.kind === "lost"
-              ? "rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800"
-              : "rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-800"
-          }
-        >
-          {item.kind}
-        </span>
-        <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug">
-          <Link href={`/items/${item.id}`} className="hover:underline after:absolute after:inset-0">{item.title}</Link>
+    <article
+      className="relative mb-5 break-inside-avoid rounded-[10px] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.22)]"
+      style={{ background: "#f4f1e2" }}
+    >
+      <div className="flex items-start gap-2">
+        <KindBadge kind={item.kind} />
+        <h3 className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-[#2c2c24]">
+          <Link href={`/items/${item.id}`} className="hover:underline after:absolute after:inset-0">
+            {item.title}
+          </Link>
         </h3>
-        <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
-          {item.status} · #{item.id}
+        <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[#6f6d5c]">
+          <StatusBadge status={item.status} />
+          <span className="font-mono">#{item.id}</span>
+          <Link
+            href={`/items/${item.id}`}
+            aria-label={`Open report #${item.id}`}
+            className="text-[#4a7150] hover:text-[#2f5a35]"
+          >
+            →
+          </Link>
         </span>
       </div>
 
-      <p className="mt-1 text-xs text-slate-500">
-        {[item.category, item.location, item.date_iso, item.reporter ? `by ${item.reporter}` : ""]
-          .filter(Boolean)
-          .join(" · ")}
-      </p>
+      <p className="mt-1.5 font-serif text-[12.5px] leading-snug text-[#6d6b59]">{meta}</p>
 
       {item.description && (
-        <p className="mt-1 line-clamp-2 text-sm text-slate-700">{item.description}</p>
-      )}
-
-      {item.tags.length > 0 && (
-        <p className="mt-1 flex flex-wrap gap-1">
-          {item.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600"
-            >
-              {tag}
-            </span>
-          ))}
+        <p className="mt-2 whitespace-pre-line font-serif text-[15px] leading-[1.45] text-[#2e2e26]">
+          {item.description}
         </p>
       )}
 
-      <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
+      {item.tags.length > 0 && (
+        <p className="mt-2 font-serif text-[11.5px] uppercase tracking-[0.04em] text-[#8b8873]">
+          {item.tags.join(" · ")}
+        </p>
+      )}
+
+      <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
         {!item.mine && item.kind !== "lost" && (
           <Action label="I think this is mine" onClick={() => onClaim(item)} />
         )}
@@ -143,36 +165,39 @@ export default function ResultsList({ payload, loading, onStatus, onClaim, onDel
 
   return (
     <>
-      <div className="mb-2 flex flex-wrap items-baseline gap-x-2">
-        <h2 className="panel-label">results</h2>
-        <span className="text-sm font-semibold">
+      <div className="mb-3 flex flex-wrap items-baseline gap-x-2">
+        <h2 className="font-mono text-[11px] uppercase tracking-wider text-white/55">results</h2>
+        <span className="text-sm font-semibold text-white">
           {payload?.count ?? 0} {payload?.count === 1 ? "result" : "results"}
         </span>
-        {loading && <span className="text-xs text-slate-400">searching…</span>}
-        <span className="text-xs text-slate-500">{note}</span>
+        {loading && <span className="text-xs text-white/45">searching…</span>}
+        <span className="text-xs text-white/50">{note}</span>
       </div>
 
-      <div className="space-y-2" aria-live="polite">
-        {payload && payload.count === 0 && (
-          <p className="rounded-lg border border-dashed border-slate-300 px-3 py-6 text-sm text-slate-500">
-            {payload.note ||
-              (payload.mode === "browse"
-                ? "The board is empty. Clear sample rows removed everything — report an item to start again."
-                : "Nothing matches. Prefix matching means “payo” finds “payong”, but “yong” does not.")}
-          </p>
-        )}
+      {payload && payload.count === 0 && (
+        <p
+          aria-live="polite"
+          className="max-w-2xl rounded-lg border border-dashed border-white/25 px-3 py-6 text-sm text-white/65"
+        >
+          {payload.note ||
+            (payload.mode === "browse"
+              ? "The board is empty. Clear sample rows removed everything — report an item to start again."
+              : "Nothing matches. Prefix matching means “payo” finds “payong”, but “yong” does not.")}
+        </p>
+      )}
 
+      <div className="columns-1 gap-5 sm:columns-2 xl:columns-3" aria-live="polite">
         {shown.map((item) => (
           <Card key={item.id} item={item} onStatus={onStatus} onClaim={onClaim} onDelete={onDelete} />
         ))}
-
-        {hasMore && (
-          <>
-            <div ref={sentinelRef} className="h-1" aria-hidden="true" />
-            <p className="py-2 text-center text-xs text-slate-400">Loading more…</p>
-          </>
-        )}
       </div>
+
+      {hasMore && (
+        <>
+          <div ref={sentinelRef} className="h-1" aria-hidden="true" />
+          <p className="py-2 text-center text-xs text-white/45">Loading more…</p>
+        </>
+      )}
     </>
   );
 }
