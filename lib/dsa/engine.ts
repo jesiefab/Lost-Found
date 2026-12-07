@@ -217,14 +217,6 @@ export class SearchEngine {
       allowed = new Set(range.ids);
       nodesVisited = range.nodesVisited;
     }
-    if (filters.kind) {
-      const wanted = filters.kind.trim().toLowerCase();
-      const subset = new Set<number>();
-      for (const [itemId, item] of this.items) {
-        if (item.kind.toLowerCase() === wanted) subset.add(itemId);
-      }
-      allowed = allowed === null ? subset : intersect(allowed, subset);
-    }
     if (filters.category) {
       const wanted = filters.category.trim().toLowerCase();
       const subset = new Set<number>();
@@ -269,8 +261,8 @@ export class SearchEngine {
   private browse(filters: Filters): SearchResult {
     const allowed = this.allowedIds(filters);
     const allowedIds = allowed.ids;
-    const traversal = filters.sort === "oldest" ? this.tree.oldestFirst() : this.tree.newestFirst();
-    const ids = traversal
+    const ids = this.tree
+      .newestFirst()
       .filter((itemId) => allowedIds === null || allowedIds.has(itemId));
     const items = ids
       .filter((itemId) => this.items.has(itemId))
@@ -294,9 +286,36 @@ export class SearchEngine {
     };
   }
 
+  /**
+   * A query that survives the trim but tokenizes to nothing — a single letter,
+   * a bare stopword — is still a search. Answering it with browse order would
+   * read as "these 500 rows match your letters", so it matches nothing instead.
+   */
+  private noTokens(query: string, filters: Filters): SearchResult {
+    return {
+      query,
+      tokens: [],
+      mode: "search",
+      ids: [],
+      items: [],
+      indexed: null,
+      linear: null,
+      equal: null,
+      onlyIndexed: [],
+      onlyLinear: [],
+      corpusSize: this.items.size,
+      indexStats: this.indexStats,
+      sort: null,
+      note: "the query has no searchable tokens — one letter or a stopword matches nothing",
+      tree: this.treeStats(null, filters),
+    };
+  }
+
   search(query: string, filters: Filters = {}, timingRuns: number = TIMING_RUNS): SearchResult {
     const queryTokens = tokenize(query);
-    if (!queryTokens.length) return query.trim() ? this.noSearchTerms(timingRuns) : this.browse(filters);
+    if (!queryTokens.length) {
+      return query.trim() ? this.noTokens(query, filters) : this.browse(filters);
+    }
 
     const indexed = this.measure(() => this.indexedIds(queryTokens), timingRuns);
     const linear = this.measure(() => this.linearIds(queryTokens), timingRuns);
@@ -312,8 +331,7 @@ export class SearchEngine {
       .filter((itemId) => this.items.has(itemId))
       .map((itemId) => this.items.get(itemId) as Item);
     const counts = SearchEngine.matchedCounts(candidates, queryTokens);
-    const newestFirst = filters.sort !== "oldest";
-    const { ordered, stats } = sortRanked(candidates, counts, newestFirst);
+    const { ordered, stats } = sortRanked(candidates, counts);
 
     const indexedMetrics: PathMetrics = {
       itemsExamined: indexed.ids.size,
@@ -342,55 +360,6 @@ export class SearchEngine {
       sort: stats,
       note: "",
       tree: this.treeStats(allowed.nodesVisited, filters),
-    };
-  }
-
-  /**
-   * A non-empty query made only of ignored words searches for nothing. Returning
-   * an empty set keeps it honest; browsing here would answer a query the user
-   * never asked. Both paths still report, so the mandated comparison holds.
-   */
-  private noSearchTerms(timingRuns: number): SearchResult {
-    const indexed = this.measure(
-      () => ({
-        ids: new Set<number>(),
-        diagnostics: { trie_nodes_visited: 0, terms_enumerated: 0, postings_read: 0 },
-      }),
-      timingRuns,
-    );
-    const linear = this.measure(
-      () => ({
-        ids: new Set<number>(),
-        diagnostics: { prefix_tests: 0, items_short_circuited: 0 },
-      }),
-      timingRuns,
-    );
-    const indexedMetrics: PathMetrics = {
-      itemsExamined: 0,
-      computeMs: indexed.ms,
-      diagnostics: indexed.diagnostics,
-    };
-    const linearMetrics: PathMetrics = {
-      itemsExamined: this.items.size,
-      computeMs: linear.ms,
-      diagnostics: linear.diagnostics,
-    };
-    return {
-      query: "",
-      tokens: [],
-      mode: "search",
-      ids: [],
-      items: [],
-      indexed: indexedMetrics,
-      linear: linearMetrics,
-      equal: true,
-      onlyIndexed: [],
-      onlyLinear: [],
-      corpusSize: this.items.size,
-      indexStats: this.indexStats,
-      sort: { comparisons: 0, shifts: 0 },
-      note: "every word in that query was ignored as a common word — nothing was searched",
-      tree: this.treeStats(null, {}),
     };
   }
 
@@ -469,6 +438,9 @@ function pathPayload(metrics: PathMetrics | null): PathPayload | null {
   };
 }
 
+/** How many cards a response carries; `count`/`ids` stay exact. */
+export const PAYLOAD_ITEM_LIMIT = 50;
+
 export function toPayload(result: SearchResult): SearchPayload {
   const ratioItems =
     result.indexed && result.linear && result.indexed.itemsExamined > 0
@@ -486,7 +458,16 @@ export function toPayload(result: SearchResult): SearchPayload {
     corpus_size: result.corpusSize,
     count: result.ids.length,
     ids: result.ids,
-    items: result.items.map(toPublic),
+    // The browser renders at most this many cards; shipping every matching row
+    // (502 on browse) made each keystroke a ~430 KB download. Inline data-URL
+    // photos are replaced by the per-item URL so the list stays small.
+    items: result.items.slice(0, PAYLOAD_ITEM_LIMIT).map((item) => {
+      const row = toPublic(item);
+      const src = row.image ?? "";
+      return src.startsWith("data:")
+        ? { ...row, image: `/api/items/${row.id}/photo` }
+        : row;
+    }),
     indexed: pathPayload(result.indexed),
     linear: pathPayload(result.linear),
     ratio: { items: ratioItems, time: ratioTime },

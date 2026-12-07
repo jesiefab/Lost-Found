@@ -1,0 +1,14 @@
+.env
+.env.local
+.env.*.local
+.dev.vars
+.open-next
+deploy-out
+deploy.manifest.json
+worker-entry.js
+wrangler.jsonc
+freebuff.wrangler.jsonc
+open-next.config.ts
+node_modules
+.next
+*.log

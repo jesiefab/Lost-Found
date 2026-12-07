@@ -12,54 +12,20 @@
  * dropped.
  */
 
-import type { Comment, Item, Message, Notification, NotificationType } from "../dsa/types";
+import type { Item } from "../dsa/types";
 import {
-  claimItem as prismaClaimItem,
-  clearSamples as prismaClearSamples,
-  countUnreadMessages as prismaCountUnreadMessages,
-  countUnreadNotifications as prismaCountUnreadNotifications,
-  deleteComment as prismaDeleteComment,
-  deleteItem as prismaDelete,
-  deleteNotificationsForItem as prismaDeleteNotificationsForItem,
-  getComment as prismaGetComment,
-  getItem as prismaGetItem,
-  insertComment as prismaInsertComment,
-  insertMessage as prismaInsertMessage,
-  insertItem as prismaInsert,
-  insertNotification as prismaInsertNotification,
-  listComments as prismaListComments,
+  clearSamples as supabaseClearSamples,
+  deleteItem as supabaseDelete,
+  insertItem as supabaseInsert,
   listItems,
-  listNotifications as prismaListNotifications,
-  listThread as prismaListThread,
-  listUserMessages as prismaListUserMessages,
-  markThreadRead as prismaMarkThreadRead,
-  markAllNotificationsRead as prismaMarkAllNotificationsRead,
-  markNotificationRead as prismaMarkNotificationRead,
-  updateItem as prismaUpdate,
-} from "./prisma";
+  updateItem as supabaseUpdate,
+} from "./supabase";
 import {
   SNAPSHOT_META,
-  memoryClaimItem,
   memoryClearSamples,
-  memoryCountUnreadNotifications,
   memoryDelete,
-  memoryDeleteComment,
-  memoryDeleteNotificationsForItem,
-  memoryInsertNotification,
-  memoryListNotifications,
-  memoryMarkAllNotificationsRead,
-  memoryMarkNotificationRead,
-  memoryGet,
-  memoryGetComment,
   memoryInsert,
-  memoryInsertComment,
-  memoryInsertMessage,
   memoryList,
-  memoryCountUnreadMessages,
-  memoryListThread,
-  memoryListUserMessages,
-  memoryMarkThreadRead,
-  memoryListComments,
   memorySize,
   memoryUpdate,
   snapshotItems,
@@ -67,6 +33,18 @@ import {
 import { StoreError, type BoardRead, type StoreState } from "./types";
 
 export { StoreError, type StoreState } from "./types";
+
+/**
+ * A very short-lived read cache. Filter clicks and refreshes within the same
+ * server instance reuse one Supabase round trip instead of paying it again;
+ * every write drops it, so a new post shows up on the next request.
+ */
+const CACHE_MS = 8000;
+let cachedItems: { at: number; items: Item[] } | null = null;
+
+function forgetBoard(): void {
+  cachedItems = null;
+}
 
 function snapshotMode(): boolean {
   return (process.env.STORE ?? "").trim().toLowerCase() === "snapshot";
@@ -85,7 +63,7 @@ function snapshotBoard(): StoreState {
 
 export function currentBoard(): StoreState {
   if (snapshotMode()) return snapshotBoard();
-  return { source: "prisma", writable: true, degraded: false, reason: "" };
+  return { source: "supabase", writable: true, degraded: false, reason: "" };
 }
 
 export async function readBoard(): Promise<BoardRead> {
@@ -93,10 +71,17 @@ export async function readBoard(): Promise<BoardRead> {
     return { items: memoryList(), board: snapshotBoard() };
   }
   try {
-    const items = await listItems();
+    const now = Date.now();
+    let items: Item[];
+    if (cachedItems && now - cachedItems.at < CACHE_MS) {
+      items = cachedItems.items;
+    } else {
+      items = await listItems();
+      cachedItems = { at: now, items };
+    }
     return {
       items,
-      board: {     source: "prisma", writable: true, degraded: false, reason: "", rows: items.length },
+      board: { source: "supabase", writable: true, degraded: false, reason: "", rows: items.length },
     };
   } catch (error) {
     if (!(error instanceof StoreError) || error.code !== "unavailable") throw error;
@@ -130,7 +115,9 @@ function refuseWrite(error: unknown): never {
 export async function insertRow(item: Item): Promise<Item> {
   if (snapshotMode()) return memoryInsert(item);
   try {
-    return await prismaInsert(item);
+    const saved = await supabaseInsert(item);
+    forgetBoard();
+    return saved;
   } catch (error) {
     return refuseWrite(error);
   }
@@ -143,250 +130,31 @@ export async function updateRow(
 ): Promise<Item> {
   if (snapshotMode()) return memoryUpdate(itemId, changes, ownerToken);
   try {
-    return await prismaUpdate(itemId, changes, ownerToken);
+    const saved = await supabaseUpdate(itemId, changes, ownerToken);
+    forgetBoard();
+    return saved;
   } catch (error) {
     return refuseWrite(error);
   }
 }
 
 export async function deleteRow(itemId: number, ownerToken: string): Promise<Item> {
-  if (snapshotMode()) {
-    const item = memoryDelete(itemId, ownerToken);
-    memoryDeleteNotificationsForItem(itemId);
-    return item;
-  }
+  if (snapshotMode()) return memoryDelete(itemId, ownerToken);
   try {
-    const item = await prismaDelete(itemId, ownerToken);
-    await prismaDeleteNotificationsForItem(itemId).catch(() => undefined);
-    return item;
+    const removed = await supabaseDelete(itemId, ownerToken);
+    forgetBoard();
+    return removed;
   } catch (error) {
     return refuseWrite(error);
-  }
-}
-
-export async function getItem(itemId: number): Promise<Item | null> {
-  if (snapshotMode()) return memoryGet(itemId) ?? null;
-  try {
-    return await prismaGetItem(itemId);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryGet(itemId) ?? null;
-    }
-    throw error;
-  }
-}
-
-export async function listComments(itemId: number): Promise<Comment[]> {
-  if (snapshotMode()) return memoryListComments(itemId);
-  try {
-    return await prismaListComments(itemId);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryListComments(itemId);
-    }
-    throw error;
-  }
-}
-
-export async function getComment(commentId: number): Promise<Comment | null> {
-  if (snapshotMode()) return memoryGetComment(commentId);
-  return prismaGetComment(commentId);
-}
-
-export async function insertComment(
-  itemId: number,
-  comment: { body: string; authorToken: string; authorName: string },
-): Promise<Comment> {
-  if (snapshotMode()) return memoryInsertComment(itemId, comment);
-  try {
-    return await prismaInsertComment(itemId, comment);
-  } catch (error) {
-    return refuseWrite(error) as never;
-  }
-}
-
-export async function deleteComment(
-  itemId: number,
-  commentId: number,
-  requesterToken: string,
-): Promise<void> {
-  if (snapshotMode()) {
-    memoryDeleteComment(itemId, commentId, requesterToken);
-    return;
-  }
-  try {
-    await prismaDeleteComment(itemId, commentId, requesterToken);
-  } catch (error) {
-    refuseWrite(error);
-  }
-}
-
-export async function claimItem(itemId: number): Promise<Item> {
-  if (snapshotMode()) return memoryClaimItem(itemId);
-  try {
-    return await prismaClaimItem(itemId);
-  } catch (error) {
-    return refuseWrite(error) as never;
-  }
-}
-
-export async function listNotifications(recipientToken: string): Promise<Notification[]> {
-  if (snapshotMode()) return memoryListNotifications(recipientToken);
-  try {
-    return await prismaListNotifications(recipientToken);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryListNotifications(recipientToken);
-    }
-    throw error;
-  }
-}
-
-export async function countUnreadNotifications(recipientToken: string): Promise<number> {
-  if (snapshotMode()) return memoryCountUnreadNotifications(recipientToken);
-  try {
-    return await prismaCountUnreadNotifications(recipientToken);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryCountUnreadNotifications(recipientToken);
-    }
-    throw error;
-  }
-}
-
-export async function insertNotification(input: {
-  recipientToken: string;
-  type: NotificationType;
-  itemId: number | null;
-  actorToken: string;
-  actorName: string;
-  message: string;
-}): Promise<Notification> {
-  if (snapshotMode()) return memoryInsertNotification(input);
-  try {
-    return await prismaInsertNotification(input);
-  } catch (error) {
-    return refuseWrite(error) as never;
-  }
-}
-
-export async function markNotificationRead(id: number, recipientToken: string): Promise<void> {
-  if (snapshotMode()) {
-    memoryMarkNotificationRead(id, recipientToken);
-    return;
-  }
-  try {
-    await prismaMarkNotificationRead(id, recipientToken);
-  } catch (error) {
-    refuseWrite(error);
-  }
-}
-
-export async function markAllNotificationsRead(recipientToken: string): Promise<void> {
-  if (snapshotMode()) {
-    memoryMarkAllNotificationsRead(recipientToken);
-    return;
-  }
-  try {
-    await prismaMarkAllNotificationsRead(recipientToken);
-  } catch (error) {
-    refuseWrite(error);
-  }
-}
-
-export async function deleteNotificationsForItem(itemId: number): Promise<void> {
-  if (snapshotMode()) {
-    memoryDeleteNotificationsForItem(itemId);
-    return;
-  }
-  try {
-    await prismaDeleteNotificationsForItem(itemId);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      memoryDeleteNotificationsForItem(itemId);
-      return;
-    }
-    throw error;
-  }
-}
-
-// -- private messages --------------------------------------------------------
-
-export async function insertMessage(input: {
-  fromToken: string;
-  fromName: string;
-  toToken: string;
-  toName: string;
-  body: string;
-}): Promise<Message> {
-  if (snapshotMode()) return memoryInsertMessage(input);
-  try {
-    return await prismaInsertMessage(input);
-  } catch (error) {
-    return refuseWrite(error) as never;
-  }
-}
-
-export async function listUserMessages(userToken: string): Promise<Message[]> {
-  if (snapshotMode()) return memoryListUserMessages(userToken);
-  try {
-    return await prismaListUserMessages(userToken);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryListUserMessages(userToken);
-    }
-    throw error;
-  }
-}
-
-export async function listThread(userToken: string, peerToken: string): Promise<Message[]> {
-  if (snapshotMode()) return memoryListThread(userToken, peerToken);
-  try {
-    return await prismaListThread(userToken, peerToken);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryListThread(userToken, peerToken);
-    }
-    throw error;
-  }
-}
-
-export async function markThreadRead(userToken: string, peerToken: string): Promise<void> {
-  if (snapshotMode()) {
-    memoryMarkThreadRead(userToken, peerToken);
-    return;
-  }
-  try {
-    await prismaMarkThreadRead(userToken, peerToken);
-  } catch (error) {
-    refuseWrite(error);
-  }
-}
-
-export async function countUnreadMessages(userToken: string): Promise<number> {
-  if (snapshotMode()) return memoryCountUnreadMessages(userToken);
-  try {
-    return await prismaCountUnreadMessages(userToken);
-  } catch (error) {
-    const se = error as StoreError;
-    if (se instanceof StoreError && se.code === "unavailable") {
-      return memoryCountUnreadMessages(userToken);
-    }
-    throw error;
   }
 }
 
 export async function clearSampleRows(): Promise<number> {
   if (snapshotMode()) return memoryClearSamples();
   try {
-    return await prismaClearSamples();
+    const removed = await supabaseClearSamples();
+    forgetBoard();
+    return removed;
   } catch (error) {
     return refuseWrite(error);
   }

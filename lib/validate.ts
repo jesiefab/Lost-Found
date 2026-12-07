@@ -23,15 +23,17 @@ export const EDITABLE_FIELDS = [
   "description",
   "category",
   "location",
+  "date_iso",
   "status",
   "reporter",
   "tags",
+  "image",
 ] as const;
 
 export const MAX_TITLE = 160;
 export const MAX_TEXT = 2000;
-export const MAX_COMMENT = 1000;
-export const MAX_MESSAGE = 2000;
+/** A 900 px JPEG data URL lands well under this; anything larger is refused. */
+export const MAX_IMAGE = 900_000;
 
 /** Clean fields still in column (snake_case) form. */
 export type CleanFields = {
@@ -44,27 +46,8 @@ export type CleanFields = {
   status?: ItemStatus;
   reporter?: string;
   tags?: string[];
+  image?: string;
 };
-
-export function validateCommentBody(value: unknown): string {
-  if (typeof value !== "string") throw new StoreError("validation", "body must be text");
-  const trimmed = value.trim();
-  if (!trimmed) throw new StoreError("validation", "comment cannot be empty");
-  if (trimmed.length > MAX_COMMENT) {
-    throw new StoreError("validation", `comment is longer than ${MAX_COMMENT} characters`);
-  }
-  return trimmed;
-}
-
-export function validateMessageBody(value: unknown): string {
-  if (typeof value !== "string") throw new StoreError("validation", "message must be text");
-  const trimmed = value.trim();
-  if (!trimmed) throw new StoreError("validation", "message cannot be empty");
-  if (trimmed.length > MAX_MESSAGE) {
-    throw new StoreError("validation", `message is longer than ${MAX_MESSAGE} characters`);
-  }
-  return trimmed;
-}
 
 export function normalizeTags(value: unknown): string[] {
   if (value === null || value === undefined) return [];
@@ -93,6 +76,20 @@ function text(value: unknown, field: string, limit = MAX_TEXT): string {
     throw new StoreError("validation", `${field} is longer than ${limit} characters`);
   }
   return trimmed;
+}
+
+function imageValue(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (typeof value !== "string") throw new StoreError("validation", "image must be text");
+  const raw = value.trim();
+  if (!raw) return "";
+  if (raw.length > MAX_IMAGE) {
+    throw new StoreError("validation", "the attached image is too large — try a smaller picture");
+  }
+  if (!/^(https?:\/\/|data:image\/(png|jpeg|webp|gif);base64,)/i.test(raw)) {
+    throw new StoreError("validation", "image must be a picture or a link to one");
+  }
+  return raw;
 }
 
 function isoDate(value: unknown): string {
@@ -134,6 +131,12 @@ export function validatePatch(changes: unknown): CleanFields {
       case "tags":
         clean.tags = normalizeTags(value);
         break;
+      case "image":
+        clean.image = imageValue(value);
+        break;
+      case "date_iso":
+        clean.date_iso = isoDate(value);
+        break;
       case "title":
         clean.title = text(value, field, MAX_TITLE);
         break;
@@ -150,18 +153,13 @@ export function validatePatch(changes: unknown): CleanFields {
 
 /** Clean a whole record. Same rules as an update, plus the required parts. */
 export function validateNew(fields: unknown): CleanFields {
-  if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
-    throw new StoreError("validation", "fields must be an object");
-  }
-  const { date_iso, ...rest } = fields as Record<string, unknown>;
-  const clean = validatePatch(rest);
+  const clean = validatePatch(fields);
   if (clean.kind === undefined) {
     throw new StoreError("validation", "kind is required ('lost' or 'found')");
   }
-  clean.date_iso =
-    date_iso === null || date_iso === undefined || String(date_iso).trim() === ""
-      ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila" }).format(new Date())
-      : isoDate(date_iso);
+  if (clean.date_iso === undefined) {
+    throw new StoreError("validation", "date_iso is required");
+  }
   if (!clean.title) throw new StoreError("validation", "title is required");
   if (clean.description === undefined) clean.description = "";
   if (clean.category === undefined) clean.category = "other";
@@ -169,6 +167,7 @@ export function validateNew(fields: unknown): CleanFields {
   if (clean.status === undefined) clean.status = "open";
   if (clean.reporter === undefined) clean.reporter = "";
   if (clean.tags === undefined) clean.tags = [];
+  if (clean.image === undefined) clean.image = "";
   return clean;
 }
 
@@ -184,6 +183,7 @@ export function fieldsOf(item: Item): Record<string, unknown> {
     status: item.status,
     reporter: item.reporter,
     tags: item.tags,
+    image: item.image,
   };
 }
 
@@ -200,6 +200,7 @@ export function applyCleanFields(item: Item, clean: CleanFields): Item {
     status: clean.status ?? item.status,
     reporter: clean.reporter ?? item.reporter,
     tags: clean.tags ?? item.tags,
+    image: clean.image ?? item.image,
     tokens: [],
   };
 }

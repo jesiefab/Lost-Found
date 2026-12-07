@@ -9,8 +9,8 @@
  */
 
 import rawSnapshot from "../../data/snapshot.json";
-import { fromRow, type Comment, type Item, type ItemRow, type Message, type Notification, type NotificationType } from "../dsa/types";
-import { applyCleanFields, fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
+import { fromRow, type Item, type ItemRow } from "../dsa/types";
+import { applyCleanFields, fieldsOf, validateNew, validatePatch } from "../validate";
 import { StoreError } from "./types";
 
 type SnapshotPayload = {
@@ -99,71 +99,7 @@ export function memoryDelete(itemId: number, ownerToken: string): Item {
     throw new StoreError("not_owner", "owner token does not match this item");
   }
   map.delete(itemId);
-  memoryDeleteNotificationsForItem(itemId);
   return item;
-}
-
-export function memoryClaimItem(itemId: number): Item {
-  const map = ensureMemory();
-  const item = map.get(itemId);
-  if (!item) throw new StoreError("not_found", `item ${itemId} does not exist`);
-  const updated = { ...item, status: "claimed" as Item["status"] };
-  map.set(itemId, updated);
-  return updated;
-}
-
-// -- notifications (in-memory, for the offline demo / degraded reads) ------
-let notificationMemory: Notification[] = [];
-let nextNotificationId = 1;
-
-export function memoryListNotifications(recipientToken: string): Notification[] {
-  return notificationMemory
-    .filter((n) => n.recipientToken === recipientToken)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 50);
-}
-
-export function memoryCountUnreadNotifications(recipientToken: string): number {
-  return notificationMemory.filter((n) => n.recipientToken === recipientToken && !n.read).length;
-}
-
-export function memoryInsertNotification(input: {
-  recipientToken: string;
-  type: NotificationType;
-  itemId: number | null;
-  actorToken: string;
-  actorName: string;
-  message: string;
-}): Notification {
-  const created: Notification = {
-    id: nextNotificationId++,
-    recipientToken: input.recipientToken,
-    type: input.type,
-    itemId: input.itemId,
-    actorToken: input.actorToken,
-    actorName: input.actorName,
-    message: input.message,
-    read: false,
-    createdAt: new Date().toISOString(),
-  };
-  notificationMemory = [created, ...notificationMemory];
-  return created;
-}
-
-export function memoryMarkNotificationRead(id: number, recipientToken: string): void {
-  notificationMemory = notificationMemory.map((n) =>
-    n.id === id && n.recipientToken === recipientToken ? { ...n, read: true } : n,
-  );
-}
-
-export function memoryMarkAllNotificationsRead(recipientToken: string): void {
-  notificationMemory = notificationMemory.map((n) =>
-    n.recipientToken === recipientToken ? { ...n, read: true } : n,
-  );
-}
-
-export function memoryDeleteNotificationsForItem(itemId: number): void {
-  notificationMemory = notificationMemory.filter((n) => n.itemId !== itemId);
 }
 
 export function memoryClearSamples(): number {
@@ -171,130 +107,4 @@ export function memoryClearSamples(): number {
   const doomed = [...map.values()].filter((item) => item.isSample).map((item) => item.id);
   for (const itemId of doomed) map.delete(itemId);
   return doomed.length;
-}
-
-// -- private messages (in-memory, for the offline demo / degraded reads) ----
-let messageMemory: Message[] = [];
-let nextMessageId = 1;
-
-export function memoryInsertMessage(input: {
-  fromToken: string;
-  fromName: string;
-  toToken: string;
-  toName: string;
-  body: string;
-}): Message {
-  const body = validateMessageBody(input.body);
-  if (!input.fromToken || !input.toToken) {
-    throw new StoreError("validation", "both sender and recipient are required");
-  }
-  const created: Message = {
-    id: nextMessageId++,
-    fromToken: input.fromToken,
-    fromName: input.fromName || input.fromToken,
-    toToken: input.toToken,
-    toName: input.toName || input.toToken,
-    body,
-    read: false,
-    createdAt: new Date().toISOString(),
-  };
-  messageMemory = [...messageMemory, created];
-  return created;
-}
-
-export function memoryListUserMessages(userToken: string): Message[] {
-  return messageMemory
-    .filter((m) => m.fromToken === userToken || m.toToken === userToken)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() || b.id - a.id)
-    .slice(0, 500);
-}
-
-export function memoryListThread(userToken: string, peerToken: string): Message[] {
-  return messageMemory
-    .filter(
-      (m) =>
-        (m.fromToken === userToken && m.toToken === peerToken) ||
-        (m.fromToken === peerToken && m.toToken === userToken),
-    )
-    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime() || a.id - b.id)
-    .slice(-300);
-}
-
-export function memoryMarkThreadRead(userToken: string, peerToken: string): void {
-  messageMemory = messageMemory.map((m) =>
-    m.toToken === userToken && m.fromToken === peerToken && !m.read ? { ...m, read: true } : m,
-  );
-}
-
-export function memoryCountUnreadMessages(userToken: string): number {
-  return messageMemory.filter((m) => m.toToken === userToken && !m.read).length;
-}
-
-// -- comments (in-memory, for the offline demo / degraded reads) -------------
-let commentMemory: Map<number, Comment[]> | null = null;
-let nextCommentId = 1;
-
-function ensureCommentMemory(): Map<number, Comment[]> {
-  if (commentMemory) return commentMemory;
-  commentMemory = new Map<number, Comment[]>();
-  return commentMemory;
-}
-
-export function memoryListComments(itemId: number): Comment[] {
-  const map = ensureCommentMemory();
-  return [...(map.get(itemId) ?? [])].sort(
-    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-  );
-}
-
-export function memoryGetComment(commentId: number): Comment | null {
-  if (!commentMemory) return null;
-  for (const list of commentMemory.values()) {
-    const found = list.find((comment) => comment.id === commentId);
-    if (found) return found;
-  }
-  return null;
-}
-
-export function memoryInsertComment(
-  itemId: number,
-  comment: { body: string; authorToken: string; authorName: string },
-): Comment {
-  const body = validateCommentBody(comment.body);
-  if (!comment.authorToken) throw new StoreError("validation", "author_token is required");
-  const map = ensureCommentMemory();
-  const created: Comment = {
-    id: nextCommentId++,
-    itemId,
-    body,
-    authorToken: comment.authorToken,
-    authorName: comment.authorName || comment.authorToken,
-    createdAt: new Date().toISOString(),
-  };
-  const list = map.get(itemId) ?? [];
-  list.push(created);
-  map.set(itemId, list);
-  return created;
-}
-
-export function memoryDeleteComment(
-  itemId: number,
-  commentId: number,
-  requesterToken: string,
-): void {
-  const map = ensureCommentMemory();
-  const list = map.get(itemId);
-  if (!list) throw new StoreError("not_found", `comment ${commentId} does not exist`);
-  const idx = list.findIndex((c) => c.id === commentId);
-  if (idx === -1) throw new StoreError("not_found", `comment ${commentId} does not exist`);
-  const target = list[idx];
-  // need item owner check; item may be in memory
-  const item = ensureMemory().get(itemId);
-  const isAuthor = requesterToken && requesterToken === target.authorToken;
-  const isOwner = requesterToken && item && requesterToken === item.ownerToken;
-  if (!isAuthor && !isOwner) {
-    throw new StoreError("not_owner", "you cannot delete this comment");
-  }
-  list.splice(idx, 1);
-  map.set(itemId, list);
 }

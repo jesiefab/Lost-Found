@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import AppShell from "@/components/AppShell";
+import { Fredoka } from "next/font/google";
+import UiClickSound from "@/components/UiClickSound";
 import "./globals.css";
 
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  variable: "--font-fredoka",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Lost & Found — indexed search",
-  icons: {
-    icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/logo.png", type: "image/png", sizes: "256x256" },
-    ],
-  },
+  title: "MSU-IIT Lost & Found — Browse",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full bg-slate-50 text-slate-900 antialiased">
-        <AppShell>{children}</AppShell>
+    <html lang="en" className={`h-full ${fredoka.variable}`}>
+      <body className={`min-h-full text-slate-900 antialiased ${fredoka.className}`}>
+        <UiClickSound />
+        {children}
       </body>
     </html>
   );

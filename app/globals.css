@@ -2,20 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Landing artwork: never draggable / selectable. */
+img[draggable="false"] {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+
+/* A soft, out-of-focus backdrop — stands in for the photographic wallpaper
+   behind the board without shipping a binary asset. */
+.board-backdrop {
+  background-color: #3c4634;
+  background-image:
+    radial-gradient(38rem 26rem at 12% 18%, rgba(255, 176, 92, 0.35), transparent 65%),
+    radial-gradient(30rem 24rem at 78% 8%, rgba(168, 206, 150, 0.28), transparent 60%),
+    radial-gradient(46rem 34rem at 65% 85%, rgba(52, 92, 46, 0.55), transparent 65%),
+    radial-gradient(30rem 30rem at 30% 70%, rgba(120, 140, 80, 0.3), transparent 60%),
+    linear-gradient(150deg, #4a5340 0%, #39452f 45%, #2f3a2a 100%);
+  background-attachment: fixed;
+}
+
+.sidebar-surface {
+  background-image:
+    radial-gradient(28rem 22rem at 10% 95%, rgba(220, 38, 38, 0.35), transparent 70%),
+    linear-gradient(180deg, #8d1f1f 0%, #771818 38%, #4a0d0d 78%, #2c0909 100%);
+}
+
 @layer components {
   .chip {
-    @apply rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-100;
+    @apply inline-flex items-center rounded-full border border-black/10 bg-white/85 px-3 py-1 text-[12px] font-medium text-slate-700 shadow-sm transition hover:bg-white;
   }
   .chip-warn {
-    @apply border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100;
+    @apply border-amber-300/80 bg-amber-100/90 text-amber-900 hover:bg-amber-100;
   }
   .chip-active {
-    @apply border-slate-900 bg-slate-900 text-white hover:bg-slate-800;
+    @apply border-red-900 bg-red-900 text-white hover:bg-red-800;
   }
   .field {
-    @apply rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200;
+    @apply h-10 rounded-md border border-black/10 bg-white px-3 text-sm text-slate-800 shadow-sm outline-none focus:border-red-800/60 focus:ring-2 focus:ring-red-800/15;
   }
   .panel-label {
-    @apply font-mono text-[11px] uppercase tracking-wider text-slate-500;
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50;
+  }
+  .card {
+    @apply mb-4 break-inside-avoid rounded-lg border border-black/[0.07] bg-[#fdfbf3]/95 p-3 shadow-[0_1px_3px_rgba(0,0,0,0.18)] backdrop-blur-[2px];
+  }
+  .action-btn {
+    @apply rounded border border-black/10 bg-white/60 px-2 py-0.5 text-[11px] font-medium text-slate-700 transition hover:bg-white;
+  }
+  .action-danger {
+    @apply border-red-200 text-red-700 hover:bg-red-50;
+  }
+  .sidebar-link {
+    @apply block w-full px-6 py-3.5 text-left text-[15px] font-medium text-white/85 transition hover:bg-white/10;
+  }
+  .sidebar-link-active {
+    @apply bg-white/10 text-white;
   }
 }

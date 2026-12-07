@@ -170,23 +170,6 @@ export class AvlByDate {
     return ids;
   }
 
-  /** Browse order: the in-order sequence, oldest first. */
-  oldestFirst(): number[] {
-    const ids: number[] = [];
-    const stack: Node[] = [];
-    let node: Node | null = this.root;
-    while (node || stack.length) {
-      while (node) {
-        stack.push(node);
-        node = node.left;
-      }
-      node = stack.pop() as Node;
-      ids.push(node.id);
-      node = node.right;
-    }
-    return ids;
-  }
-
   /**
    * Ids whose date falls in [from, to]; either bound may be missing.
    *

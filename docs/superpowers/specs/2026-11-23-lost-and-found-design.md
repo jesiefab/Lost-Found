@@ -156,8 +156,8 @@ Stated once, implemented twice, never restated in two dialects.
 **Edge cases pinned down, because these are where the paths drift apart:**
 
 - Repeated tokens inside an item — the stored list is unique, so a posting list holds an id once and the scan does not count the same token twice.
-- Empty or all-stopword query — both return browse order, and the panel says *"no query tokens: showing browse, not search results"*, so no speed claim is made off an empty query.
-- Fewer than 2 characters — the route rejects it before either path runs, with one message. Distinct from a 2+ character query that tokenizes to nothing but stopwords, which falls into the browse case.
+- Empty query — both return browse order, and the panel says *"no query tokens: showing browse, not search results"*, so no speed claim is made off an empty query.
+- A non-empty query that tokenizes to nothing — one letter, punctuation only, or stopwords alone — is still a search and matches nothing. It does not fall back to browse order, which would read as "these rows match your letters".
 - Case and punctuation — handled once, in the shared normalizer.
 - Zero matches — both return zero; neither path gets a fallback the other lacks.
 

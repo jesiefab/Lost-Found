@@ -47,7 +47,7 @@ export class StoreError extends Error {
 
 /** What the badge and the panel report: this response's source, not a process. */
 export type StoreState = {
-  source: "prisma" | "snapshot";
+  source: "supabase" | "snapshot";
   writable: boolean;
   degraded: boolean;
   reason: string;

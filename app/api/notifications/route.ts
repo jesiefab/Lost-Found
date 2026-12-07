@@ -1,61 +1,33 @@
-import { auth } from "@/auth";
+import type { NextRequest } from "next/server";
 import { errorResponse, json, readJson } from "@/lib/http";
-import {
-  countUnreadNotifications,
-  listNotifications,
-  markAllNotificationsRead,
-  markNotificationRead,
-} from "@/lib/store";
+import { markNotificationsRead, readNotifications } from "@/lib/notifications-store";
+import { SESSION_COOKIE, decodeSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(): Promise<Response> {
+/** The signed-in account's notifications, newest first. */
+export async function GET(request: NextRequest): Promise<Response> {
   try {
-    const session = await auth();
-    const userId = session?.user?.id;
-    const email = session?.user?.email ?? "";
-    if (!userId || !email.toLowerCase().endsWith("@g.msuiit.edu.ph")) {
-      return json({ error: "sign in with a @g.msuiit.edu.ph Google account" }, 401);
-    }
-    const notifications = await listNotifications(userId);
-    const unread = await countUnreadNotifications(userId);
-    return json({
-      notifications: notifications.map((n) => ({
-        id: n.id,
-        type: n.type,
-        itemId: n.itemId,
-        actorName: n.actorName,
-        message: n.message,
-        read: n.read,
-        createdAt: n.createdAt,
-      })),
-      unread,
-    });
+    const user = decodeSession(request.cookies.get(SESSION_COOKIE)?.value);
+    if (!user)
+      return json({ notifications: [], available: false, note: "sign in to see notifications" }, 401);
+    return json(await readNotifications(user));
   } catch (error) {
     return errorResponse(error);
   }
 }
 
-export async function POST(request: Request): Promise<Response> {
+/** Marks the bell read: everything, or only the `ids` the caller opened. */
+export async function PATCH(request: NextRequest): Promise<Response> {
   try {
-    const session = await auth();
-    const userId = session?.user?.id;
-    const email = session?.user?.email ?? "";
-    if (!userId || !email.toLowerCase().endsWith("@g.msuiit.edu.ph")) {
-      return json({ error: "sign in with a @g.msuiit.edu.ph Google account" }, 401);
-    }
-
-    const body = await readJson(request).catch(() => ({} as Record<string, unknown>));
-    if (body.all === true) {
-      await markAllNotificationsRead(userId);
-      return json({ ok: true });
-    }
-    const id = Number(body.id);
-    if (Number.isFinite(id) && id > 0) {
-      await markNotificationRead(id, userId);
-      return json({ ok: true });
-    }
-    return json({ error: "missing id or all" }, 400);
+    const user = decodeSession(request.cookies.get(SESSION_COOKIE)?.value);
+    if (!user) return json({ error: "sign in first" }, 401);
+    const body = await readJson(request);
+    const ids = Array.isArray(body.ids)
+      ? body.ids.map((id) => Number(id)).filter((id) => Number.isInteger(id) && id > 0)
+      : undefined;
+    await markNotificationsRead(user, ids);
+    return json({ ok: true });
   } catch (error) {
     return errorResponse(error);
   }

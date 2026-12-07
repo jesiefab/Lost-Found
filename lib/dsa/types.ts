@@ -23,6 +23,8 @@ export type Item = {
   status: ItemStatus;
   reporter: string;
   tags: string[];
+  /** An https URL or a data URL; empty when no photo was attached. */
+  image: string;
   isSample: boolean;
   ownerToken: string;
   /** Derived in memory at load. Not a column, not in the snapshot. */
@@ -41,95 +43,20 @@ export type ItemRow = {
   status: ItemStatus;
   reporter: string;
   tags: string[];
+  /** Added after the first release, so older snapshot rows have no key. */
+  image?: string;
   is_sample: boolean;
   owner_token: string;
 };
 
 /** What the browser sees: no owner token and no derived tokens. */
-export type PublicItem = Omit<ItemRow, "owner_token"> & { mine?: boolean };
-
-export type Comment = {
-  id: number;
-  itemId: number;
-  body: string;
-  authorToken: string;
-  authorName: string;
-  createdAt: string;
-};
-
-export type NotificationType = "claim" | "comment" | "message";
-
-export type Notification = {
-  id: number;
-  recipientToken: string;
-  type: NotificationType;
-  /** Null for a private message, which belongs to no report. */
-  itemId: number | null;
-  actorToken: string;
-  actorName: string;
-  message: string;
-  read: boolean;
-  createdAt: string;
-};
-
-export type PublicNotification = Omit<Notification, "recipientToken">;
-
-/** One private message between two signed-in users. */
-export type Message = {
-  id: number;
-  fromToken: string;
-  fromName: string;
-  toToken: string;
-  toName: string;
-  body: string;
-  read: boolean;
-  createdAt: string;
-};
-
-/** The inbox row: the other person, their latest line, and unread count. */
-export type Conversation = {
-  token: string;
-  name: string;
-  preview: string;
-  lastAt: string;
-  unread: number;
-};
-
-/**
- * Fold a user's messages into one row per other person. `messages` must be
- * newest first, which is how both stores return them.
- */
-export function toConversations(messages: Message[], userToken: string): Conversation[] {
-  const rows = new Map<string, Conversation>();
-  for (const message of messages) {
-    const outgoing = message.fromToken === userToken;
-    const peerToken = outgoing ? message.toToken : message.fromToken;
-    if (!peerToken || peerToken === userToken) continue;
-    const existing = rows.get(peerToken);
-    if (!existing) {
-      rows.set(peerToken, {
-        token: peerToken,
-        name: (outgoing ? message.toName : message.fromName) || "Unknown user",
-        preview: message.body.slice(0, 120),
-        lastAt: message.createdAt,
-        unread: !outgoing && !message.read ? 1 : 0,
-      });
-    } else if (!outgoing && !message.read) {
-      existing.unread += 1;
-    }
-  }
-  return [...rows.values()].sort(
-    (left, right) => new Date(right.lastAt).getTime() - new Date(left.lastAt).getTime(),
-  );
-}
+export type PublicItem = Omit<ItemRow, "owner_token">;
 
 export type Filters = {
-  kind?: string | null;
   category?: string | null;
   status?: string | null;
   dateFrom?: string | null;
   dateTo?: string | null;
-  sort?: "newest" | "oldest" | null;
 };
 
 /** One path's numbers. `diagnostics` are native to that path only. */
@@ -253,6 +180,7 @@ export function toRow(item: Item): ItemRow {
     status: item.status,
     reporter: item.reporter,
     tags: [...item.tags],
+    image: item.image,
     is_sample: item.isSample,
     owner_token: item.ownerToken,
   };
@@ -270,6 +198,7 @@ export function toPublic(item: Item): PublicItem {
     status: item.status,
     reporter: item.reporter,
     tags: [...item.tags],
+    image: item.image,
     is_sample: item.isSample,
   };
 }
@@ -294,6 +223,7 @@ export function fromRow(row: Partial<ItemRow> & { id: number | string }): Item {
     status: (text(row.status) || "open") as ItemStatus,
     reporter: text(row.reporter),
     tags: Array.isArray(tags) ? tags.map((tag) => String(tag)) : [],
+    image: text(row.image),
     isSample: Boolean(row.is_sample),
     ownerToken: text(row.owner_token),
     tokens: [],

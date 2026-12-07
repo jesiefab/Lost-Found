@@ -1,40 +1,43 @@
+import type { NextRequest } from "next/server";
 import { SearchEngine, toPayload } from "@/lib/dsa/engine";
-import { MIN_QUERY_CHARS } from "@/lib/dsa/tokenize";
 import type { Filters } from "@/lib/dsa/types";
-import { auth } from "@/auth";
 import { errorResponse, json } from "@/lib/http";
+import { SESSION_COOKIE, decodeSession, ownerNames } from "@/lib/session";
 import { readBoard } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request): Promise<Response> {
+export async function GET(request: NextRequest): Promise<Response> {
   try {
     const params = new URL(request.url).searchParams;
     const query = params.get("q") ?? "";
-    if (query.trim() && [...query.trim()].length < MIN_QUERY_CHARS) {
-      return json({ error: "a query needs at least 2 characters before either path runs" }, 400);
-    }
+    // "My Finds" / "My Losts": only what the signed-in account posted itself.
+    const mine = params.get("mine");
+    // A poster's profile lists their own posts by name.
+    const reporter = (params.get("reporter") ?? "").trim().toLowerCase();
 
-    const sortParam = params.get("sort");
     const filters: Filters = {
-      kind: params.get("kind") || null,
       category: params.get("category") || null,
       status: params.get("status") || null,
       dateFrom: params.get("from") || null,
       dateTo: params.get("to") || null,
-      sort: sortParam === "oldest" ? "oldest" : sortParam === "newest" ? "newest" : null,
     };
 
-    const { items, board } = await readBoard();
-    const session = await auth();
-    const userId = session?.user?.id ?? "";
-    const payload = toPayload(new SearchEngine(items).search(query, filters));
-    if (userId) {
-      const owned = new Set(
-        items.filter((item) => item.ownerToken === userId).map((item) => item.id),
-      );
-      payload.items = payload.items.map((item) => ({ ...item, mine: owned.has(item.id) }));
+    let { items, board } = await readBoard();
+    if (mine === "lost" || mine === "found") {
+      const user = decodeSession(request.cookies.get(SESSION_COOKIE)?.value);
+      // A renamed account's posts may sit under either name.
+      const owner = user ? ownerNames(user) : [];
+      items = owner.length
+        ? items.filter(
+            (item) => item.kind === mine && owner.includes(item.reporter.trim().toLowerCase()),
+          )
+        : [];
     }
+    if (reporter) {
+      items = items.filter((item) => item.reporter.trim().toLowerCase() === reporter);
+    }
+    const payload = toPayload(new SearchEngine(items).search(query, filters));
     return json({ ...payload, store: board });
   } catch (error) {
     return errorResponse(error);
