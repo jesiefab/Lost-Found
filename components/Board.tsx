@@ -310,15 +310,6 @@ export default function Board() {
           >
             Clear sample rows
           </button>
-          {!signedIn && (
-            <button
-              type="button"
-              onClick={() => { void signInWithGoogle(); }}
-              className="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
-            >
-              Sign in to report
-            </button>
-          )}
         </div>
       </header>
 
@@ -381,19 +372,24 @@ export default function Board() {
         </section>
       </main>
 
-      {signedIn && (
-        <button
-          type="button"
-          onClick={() => setReportOpen(true)}
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-          style={{ background: "linear-gradient(180deg,#b3212f,#8c1523)" }}
-        >
-          <span aria-hidden="true" className="text-base leading-none">
-            +
-          </span>
-          Report
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => {
+          if (signedIn) setReportOpen(true);
+          else void signInWithGoogle();
+        }}
+        title={signedIn ? undefined : "Sign in to report an item"}
+        className={
+          "fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 " +
+          (signedIn ? "" : "bg-blue-600 hover:bg-blue-700")
+        }
+        style={signedIn ? { background: "linear-gradient(180deg,#b3212f,#8c1523)" } : undefined}
+      >
+        <span aria-hidden="true" className="text-base leading-none">
+          +
+        </span>
+        {signedIn ? "Report" : "sign in to report"}
+      </button>
 
       <ReportDialog
         open={reportOpen}
@@ -405,7 +401,7 @@ export default function Board() {
       {toast && (
         <div
           className={
-            "fixed bottom-4 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
+            "fixed bottom-24 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
             (toast.kind === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white")
           }
         >
