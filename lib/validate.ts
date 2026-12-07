@@ -28,6 +28,7 @@ export const EDITABLE_FIELDS = [
   "tags",
 ] as const;
 
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 export const MAX_TITLE = 160;
 export const MAX_TEXT = 2000;
 export const MAX_COMMENT = 1000;
@@ -105,6 +106,26 @@ function isoDate(value: unknown): string {
     throw new StoreError("validation", "date_iso must be a date like 2026-11-23");
   }
   return raw;
+}
+
+const IMAGE_DATA_URL = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=\s]+)$/;
+
+/** A photo arrives as a data URL, already shrunk by the browser. */
+export function parseImage(value: unknown): { mime: string; bytes: Uint8Array } | null {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value !== "string") {
+    throw new StoreError("validation", "image must be a data URL string");
+  }
+  const match = IMAGE_DATA_URL.exec(value.trim());
+  if (!match) {
+    throw new StoreError("validation", "image must be a PNG, JPEG or WebP data URL");
+  }
+  const bytes = new Uint8Array(Buffer.from(match[2], "base64"));
+  if (bytes.byteLength === 0) throw new StoreError("validation", "image is empty");
+  if (bytes.byteLength > MAX_IMAGE_BYTES) {
+    throw new StoreError("validation", "image is larger than 4 MB");
+  }
+  return { mime: match[1], bytes };
 }
 
 /** Clean a partial update. Unknown or non-editable fields are refused. */

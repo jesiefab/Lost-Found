@@ -231,10 +231,10 @@ export default function ItemDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
-          <p className="text-sm text-slate-500">Loading…</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+          <p className="text-sm text-white/70">Loading…</p>
         </div>
       </div>
     );
@@ -252,7 +252,7 @@ export default function ItemDetailPage() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">Report #{item.id}</h1>

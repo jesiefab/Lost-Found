@@ -120,7 +120,7 @@ export default function NotificationsPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6">
+      <main className="mx-auto max-w-3xl px-4 py-6" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
         {!signedIn && !loading ? (
           <div className="rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center">
             <p className="text-sm text-slate-600">

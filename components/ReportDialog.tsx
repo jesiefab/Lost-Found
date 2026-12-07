@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import PhotoField from "./PhotoField";
 
 export type ReportValues = {
   kind: string;
@@ -10,6 +11,7 @@ export type ReportValues = {
   location: string;
   reporter: string;
   tags: string[];
+  image?: string | null;
 };
 
 type Props = {
@@ -28,12 +30,14 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [image, setImage] = useState<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
       setError("");
+      setImage(null);
       formRef.current?.reset();
       if (reporterRef.current && reporterDefault) reporterRef.current.value = reporterDefault;
       if (!dialog.open) dialog.showModal();
@@ -57,6 +61,7 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
         .split(",")
         .map((tag) => tag.trim())
         .filter(Boolean),
+      image,
     };
 
     setBusy(true);
@@ -87,6 +92,8 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
             close
           </button>
         </div>
+
+        <PhotoField value={image} onChange={setImage} onError={setError} />
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-slate-600">

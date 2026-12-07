@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
+import PhotoField from "./PhotoField";
 
 export type EditValues = {
   kind: string;
@@ -9,9 +10,10 @@ export type EditValues = {
   title: string;
   description: string;
   location: string;
-  reporter: string;
   tags: string[];
   status: string;
+  /** A new JPEG data URL, null to remove the photo, undefined to leave it. */
+  image?: string | null;
 };
 
 type Props = {
@@ -30,12 +32,14 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [photo, setPhoto] = useState<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && item) {
       setError("");
+      setPhoto(item.image_url);
       if (!dialog.open) dialog.showModal();
       // populate fields
       const form = formRef.current;
@@ -45,7 +49,6 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
         (form.elements.namedItem("title") as HTMLInputElement).value = item.title;
         (form.elements.namedItem("description") as HTMLTextAreaElement).value = item.description ?? "";
         (form.elements.namedItem("location") as HTMLInputElement).value = item.location ?? "";
-        (form.elements.namedItem("reporter") as HTMLInputElement).value = item.reporter ?? "";
         (form.elements.namedItem("tags") as HTMLInputElement).value = (item.tags ?? []).join(", ");
         (form.elements.namedItem("status") as HTMLSelectElement).value = item.status;
       }
@@ -64,12 +67,12 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
       title: String(data.get("title") ?? ""),
       description: String(data.get("description") ?? ""),
       location: String(data.get("location") ?? ""),
-      reporter: String(data.get("reporter") ?? ""),
       tags: String(data.get("tags") ?? "")
         .split(",")
         .map((tag) => tag.trim())
         .filter(Boolean),
       status: String(data.get("status") ?? "open"),
+      image: photo === (item?.image_url ?? null) ? undefined : photo,
     };
 
     setBusy(true);
@@ -101,6 +104,8 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           </button>
         </div>
 
+        <PhotoField value={photo} onChange={setPhoto} onError={setError} />
+
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-slate-600">
             Type
@@ -121,22 +126,16 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           </label>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs font-medium text-slate-600">
-            category
-            <select name="category" className="field mt-1 w-full">
-              {CATEGORIES.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block text-xs font-medium text-slate-600">
-            reporter
-            <input name="reporter" className="field mt-1 w-full" />
-          </label>
-        </div>
+        <label className="block text-xs font-medium text-slate-600">
+          category
+          <select name="category" className="field mt-1 w-full">
+            {CATEGORIES.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </label>
 
         <label className="block text-xs font-medium text-slate-600">
           title

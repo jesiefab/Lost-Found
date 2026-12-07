@@ -10,6 +10,7 @@ import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
 const DEBOUNCE_MS = 250;
+const BOARD_BG = "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)";
 
 type SearchResponse = SearchPayload & { store: StoreState };
 type Toast = { message: string; kind: "info" | "error" };
@@ -285,10 +286,10 @@ export default function Board() {
 
   if (!hasLoadedOnce && loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center" style={{ background: BOARD_BG }}>
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
-          <p className="text-sm text-slate-500">Loading…</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+          <p className="text-sm text-white/70">Loading…</p>
         </div>
       </div>
     );
@@ -299,7 +300,7 @@ export default function Board() {
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10"
-        style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}
+        style={{ background: BOARD_BG }}
       />
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
