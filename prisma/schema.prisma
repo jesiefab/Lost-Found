@@ -68,8 +68,8 @@ model Notification {
   id             BigInt   @id @default(autoincrement())
   recipientToken String   @map("recipient_token")
   type           String
-  itemId         BigInt   @map("item_id")
-  item           Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId         BigInt?  @map("item_id")
+  item           Item?    @relation(fields: [itemId], references: [id], onDelete: Cascade)
   actorToken     String   @map("actor_token")
   actorName      String   @map("actor_name")
   message        String

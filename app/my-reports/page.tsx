@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import NotificationBell from "@/components/NotificationBell";
-import MessagesButton from "@/components/MessagesButton";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 
 type Toast = { message: string; kind: "info" | "error" };
@@ -43,11 +42,30 @@ async function postAuth(path: string) {
   form.submit();
 }
 
+const KIND_FILTERS = [
+  { value: "", label: "All" },
+  { value: "found", label: "Found" },
+  { value: "lost", label: "Lost" },
+] as const;
+
 export default function MyReportsPage() {
+  return (
+    <Suspense fallback={<p className="p-8 text-center text-sm text-slate-500">Loading…</p>}>
+      <MyReportsContent />
+    </Suspense>
+  );
+}
+
+function MyReportsContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const kindParam = searchParams?.get("kind");
+  const kind = kindParam === "found" || kindParam === "lost" ? kindParam : "";
   const [signedIn, setSignedIn] = useState(false);
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<PublicItem[]>([]);
   const [toast, setToast] = useState<Toast | null>(null);
+  const visible = kind ? items.filter((item) => item.kind === kind) : items;
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
@@ -111,25 +129,10 @@ export default function MyReportsPage() {
     <div className="min-h-full">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <a href="/" className="text-lg font-semibold tracking-tight hover:underline">
-            Lost &amp; Found
-          </a>
-          <h1 className="text-sm font-medium text-slate-500">My reports</h1>
-          <span className="ml-auto" />
-          <NotificationBell signedIn={signedIn} />
-          <MessagesButton signedIn={signedIn} />
-          {signedIn ? (
-            <button
-              type="button"
-              onClick={() => void postAuth("/api/auth/signout")}
-              className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Sign out
-            </button>
-          ) : null}
+          <h1 className="text-lg font-semibold tracking-tight">My reports</h1>
           <a
             href="/"
-            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="ml-auto rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Back to board
           </a>
@@ -152,16 +155,37 @@ export default function MyReportsPage() {
           </div>
         ) : loading ? (
           <p className="text-sm text-slate-500">Loading…</p>
-        ) : items.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-300 px-3 py-6 text-sm text-slate-500">
-            You haven&apos;t reported anything yet.
-          </p>
         ) : (
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-slate-700">
-              {items.length} {items.length === 1 ? "item" : "items"} reported by you
-            </p>
-            {items.map((item) => (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {KIND_FILTERS.map((option) => {
+                const active = option.value === kind;
+                return (
+                  <button
+                    key={option.label}
+                    type="button"
+                    onClick={() =>
+                      router.replace(option.value ? `/my-reports?kind=${option.value}` : "/my-reports")
+                    }
+                    aria-pressed={active}
+                    className={active ? "chip chip-active" : "chip"}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+              <span className="ml-auto text-xs text-slate-500">
+                {visible.length} {visible.length === 1 ? "item" : "items"} reported by you
+              </span>
+            </div>
+            {visible.length === 0 ? (
+              <p className="rounded-lg border border-dashed border-slate-300 px-3 py-6 text-sm text-slate-500">
+                {items.length === 0
+                  ? "You haven't reported anything yet."
+                  : `Nothing marked “${kind}” yet.`}
+              </p>
+            ) : (
+              visible.map((item) => (
               <article
                 key={item.id}
                 className="relative rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-slate-300 hover:shadow"
@@ -237,7 +261,8 @@ export default function MyReportsPage() {
                   )}
                 </div>
               </article>
-            ))}
+              ))
+            )}
           </div>
         )}
       </main>

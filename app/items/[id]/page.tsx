@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import NotificationBell from "@/components/NotificationBell";
-import MessagesButton from "@/components/MessagesButton";
 import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
@@ -257,25 +255,10 @@ export default function ItemDetailPage() {
     <div className="min-h-full">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <Link href="/" className="text-lg font-semibold tracking-tight hover:underline">
-            Lost &amp; Found
-          </Link>
-          <h1 className="text-sm font-medium text-slate-500">Report #{item.id}</h1>
-          <span className="ml-auto" />
-          <NotificationBell signedIn={signedIn} />
-          <MessagesButton signedIn={signedIn} />
-          {signedIn ? (
-            <button
-              type="button"
-              onClick={() => void postAuth("/api/auth/signout")}
-              className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Sign out
-            </button>
-          ) : null}
+          <h1 className="text-lg font-semibold tracking-tight">Report #{item.id}</h1>
           <Link
             href="/"
-            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="ml-auto rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Back to board
           </Link>

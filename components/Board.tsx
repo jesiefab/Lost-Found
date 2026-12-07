@@ -6,9 +6,6 @@ import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
-import NotificationBell from "./NotificationBell";
-import MessagesButton from "./MessagesButton";
-import AuthButton from "./AuthButton";
 import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
@@ -59,21 +56,6 @@ async function signInWithGoogle() {
   const form = document.createElement("form");
   form.method = "POST";
   form.action = "/api/auth/signin/google";
-  const input = document.createElement("input");
-  input.type = "hidden";
-  input.name = "csrfToken";
-  input.value = csrfToken;
-  form.appendChild(input);
-  document.body.appendChild(form);
-  form.submit();
-}
-
-async function signOutWithGoogle() {
-  const csrfRes = await fetch("/api/auth/csrf");
-  const { csrfToken } = (await csrfRes.json()) as { csrfToken: string };
-  const form = document.createElement("form");
-  form.method = "POST";
-  form.action = "/api/auth/signout";
   const input = document.createElement("input");
   input.type = "hidden";
   input.name = "csrfToken";
@@ -316,7 +298,6 @@ export default function Board() {
     <div className="min-h-full">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <h1 className="text-lg font-semibold tracking-tight">Lost &amp; Found</h1>
           <StoreBadge store={payload?.store ?? null} />
 
           <span className="ml-auto text-xs text-slate-500">
@@ -329,32 +310,7 @@ export default function Board() {
           >
             Clear sample rows
           </button>
-          {signedIn ? (
-            <>
-              <NotificationBell signedIn={signedIn} />
-              <MessagesButton signedIn={signedIn} />
-              <a
-                href="/my-reports"
-                className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-              >
-                My reports
-              </a>
-              <button
-                type="button"
-                onClick={() => setReportOpen(true)}
-                className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
-              >
-                + Report
-              </button>
-              <button
-                type="button"
-                onClick={() => { void signOutWithGoogle(); }}
-                className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
+          {!signedIn && (
             <button
               type="button"
               onClick={() => { void signInWithGoogle(); }}
@@ -424,6 +380,20 @@ export default function Board() {
           />
         </section>
       </main>
+
+      {signedIn && (
+        <button
+          type="button"
+          onClick={() => setReportOpen(true)}
+          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
+          style={{ background: "linear-gradient(180deg,#b3212f,#8c1523)" }}
+        >
+          <span aria-hidden="true" className="text-base leading-none">
+            +
+          </span>
+          Report
+        </button>
+      )}
 
       <ReportDialog
         open={reportOpen}

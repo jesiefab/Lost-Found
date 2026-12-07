@@ -261,7 +261,7 @@ export async function countUnreadNotifications(recipientToken: string): Promise<
 export async function insertNotification(input: {
   recipientToken: string;
   type: NotificationType;
-  itemId: number;
+  itemId: number | null;
   actorToken: string;
   actorName: string;
   message: string;

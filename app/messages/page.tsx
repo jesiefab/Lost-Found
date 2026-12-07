@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import NotificationBell from "@/components/NotificationBell";
-import MessagesButton from "@/components/MessagesButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Conversation, Message } from "@/lib/dsa/types";
 
@@ -145,29 +143,25 @@ export default function MessagesPage() {
     }
   }
 
+  if (checkingSession || (signedIn && loadingInbox && conversations.length === 0)) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <p className="text-sm text-slate-500">Loading messages…</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-full">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <Link href="/" className="text-lg font-semibold tracking-tight hover:underline">
-            Lost &amp; Found
-          </Link>
-          <h1 className="text-sm font-medium text-slate-500">Messages</h1>
-          <span className="ml-auto" />
-          <MessagesButton signedIn={signedIn} />
-          <NotificationBell signedIn={signedIn} />
-          {signedIn ? (
-            <button
-              type="button"
-              onClick={() => void postAuth("/api/auth/signout")}
-              className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Sign out
-            </button>
-          ) : null}
+          <h1 className="text-lg font-semibold tracking-tight">Messages</h1>
           <Link
             href="/"
-            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="ml-auto rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Back to board
           </Link>
@@ -175,9 +169,7 @@ export default function MessagesPage() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-6">
-        {checkingSession ? (
-          <p className="text-sm text-slate-500">Loading…</p>
-        ) : !signedIn ? (
+        {!signedIn ? (
           <div className="rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center">
             <p className="text-sm text-slate-600">
               Sign in with a @g.msuiit.edu.ph Google account to send and read private messages.
@@ -194,9 +186,7 @@ export default function MessagesPage() {
           <div className="grid gap-4 md:grid-cols-[16rem_minmax(0,1fr)]">
             <aside className="min-w-0">
               <h2 className="panel-label mb-2">conversations</h2>
-              {loadingInbox ? (
-                <p className="text-sm text-slate-500">Loading…</p>
-              ) : conversations.length === 0 ? (
+              {conversations.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-slate-300 px-3 py-4 text-sm text-slate-500">
                   No conversations yet. Open a report and use “Message reporter” to start one.
                 </p>

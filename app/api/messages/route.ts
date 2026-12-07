@@ -6,6 +6,7 @@ import {
   getComment,
   getItem,
   insertMessage,
+  insertNotification,
   listUserMessages,
 } from "@/lib/store";
 import { StoreError } from "@/lib/store/types";
@@ -78,6 +79,20 @@ export async function POST(request: Request): Promise<Response> {
       toName,
       body: text,
     });
+
+    try {
+      await insertNotification({
+        recipientToken: toToken,
+        type: "message",
+        itemId: null,
+        actorToken: user.userId,
+        actorName: user.name,
+        message: `${user.name} sent you a private message`,
+      });
+    } catch {
+      // a missing bell entry must not fail the message itself
+    }
+
     return json({ message }, 201);
   } catch (error) {
     return errorResponse(error);

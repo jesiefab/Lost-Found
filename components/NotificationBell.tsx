@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 type NotificationView = {
   id: number;
   type: string;
-  itemId: number;
+  itemId: number | null;
   actorName: string;
   message: string;
   read: boolean;
@@ -79,7 +79,11 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
   async function handleClick(n: NotificationView) {
     if (!n.read) await markRead(n.id);
     setOpen(false);
-    router.push(`/items/${n.itemId}`);
+    if (n.type === "message" || n.itemId === null) {
+      router.push("/messages");
+    } else {
+      router.push(`/items/${n.itemId}`);
+    }
   }
 
   if (!signedIn) return null;

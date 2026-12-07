@@ -57,13 +57,14 @@ export type Comment = {
   createdAt: string;
 };
 
-export type NotificationType = "claim" | "comment";
+export type NotificationType = "claim" | "comment" | "message";
 
 export type Notification = {
   id: number;
   recipientToken: string;
   type: NotificationType;
-  itemId: number;
+  /** Null for a private message, which belongs to no report. */
+  itemId: number | null;
   actorToken: string;
   actorName: string;
   message: string;

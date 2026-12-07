@@ -130,7 +130,7 @@ export function memoryCountUnreadNotifications(recipientToken: string): number {
 export function memoryInsertNotification(input: {
   recipientToken: string;
   type: NotificationType;
-  itemId: number;
+  itemId: number | null;
   actorToken: string;
   actorName: string;
   message: string;

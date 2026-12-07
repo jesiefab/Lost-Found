@@ -1,0 +1,435 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+type SessionUser = {
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+} | null;
+
+type NavKey = "finds" | "losts" | "messages" | "notifications";
+
+const NAV: { key: NavKey; href: string; label: string }[] = [
+  { key: "finds", href: "/my-reports?kind=found", label: "My Finds" },
+  { key: "losts", href: "/my-reports?kind=lost", label: "My Losts" },
+  { key: "messages", href: "/messages", label: "Messages" },
+  { key: "notifications", href: "/notifications", label: "Notifications" },
+];
+
+const ICON_CLASS = "h-[18px] w-[18px] shrink-0";
+
+function MenuIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      className={ICON_CLASS}
+      aria-hidden="true"
+    >
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+function GearIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="3.1" />
+      <path d="M12 3.6v2M12 18.4v2M4.8 7.9l1.7 1M17.5 15.1l1.7 1M4.8 16.1l1.7-1M17.5 8.9l1.7-1" />
+    </svg>
+  );
+}
+
+function PersonIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      className="h-[18px] w-[18px] shrink-0"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8.5" r="3.2" />
+      <path d="M5.5 19a6.5 6.5 0 0 1 13 0" />
+    </svg>
+  );
+}
+
+function NavIcon({ name }: { name: NavKey }) {
+  if (name === "finds") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={ICON_CLASS}
+        aria-hidden="true"
+      >
+        <path d="M3.5 7.5h17" />
+        <path d="M5.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5" />
+        <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5" />
+      </svg>
+    );
+  }
+  if (name === "losts") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        className={ICON_CLASS}
+        aria-hidden="true"
+      >
+        <circle cx="10.8" cy="10.8" r="6.3" />
+        <path d="m15.6 15.6 4 4" />
+      </svg>
+    );
+  }
+  if (name === "messages") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={ICON_CLASS}
+        aria-hidden="true"
+      >
+        <path d="M20 12a8 8 0 0 1-11.6 7.1L4.5 20.2l1.2-3.7A8 8 0 1 1 20 12Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={ICON_CLASS}
+      aria-hidden="true"
+    >
+      <path d="M12 3.5a5 5 0 0 0-5 5v3.2l-1.4 2.6a1 1 0 0 0 .9 1.7h11a1 1 0 0 0 .9-1.7L17 11.7V8.5a5 5 0 0 0-5-5Z" />
+      <path d="M10 19a2 2 0 0 0 4 0" />
+    </svg>
+  );
+}
+
+async function postAuth(path: string) {
+  const csrfRes = await fetch("/api/auth/csrf");
+  const { csrfToken } = (await csrfRes.json()) as { csrfToken: string };
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = path;
+  const input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "csrfToken";
+  input.value = csrfToken;
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+}
+
+export default function Sidebar({
+  collapsed,
+  onToggle,
+  onNavigate,
+}: {
+  collapsed: boolean;
+  onToggle: () => void;
+  onNavigate?: () => void;
+}) {
+  const pathname = usePathname() || "/";
+  const searchParams = useSearchParams();
+  const kind = searchParams?.get("kind") ?? "";
+
+  const [user, setUser] = useState<SessionUser>(null);
+  const [unreadMessages, setUnreadMessages] = useState(0);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  const signIn = useCallback(() => postAuth("/api/auth/signin/google"), []);
+  const signOut = useCallback(() => postAuth("/api/auth/signout"), []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/auth/session")
+      .then((response) => response.json())
+      .then((data: { user?: SessionUser } | null) => {
+        if (!cancelled) setUser(data?.user ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const signedIn = Boolean(user);
+
+  useEffect(() => {
+    if (!signedIn) {
+      setUnreadMessages(0);
+      setUnreadNotifications(0);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const [messagesRes, notificationsRes] = await Promise.all([
+          fetch("/api/messages"),
+          fetch("/api/notifications"),
+        ]);
+        if (cancelled) return;
+        if (messagesRes.ok) {
+          const data = (await messagesRes.json()) as { unread?: number };
+          setUnreadMessages(data.unread ?? 0);
+        }
+        if (notificationsRes.ok) {
+          const data = (await notificationsRes.json()) as { unread?: number };
+          setUnreadNotifications(data.unread ?? 0);
+        }
+      } catch {
+        // the inbox and notifications pages surface their own errors
+      }
+    };
+    void load();
+    const interval = setInterval(() => void load(), 30000);
+    const onFocus = () => void load();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [signedIn]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handler = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [menuOpen]);
+
+  const activeKey: NavKey | null = pathname.startsWith("/messages")
+    ? "messages"
+    : pathname.startsWith("/notifications")
+      ? "notifications"
+      : pathname === "/my-reports" && kind === "found"
+        ? "finds"
+        : pathname === "/my-reports" && kind === "lost"
+          ? "losts"
+          : null;
+
+  const displayName = user
+    ? user.name?.trim() || user.email?.split("@")[0] || "Signed in"
+    : "Sign in";
+  const subLabel = user ? user.email || "Google account" : "Google account";
+  const initials = (user?.name?.trim() || user?.email || "?")
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return (
+    <aside
+      id="app-sidebar"
+      aria-label="Sidebar"
+      style={{ background: "linear-gradient(180deg, #b3212f 0%, #9c1b28 55%, #8c1523 100%)" }}
+      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-black/10 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${
+        collapsed ? "w-16" : "w-60"
+      }`}
+    >
+      <div
+        className={`flex items-center gap-1.5 pb-2 pt-3 ${
+          collapsed ? "justify-center px-2" : "px-2.5"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+          aria-controls="app-sidebar"
+          className="rounded-md p-1.5 text-white/90 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          <MenuIcon />
+        </button>
+        {!collapsed && (
+          <span className="truncate text-[13px] font-semibold tracking-wide text-white">
+            Lost &amp; Found
+          </span>
+        )}
+      </div>
+
+      <nav aria-label="Main" className={`mt-6 space-y-0.5 ${collapsed ? "px-2" : "px-2.5"}`}>
+        {NAV.map((item) => {
+          const active = item.key === activeKey;
+          const badge =
+            item.key === "messages"
+              ? unreadMessages
+              : item.key === "notifications"
+                ? unreadNotifications
+                : 0;
+          return (
+            <Link
+              key={item.key}
+              href={item.href}
+              onClick={onNavigate}
+              title={collapsed ? item.label : undefined}
+              aria-current={active ? "page" : undefined}
+              aria-label={collapsed ? item.label : undefined}
+              className={`relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                collapsed ? "justify-center px-0" : "px-2.5"
+              } ${
+                active
+                  ? "bg-white/15 font-medium text-white"
+                  : "text-white/80 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <NavIcon name={item.key} />
+              {!collapsed && <span className="truncate">{item.label}</span>}
+              {badge > 0 &&
+                (collapsed ? (
+                  <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+                ) : (
+                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-[#9c1b28]">
+                    {badge > 9 ? "9+" : badge}
+                  </span>
+                ))}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="mt-auto border-t border-white/15 bg-black/10 p-2">
+        <div ref={menuRef} className="relative">
+          <div className={`flex items-center gap-2 rounded-lg p-1 ${collapsed ? "flex-col" : ""}`}>
+            {user?.image ? (
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={user.image}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+            ) : user ? (
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-xs font-semibold text-[#9c1b28] ring-1 ring-white/50">
+                {initials}
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void signIn()}
+                aria-label="Sign in with Google"
+                title={collapsed ? "Sign in" : undefined}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white ring-1 ring-white/40 transition hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              >
+                <PersonIcon />
+              </button>
+            )}
+
+            {!collapsed && (
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-medium text-white">{displayName}</p>
+                <p className="truncate text-[10px] text-white/60">{subLabel}</p>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label="Account menu"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              className="rounded-md p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            >
+              <GearIcon />
+            </button>
+          </div>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-black/10 bg-white p-1 text-slate-800 shadow-xl"
+            >
+              <Link
+                role="menuitem"
+                href="/my-reports"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onNavigate?.();
+                }}
+                className="block rounded px-2 py-1.5 text-xs font-medium hover:bg-slate-100"
+              >
+                My reports
+              </Link>
+              {user ? (
+                <button
+                  role="menuitem"
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    void signOut();
+                  }}
+                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-red-700 hover:bg-red-50"
+                >
+                  Sign out
+                </button>
+              ) : (
+                <button
+                  role="menuitem"
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    void signIn();
+                  }}
+                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-slate-800 hover:bg-slate-100"
+                >
+                  Sign in with Google
+                </button>
+              )}
+              {user?.email && (
+                <p className="truncate border-t border-slate-100 px-2 pb-1 pt-1.5 text-[10px] text-slate-400">
+                  {user.email}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </aside>
+  );
+}

@@ -346,7 +346,7 @@ export async function listNotifications(recipientToken: string): Promise<Notific
       id: Number(row.id),
       recipientToken: row.recipientToken,
       type: row.type as NotificationType,
-      itemId: Number(row.itemId),
+      itemId: row.itemId === null ? null : Number(row.itemId),
       actorToken: row.actorToken,
       actorName: row.actorName,
       message: row.message,
@@ -369,7 +369,7 @@ export async function countUnreadNotifications(recipientToken: string): Promise<
 export async function insertNotification(input: {
   recipientToken: string;
   type: NotificationType;
-  itemId: number;
+  itemId: number | null;
   actorToken: string;
   actorName: string;
   message: string;
@@ -380,7 +380,7 @@ export async function insertNotification(input: {
         data: {
           recipientToken: input.recipientToken,
           type: input.type,
-          itemId: BigInt(input.itemId),
+          itemId: input.itemId === null ? null : BigInt(input.itemId),
           actorToken: input.actorToken,
           actorName: input.actorName,
           message: input.message,
@@ -391,7 +391,7 @@ export async function insertNotification(input: {
       id: Number(created.id),
       recipientToken: created.recipientToken,
       type: created.type as NotificationType,
-      itemId: Number(created.itemId),
+      itemId: created.itemId === null ? null : Number(created.itemId),
       actorToken: created.actorToken,
       actorName: created.actorName,
       message: created.message,
