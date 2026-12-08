@@ -2,12 +2,16 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import MessagesWindow from "./MessagesWindow";
+import NotificationsWindow from "./NotificationsWindow";
 import Sidebar from "./Sidebar";
 
 const STORAGE_KEY = "laf:sidebar-collapsed";
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [messagesOpen, setMessagesOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   // Follow the stored choice; with none, expand on wide screens and collapse on phones.
   useEffect(() => {
@@ -43,7 +47,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-full">
       <Suspense fallback={null}>
-        <Sidebar collapsed={collapsed} onToggle={toggle} onNavigate={closeOnSmallScreen} />
+        <Sidebar
+          collapsed={collapsed}
+          onToggle={toggle}
+          onNavigate={closeOnSmallScreen}
+          onOpenMessages={() => setMessagesOpen(true)}
+          onOpenNotifications={() => setNotificationsOpen(true)}
+        />
       </Suspense>
 
       {!collapsed && (
@@ -63,6 +73,18 @@ export default function AppShell({ children }: { children: ReactNode }) {
       >
         {children}
       </div>
+
+      {messagesOpen && <MessagesWindow onClose={() => setMessagesOpen(false)} />}
+
+      {notificationsOpen && (
+        <NotificationsWindow
+          onClose={() => setNotificationsOpen(false)}
+          onOpenMessages={() => {
+            setNotificationsOpen(false);
+            setMessagesOpen(true);
+          }}
+        />
+      )}
     </div>
   );
 }

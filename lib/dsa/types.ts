@@ -89,6 +89,8 @@ export type Message = {
   toToken: string;
   toName: string;
   body: string;
+  /** The report this message was started from, or null for a plain reply. */
+  itemId: number | null;
   read: boolean;
   createdAt: string;
 };
@@ -100,6 +102,8 @@ export type Conversation = {
   preview: string;
   lastAt: string;
   unread: number;
+  /** The newest report this conversation was about, or null. */
+  aboutItemId: number | null;
 };
 
 /**
@@ -120,9 +124,14 @@ export function toConversations(messages: Message[], userToken: string): Convers
         preview: message.body.slice(0, 120),
         lastAt: message.createdAt,
         unread: !outgoing && !message.read ? 1 : 0,
+        aboutItemId: message.itemId,
       });
-    } else if (!outgoing && !message.read) {
-      existing.unread += 1;
+    } else {
+      if (!outgoing && !message.read) existing.unread += 1;
+      // Newest first: the first report named stays the conversation's subject.
+      if (existing.aboutItemId === null && message.itemId !== null) {
+        existing.aboutItemId = message.itemId;
+      }
     }
   }
   return [...rows.values()].sort(

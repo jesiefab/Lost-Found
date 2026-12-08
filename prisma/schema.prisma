@@ -29,6 +29,7 @@ model Item {
 
   comments       Comment[]
   notifications  Notification[]
+  messages       Message[]
   image          ItemImage?
 
   @@map("items")
@@ -66,10 +67,13 @@ model Message {
   toToken   String   @map("to_token")
   toName    String   @map("to_name")
   body      String
+  itemId    BigInt?  @map("item_id")
+  item      Item?    @relation(fields: [itemId], references: [id], onDelete: SetNull)
   read      Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("messages")
+  @@index([itemId], map: "messages_item_idx")
   @@index([toToken, read], map: "messages_to_read_idx")
   @@index([fromToken, createdAt(sort: Desc)], map: "messages_from_created_idx")
   @@index([toToken, createdAt(sort: Desc)], map: "messages_to_created_idx")

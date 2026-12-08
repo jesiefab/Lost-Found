@@ -1,4 +1,5 @@
 import { errorResponse, json } from "@/lib/http";
+import { aboutItems } from "@/lib/messageAbout";
 import { sessionUser } from "@/lib/session";
 import { listThread, markThreadRead } from "@/lib/store";
 
@@ -26,9 +27,14 @@ export async function GET(_request: Request, { params }: Context): Promise<Respo
         : last.fromName
       : "";
 
+    // Titles of the reports these lines were sent from, so each private comment
+    // can show the post it is about.
+    const items = await aboutItems(messages.map((message) => message.itemId));
+
     return json({
       messages,
       peer: { token: peerToken, name: peerName || "Unknown user" },
+      items,
     });
   } catch (error) {
     return errorResponse(error);

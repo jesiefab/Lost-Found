@@ -1,8 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  getBoardScope,
+  setBoardScope,
+  subscribeBoardScope,
+  toggleBoardScope,
+} from "@/lib/boardScope";
 
 type SessionUser = {
   name?: string | null;
@@ -179,14 +185,22 @@ export default function Sidebar({
   collapsed,
   onToggle,
   onNavigate,
+  onOpenMessages,
+  onOpenNotifications,
 }: {
   collapsed: boolean;
   onToggle: () => void;
   onNavigate?: () => void;
+  onOpenMessages: () => void;
+  onOpenNotifications: () => void;
 }) {
   const pathname = usePathname() || "/";
+  const router = useRouter();
   const searchParams = useSearchParams();
   const kind = searchParams?.get("kind") ?? "";
+  const [scope, setScope] = useState(getBoardScope);
+
+  useEffect(() => subscribeBoardScope(setScope), []);
 
   const [user, setUser] = useState<SessionUser>(null);
   const [unreadMessages, setUnreadMessages] = useState(0);
@@ -261,7 +275,11 @@ export default function Sidebar({
   }, [menuOpen]);
 
   const activeKey: NavKey | null = pathname === "/"
-    ? "browse"
+    ? scope.mine && scope.kind === "found"
+      ? "finds"
+      : scope.mine && scope.kind === "lost"
+        ? "losts"
+        : "browse"
     : pathname.startsWith("/messages")
       ? "messages"
       : pathname.startsWith("/notifications")
@@ -323,22 +341,15 @@ export default function Sidebar({
               : item.key === "notifications"
                 ? unreadNotifications
                 : 0;
-          return (
-            <Link
-              key={item.key}
-              href={item.href}
-              onClick={onNavigate}
-              title={collapsed ? item.label : undefined}
-              aria-current={active ? "page" : undefined}
-              aria-label={collapsed ? item.label : undefined}
-              className={`relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
-                collapsed ? "justify-center px-0" : "px-2.5"
-              } ${
-                active
-                  ? "bg-white/15 font-medium text-white"
-                  : "text-white/80 hover:bg-white/10 hover:text-white"
-              }`}
-            >
+          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+            collapsed ? "justify-center px-0" : "px-2.5"
+          } ${
+            active
+              ? "bg-white/15 font-medium text-white"
+              : "text-white/80 hover:bg-white/10 hover:text-white"
+          }`;
+          const content = (
+            <>
               <NavIcon name={item.key} />
               {!collapsed && <span className="truncate">{item.label}</span>}
               {badge > 0 &&
@@ -349,6 +360,66 @@ export default function Sidebar({
                     {badge > 9 ? "9+" : badge}
                   </span>
                 ))}
+            </>
+          );
+
+          // My Finds / My Losts narrow the board itself, so they filter the
+          // results in place instead of opening a separate page.
+          if (item.key === "finds" || item.key === "losts") {
+            const nextKind = item.key === "finds" ? "found" : "lost";
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => {
+                  toggleBoardScope(nextKind);
+                  if (pathname !== "/") router.push("/");
+                  onNavigate?.();
+                }}
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
+                className={`${className} w-full text-left`}
+              >
+                {content}
+              </button>
+            );
+          }
+
+          // Messages and Notifications are windows over the page, so their
+          // entries open them in place instead of navigating away from the board.
+          if (item.key === "messages" || item.key === "notifications") {
+            const openWindow = item.key === "messages" ? onOpenMessages : onOpenNotifications;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => {
+                  openWindow();
+                  onNavigate?.();
+                }}
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
+                className={`${className} w-full text-left`}
+              >
+                {content}
+              </button>
+            );
+          }
+
+          return (
+            <Link
+              key={item.key}
+              href={item.href}
+              onClick={() => {
+                if (item.key === "browse") setBoardScope({ mine: false, kind: "" });
+                onNavigate?.();
+              }}
+              title={collapsed ? item.label : undefined}
+              aria-current={active ? "page" : undefined}
+              aria-label={collapsed ? item.label : undefined}
+              className={className}
+            >
+              {content}
             </Link>
           );
         })}

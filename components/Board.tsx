@@ -1,9 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getBoardScope, setBoardScope, subscribeBoardScope } from "@/lib/boardScope";
+import { subscribeItemWindow } from "@/lib/itemWindow";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
+import type { EditValues } from "./EditItemDialog";
+import ItemModal from "./ItemModal";
 import LoadingSpinner from "./LoadingSpinner";
 import ReportDialog, { type ReportValues } from "./ReportDialog";
 import ResultsList from "./ResultsList";
@@ -70,7 +74,9 @@ async function signInWithGoogle() {
 
 export default function Board() {
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState("");
+  const [kind, setKind] = useState<string>(() => getBoardScope().kind);
+  // My Finds / My Losts narrow the board to the signed-in user's own reports.
+  const [mine, setMine] = useState<boolean>(() => getBoardScope().mine);
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
@@ -84,6 +90,7 @@ export default function Board() {
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
+  const [openItem, setOpenItem] = useState<PublicItem | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [signedInUser, setSignedInUser] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -103,8 +110,25 @@ export default function Board() {
       });
   }, []);
 
+  useEffect(
+    () =>
+      subscribeBoardScope((scope) => {
+        setMine(scope.mine);
+        setKind(scope.kind);
+      }),
+    [],
+  );
+
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
+  }, []);
+
+  // Keep the open modal showing the row the server just wrote, so an update or
+  // a claim lands in the window instead of waiting for the next card click.
+  const applyOpenItem = useCallback((updated: PublicItem, mine: boolean) => {
+    setOpenItem((current) =>
+      current && current.id === updated.id ? { ...updated, mine } : current,
+    );
   }, []);
 
   useEffect(() => {
@@ -134,6 +158,11 @@ export default function Board() {
 
   const runSearch = useCallback(async () => {
     controller.current?.abort();
+    if (mine && !signedIn) {
+      // The board asks for a session instead of fetching a scope it cannot serve.
+      setLoading(false);
+      return;
+    }
     const next = new AbortController();
     controller.current = next;
 
@@ -141,6 +170,7 @@ export default function Board() {
     const trimmed = query.trim();
     if (trimmed) params.set("q", trimmed);
     if (kind) params.set("kind", kind);
+    if (mine) params.set("mine", "1");
     if (category) params.set("category", category);
     if (status) params.set("status", status);
     if (from) params.set("from", from);
@@ -163,7 +193,7 @@ export default function Board() {
     } finally {
       if (!next.signal.aborted) setLoading(false);
     }
-  }, [query, kind, category, status, from, sort, loadSuggestions, showToast]);
+  }, [query, kind, mine, signedIn, category, status, from, sort, loadSuggestions, showToast]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -173,6 +203,23 @@ export default function Board() {
   }, [runSearch]);
 
   useEffect(() => () => controller.current?.abort(), []);
+
+  // Notifications open a report's card here rather than on /items/<id>, so the
+  // board stays behind the window. The row may name an item that is not in the
+  // current result page, so the card is fetched by id.
+  const showItemById = useCallback(
+    async (id: number) => {
+      try {
+        const data = (await api(`/api/items/${id}`)) as { item: PublicItem };
+        setOpenItem({ ...data.item });
+      } catch (error) {
+        showToast((error as Error).message, "error");
+      }
+    },
+    [showToast],
+  );
+
+  useEffect(() => subscribeItemWindow((id) => void showItemById(id)), [showItemById]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 300);
@@ -184,11 +231,12 @@ export default function Board() {
   const markStatus = useCallback(
     async (item: PublicItem, next: ItemStatus) => {
       try {
-        await api(`/api/items/${item.id}`, {
+        const data = (await api(`/api/items/${item.id}`, {
           method: "PATCH",
           body: JSON.stringify({ status: next }),
-        });
+        })) as { item: PublicItem };
         showToast(`#${item.id} marked ${next}`);
+        applyOpenItem(data.item, Boolean(item.mine));
         void runSearch();
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) {
@@ -205,14 +253,17 @@ export default function Board() {
         );
       }
     },
-    [runSearch, showToast],
+    [applyOpenItem, runSearch, showToast],
   );
 
   const claimItemHandler = useCallback(
     async (item: PublicItem) => {
       try {
-        await api(`/api/items/${item.id}/claim`, { method: "POST" });
+        const data = (await api(`/api/items/${item.id}/claim`, {
+          method: "POST",
+        })) as { item: PublicItem };
         showToast(`#${item.id} marked claimed`);
+        applyOpenItem(data.item, Boolean(item.mine));
         void runSearch();
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) {
@@ -233,6 +284,7 @@ export default function Board() {
         await api(`/api/items/${item.id}`, {
           method: "DELETE",
         });
+        setOpenItem((current) => (current && current.id === item.id ? null : current));
         showToast(`#${item.id} deleted`);
         void runSearch();
       } catch (error) {
@@ -245,6 +297,41 @@ export default function Board() {
       }
     },
     [runSearch, showToast],
+  );
+
+  const saveItem = useCallback(
+    async (item: PublicItem, values: EditValues) => {
+      try {
+        const data = (await api(`/api/items/${item.id}`, {
+          method: "PATCH",
+          body: JSON.stringify(values),
+        })) as { item: PublicItem };
+        applyOpenItem(data.item, Boolean(item.mine));
+        showToast("Item updated");
+        void runSearch();
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
+          void signInWithGoogle();
+          return;
+        }
+        throw error;
+      }
+    },
+    [applyOpenItem, runSearch, showToast],
+  );
+
+  // The card's private message goes to the report's owner, addressed by the
+  // report id so the browser never needs the owner's token.
+  const messageReporter = useCallback(
+    async (item: PublicItem, body: string) => {
+      await api("/api/messages", {
+        method: "POST",
+        body: JSON.stringify({ itemId: item.id, body }),
+      });
+      showToast(`Private message sent to ${item.reporter || "the reporter"}`);
+    },
+    [showToast],
   );
 
   const clearSamples = useCallback(async () => {
@@ -379,14 +466,46 @@ export default function Board() {
 
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">
-          <ResultsList
-            payload={payload}
-            loading={loading}
-            onStatus={markStatus}
-            onClaim={claimItemHandler}
-            onDelete={removeItem}
-            sort={sort}
-          />
+          {mine && (
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-white/70">
+              <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium text-white/90">
+                only your {kind === "lost" ? "losts" : kind === "found" ? "finds" : "reports"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setBoardScope({ mine: false, kind: "" })}
+                className="underline hover:text-white"
+              >
+                show everything
+              </button>
+            </div>
+          )}
+
+          {mine && !signedIn ? (
+            <div className="rounded-lg border border-dashed border-white/25 bg-white/5 px-4 py-6 text-sm text-white/75">
+              <p>
+                Sign in with a @g.msuiit.edu.ph Google account to filter the board to your own
+                reports.
+              </p>
+              <button
+                type="button"
+                onClick={() => void signInWithGoogle()}
+                className="mt-3 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+              >
+                Sign in with Google
+              </button>
+            </div>
+          ) : (
+            <ResultsList
+              payload={payload}
+              loading={loading}
+              onOpen={(item) => setOpenItem({ ...item })}
+              onStatus={markStatus}
+              onClaim={claimItemHandler}
+              onDelete={removeItem}
+              sort={sort}
+            />
+          )}
         </section>
       </main>
 
@@ -403,6 +522,19 @@ export default function Board() {
           Report
         </button>
       )}
+
+      <ItemModal
+        item={openItem}
+        onClose={() => setOpenItem(null)}
+        signedIn={signedIn}
+        userName={signedInUser}
+        onSignIn={() => void signInWithGoogle()}
+        onStatus={(item, next) => void markStatus(item, next)}
+        onClaim={(item) => void claimItemHandler(item)}
+        onDelete={(item) => void removeItem(item)}
+        onSave={saveItem}
+        onMessage={messageReporter}
+      />
 
       <ReportDialog
         open={reportOpen}

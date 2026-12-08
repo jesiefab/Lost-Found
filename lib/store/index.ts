@@ -371,6 +371,7 @@ export async function insertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Promise<Message> {
   if (snapshotMode()) return memoryInsertMessage(input);
   try {

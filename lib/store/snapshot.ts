@@ -204,6 +204,7 @@ export function memoryInsertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Message {
   const body = validateMessageBody(input.body);
   if (!input.fromToken || !input.toToken) {
@@ -216,6 +217,7 @@ export function memoryInsertMessage(input: {
     toToken: input.toToken,
     toName: input.toName || input.toToken,
     body,
+    itemId: input.itemId ?? null,
     read: false,
     createdAt: new Date().toISOString(),
   };

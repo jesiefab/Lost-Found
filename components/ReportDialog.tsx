@@ -82,17 +82,6 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
       className="w-full max-w-lg rounded-xl border border-slate-200 p-0 shadow-xl backdrop:bg-slate-900/40"
     >
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold">Report an item</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded border border-slate-300 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100"
-          >
-            close
-          </button>
-        </div>
-
         <PhotoField value={image} onChange={setImage} onError={setError} />
 
         <div className="grid grid-cols-2 gap-3">

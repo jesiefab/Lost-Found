@@ -509,6 +509,7 @@ type MessageRowShape = {
   toToken: string;
   toName: string;
   body: string;
+  itemId: bigint | null;
   read: boolean;
   createdAt: Date;
 };
@@ -521,6 +522,7 @@ function toMessage(row: MessageRowShape): Message {
     toToken: row.toToken,
     toName: row.toName,
     body: row.body,
+    itemId: row.itemId === null ? null : Number(row.itemId),
     read: row.read,
     createdAt: row.createdAt.toISOString(),
   };
@@ -532,6 +534,7 @@ export async function insertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Promise<Message> {
   const body = validateMessageBody(input.body);
   if (!input.fromToken || !input.toToken) {
@@ -546,6 +549,7 @@ export async function insertMessage(input: {
           toToken: input.toToken,
           toName: input.toName || input.toToken,
           body,
+          itemId: input.itemId ? BigInt(input.itemId) : null,
         },
       }),
     );
