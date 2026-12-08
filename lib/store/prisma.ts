@@ -77,6 +77,7 @@ function toRow(prismaItem: {
   tags: unknown;
   ownerToken: string;
   isSample: boolean;
+  image?: { itemId: bigint } | null;
 }): ItemRow {
   let tags: unknown = prismaItem.tags ?? [];
   if (typeof tags === "string") {
@@ -99,6 +100,7 @@ function toRow(prismaItem: {
     tags: Array.isArray(tags) ? tags.map((tag) => String(tag)) : [],
     is_sample: prismaItem.isSample,
     owner_token: prismaItem.ownerToken,
+    has_image: Boolean(prismaItem.image),
   };
 }
 
@@ -116,7 +118,12 @@ export function isConfigured(): boolean {
 
 export async function listItems(): Promise<Item[]> {
   try {
-    const rows = await run(prisma.item.findMany({ orderBy: { id: "asc" } }));
+    const rows = await run(
+      prisma.item.findMany({
+        orderBy: { id: "asc" },
+        include: { image: { select: { itemId: true } } },
+      }),
+    );
     return rows.map((row) => prismaToItem(row));
   } catch (error) {
     throw toStoreError(error);
@@ -125,8 +132,56 @@ export async function listItems(): Promise<Item[]> {
 
 export async function getItem(itemId: number): Promise<Item | null> {
   try {
-    const row = await run(prisma.item.findUnique({ where: { id: BigInt(itemId) } }));
+    const row = await run(
+      prisma.item.findUnique({
+        where: { id: BigInt(itemId) },
+        include: { image: { select: { itemId: true } } },
+      }),
+    );
     return row ? prismaToItem(row) : null;
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function saveItemImage(
+  itemId: number,
+  mime: string,
+  data: Uint8Array,
+): Promise<void> {
+  const bytes = new Uint8Array(data);
+  try {
+    await run(
+      prisma.itemImage.upsert({
+        where: { itemId: BigInt(itemId) },
+        create: { itemId: BigInt(itemId), mime, data: bytes },
+        update: { mime, data: bytes },
+      }),
+    );
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function getItemImage(
+  itemId: number,
+): Promise<{ mime: string; data: Uint8Array } | null> {
+  try {
+    const row = await run(
+      prisma.itemImage.findUnique({
+        where: { itemId: BigInt(itemId) },
+        select: { mime: true, data: true },
+      }),
+    );
+    return row ? { mime: row.mime, data: row.data } : null;
+  } catch (error) {
+    throw toStoreError(error);
+  }
+}
+
+export async function deleteItemImage(itemId: number): Promise<void> {
+  try {
+    await run(prisma.itemImage.deleteMany({ where: { itemId: BigInt(itemId) } }));
   } catch (error) {
     throw toStoreError(error);
   }
@@ -166,7 +221,12 @@ export async function updateItem(
 ): Promise<Item> {
   let row;
   try {
-    row = await run(prisma.item.findUnique({ where: { id: BigInt(itemId) } }));
+    row = await run(
+      prisma.item.findUnique({
+        where: { id: BigInt(itemId) },
+        include: { image: { select: { itemId: true } } },
+      }),
+    );
   } catch (error) {
     throw toStoreError(error);
   }
@@ -175,6 +235,8 @@ export async function updateItem(
     throw new StoreError("not_owner", "owner token does not match this item");
   }
   const clean = validatePatch(changes);
+  // The reporter is set when the report is made and never edited afterwards.
+  delete clean.reporter;
   if (Object.keys(clean).length === 0) return prismaToItem(row);
 
   const data: Record<string, unknown> = {};
@@ -193,6 +255,7 @@ export async function updateItem(
       prisma.item.update({
         where: { id: BigInt(itemId) },
         data,
+        include: { image: { select: { itemId: true } } },
       }),
     );
     return prismaToItem(updated);
@@ -446,6 +509,7 @@ type MessageRowShape = {
   toToken: string;
   toName: string;
   body: string;
+  itemId: bigint | null;
   read: boolean;
   createdAt: Date;
 };
@@ -458,6 +522,7 @@ function toMessage(row: MessageRowShape): Message {
     toToken: row.toToken,
     toName: row.toName,
     body: row.body,
+    itemId: row.itemId === null ? null : Number(row.itemId),
     read: row.read,
     createdAt: row.createdAt.toISOString(),
   };
@@ -469,6 +534,7 @@ export async function insertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Promise<Message> {
   const body = validateMessageBody(input.body);
   if (!input.fromToken || !input.toToken) {
@@ -483,6 +549,7 @@ export async function insertMessage(input: {
           toToken: input.toToken,
           toName: input.toName || input.toToken,
           body,
+          itemId: input.itemId ? BigInt(input.itemId) : null,
         },
       }),
     );

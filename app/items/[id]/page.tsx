@@ -3,18 +3,11 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import { BOARD_BG } from "@/lib/boardBackground";
+import { useItemComments } from "@/components/useItemComments";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
-
-type CommentView = {
-  id: number;
-  itemId: number;
-  body: string;
-  author: string;
-  createdAt: string;
-  mine: boolean;
-  canDelete: boolean;
-};
 
 type Toast = { message: string; kind: "info" | "error" };
 
@@ -61,12 +54,8 @@ export default function ItemDetailPage() {
   const [item, setItem] = useState<PublicItem | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [comments, setComments] = useState<CommentView[]>([]);
-  const [commentsLoading, setCommentsLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [signedInUser, setSignedInUser] = useState("");
-  const [draft, setDraft] = useState("");
-  const [posting, setPosting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [messageTarget, setMessageTarget] = useState<{ commentId?: number; name: string } | null>(
@@ -74,6 +63,10 @@ export default function ItemDetailPage() {
   );
   const [messageDraft, setMessageDraft] = useState("");
   const [messageSending, setMessageSending] = useState(false);
+
+  // The modal on the board reads the same comments through this hook.
+  const itemId = Number(id);
+  const thread = useItemComments(Number.isFinite(itemId) && itemId > 0 ? itemId : null);
 
   const showToast = useCallback((message: string, kind: "info" | "error" = "info") => {
     setToast({ message, kind });
@@ -103,18 +96,6 @@ export default function ItemDetailPage() {
     }
   }, [id, showToast]);
 
-  const loadComments = useCallback(async () => {
-    setCommentsLoading(true);
-    try {
-      const data = (await api(`/api/items/${id}/comments`)) as { comments: CommentView[] };
-      setComments(data.comments ?? []);
-    } catch (error) {
-      showToast((error as Error).message, "error");
-    } finally {
-      setCommentsLoading(false);
-    }
-  }, [id, showToast]);
-
   useEffect(() => {
     fetch("/api/auth/session")
       .then((r) => r.json())
@@ -131,37 +112,19 @@ export default function ItemDetailPage() {
 
   useEffect(() => {
     void loadItem();
-    void loadComments();
-  }, [loadItem, loadComments]);
+  }, [loadItem]);
 
   async function submitComment() {
-    const text = draft.trim();
-    if (!text) return;
-    setPosting(true);
-    try {
-      await api(`/api/items/${id}/comments`, {
-        method: "POST",
-        body: JSON.stringify({ body: text }),
-      });
-      setDraft("");
-      showToast("Comment posted");
-      void loadComments();
-    } catch (error) {
-      showToast((error as Error).message, "error");
-    } finally {
-      setPosting(false);
-    }
+    const result = await thread.submit();
+    if (result.ok) showToast("Comment posted");
+    else showToast(result.error, "error");
   }
 
   async function deleteComment(commentId: number) {
-    if (!window.confirm("Delete this comment?")) return;
-    try {
-      await api(`/api/items/${id}/comments/${commentId}`, { method: "DELETE" });
-      showToast("Comment deleted");
-      void loadComments();
-    } catch (error) {
-      showToast((error as Error).message, "error");
-    }
+    const result = await thread.remove(commentId);
+    if (!result) return;
+    if (result.ok) showToast("Comment deleted");
+    else showToast(result.error, "error");
   }
 
   async function markReturned() {
@@ -191,8 +154,9 @@ export default function ItemDetailPage() {
   async function sendMessage() {
     const text = messageDraft.trim();
     if (!text || !messageTarget) return;
+    // Name the report either way, so the inbox shows which post this is about.
     const recipient = messageTarget.commentId
-      ? { commentId: messageTarget.commentId }
+      ? { commentId: messageTarget.commentId, itemId: Number(id) }
       : { itemId: Number(id) };
     setMessageSending(true);
     try {
@@ -231,9 +195,9 @@ export default function ItemDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center" style={{ background: BOARD_BG }}>
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <LoadingSpinner />
           <p className="text-sm text-slate-500">Loading…</p>
         </div>
       </div>
@@ -252,7 +216,7 @@ export default function ItemDetailPage() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: BOARD_BG }}>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">Report #{item.id}</h1>
@@ -346,15 +310,15 @@ export default function ItemDetailPage() {
         <section className="mt-6">
           <h3 className="text-sm font-semibold text-slate-700">Comments</h3>
 
-          {commentsLoading ? (
+          {thread.loading ? (
             <p className="mt-2 text-sm text-slate-500">Loading comments…</p>
-          ) : comments.length === 0 ? (
+          ) : thread.count === 0 ? (
             <p className="mt-2 rounded-lg border border-dashed border-slate-300 px-3 py-4 text-sm text-slate-500">
               No comments yet. {signedIn ? "Be the first to leave one." : "Sign in to leave a comment."}
             </p>
           ) : (
             <ul className="mt-2 space-y-2">
-              {comments.map((c) => (
+              {thread.comments.map((c) => (
                 <li key={c.id} className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-700">{c.author}</span>
@@ -393,8 +357,8 @@ export default function ItemDetailPage() {
           {signedIn ? (
             <div className="mt-3">
               <textarea
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                value={thread.draft}
+                onChange={(e) => thread.setDraft(e.target.value)}
                 rows={3}
                 placeholder="Write a comment…"
                 className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
@@ -403,10 +367,10 @@ export default function ItemDetailPage() {
                 <button
                   type="button"
                   onClick={() => void submitComment()}
-                  disabled={posting || !draft.trim()}
+                  disabled={thread.posting || !thread.draft.trim()}
                   className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-50"
                 >
-                  {posting ? "Posting…" : "Post comment"}
+                  {thread.posting ? "Posting…" : "Post comment"}
                 </button>
               </div>
             </div>

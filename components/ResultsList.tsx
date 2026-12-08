@@ -7,6 +7,7 @@ const PAGE_SIZE = 20; // cards revealed per scroll step
 type Props = {
   payload: SearchPayload | null;
   loading: boolean;
+  onOpen: (item: PublicItem) => void;
   onStatus: (item: PublicItem, status: ItemStatus) => void;
   onClaim: (item: PublicItem) => void;
   onDelete: (item: PublicItem) => void;
@@ -61,11 +62,13 @@ function StatusBadge({ status }: { status: ItemStatus }) {
 
 function Card({
   item,
+  onOpen,
   onStatus,
   onClaim,
   onDelete,
 }: {
   item: PublicItem;
+  onOpen: Props["onOpen"];
   onStatus: Props["onStatus"];
   onClaim: Props["onClaim"];
   onDelete: Props["onDelete"];
@@ -76,23 +79,43 @@ function Card({
 
   return (
     <article
-      className="relative mb-5 break-inside-avoid rounded-[10px] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.22)]"
+      onClick={(event) => {
+        // The whole card opens the report window, except for the arrow link and
+        // the action buttons, which keep doing their own job.
+        if ((event.target as HTMLElement).closest("a,button")) return;
+        onOpen(item);
+      }}
+      className="relative mb-5 cursor-pointer break-inside-avoid rounded-[10px] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.22)]"
       style={{ background: "#f4f1e2" }}
     >
+      {item.image_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={item.image_url}
+          alt={`Photo attached to #${item.id}`}
+          loading="lazy"
+          className="mb-3 max-h-56 w-full rounded-[6px] border border-[#ddd8c4] object-cover"
+        />
+      )}
+
       <div className="flex items-start gap-2">
         <KindBadge kind={item.kind} />
         <h3 className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-[#2c2c24]">
-          <Link href={`/items/${item.id}`} className="hover:underline after:absolute after:inset-0">
+          <button
+            type="button"
+            onClick={() => onOpen(item)}
+            className="text-left hover:underline"
+          >
             {item.title}
-          </Link>
+          </button>
         </h3>
         <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[#6f6d5c]">
           <StatusBadge status={item.status} />
           <span className="font-mono">#{item.id}</span>
           <Link
             href={`/items/${item.id}`}
-            aria-label={`Open report #${item.id}`}
-            className="text-[#4a7150] hover:text-[#2f5a35]"
+            aria-label={`Open report #${item.id} in its own page`}
+            className="relative z-10 text-[#4a7150] hover:text-[#2f5a35]"
           >
             →
           </Link>
@@ -128,7 +151,15 @@ function Card({
   );
 }
 
-export default function ResultsList({ payload, loading, onStatus, onClaim, onDelete, sort }: Props) {
+export default function ResultsList({
+  payload,
+  loading,
+  onOpen,
+  onStatus,
+  onClaim,
+  onDelete,
+  sort,
+}: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -188,7 +219,14 @@ export default function ResultsList({ payload, loading, onStatus, onClaim, onDel
 
       <div className="columns-1 gap-5 sm:columns-2 xl:columns-3" aria-live="polite">
         {shown.map((item) => (
-          <Card key={item.id} item={item} onStatus={onStatus} onClaim={onClaim} onDelete={onDelete} />
+          <Card
+            key={item.id}
+            item={item}
+            onOpen={onOpen}
+            onStatus={onStatus}
+            onClaim={onClaim}
+            onDelete={onDelete}
+          />
         ))}
       </div>
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
+import { BOARD_BG } from "@/lib/boardBackground";
 
 type Toast = { message: string; kind: "info" | "error" };
 
@@ -50,7 +51,7 @@ const KIND_FILTERS = [
 
 export default function MyReportsPage() {
   return (
-    <Suspense fallback={<p className="p-8 text-center text-sm text-slate-500">Loading…</p>}>
+    <Suspense fallback={<p className="p-8 text-center text-sm text-white/70" style={{ background: BOARD_BG }}>Loading…</p>}>
       <MyReportsContent />
     </Suspense>
   );
@@ -126,7 +127,7 @@ function MyReportsContent() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: BOARD_BG }}>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">My reports</h1>

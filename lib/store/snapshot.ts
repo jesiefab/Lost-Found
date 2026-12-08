@@ -85,6 +85,8 @@ export function memoryUpdate(itemId: number, changes: unknown, ownerToken: strin
     throw new StoreError("not_owner", "owner token does not match this item");
   }
   const clean = validatePatch(changes);
+  // The reporter is set when the report is made and never edited afterwards.
+  delete clean.reporter;
   if (Object.keys(clean).length === 0) return item;
   const updated = applyCleanFields(item, clean);
   map.set(itemId, updated);
@@ -101,6 +103,25 @@ export function memoryDelete(itemId: number, ownerToken: string): Item {
   map.delete(itemId);
   memoryDeleteNotificationsForItem(itemId);
   return item;
+}
+
+// -- attached photos (offline demo only; the database keeps the real ones) --
+const imageMemory = new Map<number, { mime: string; data: Uint8Array }>();
+
+export function memorySaveImage(itemId: number, mime: string, data: Uint8Array): void {
+  imageMemory.set(itemId, { mime, data: new Uint8Array(data) });
+  const item = ensureMemory().get(itemId);
+  if (item) ensureMemory().set(itemId, { ...item, hasImage: true });
+}
+
+export function memoryGetImage(itemId: number): { mime: string; data: Uint8Array } | null {
+  return imageMemory.get(itemId) ?? null;
+}
+
+export function memoryDeleteImage(itemId: number): void {
+  imageMemory.delete(itemId);
+  const item = ensureMemory().get(itemId);
+  if (item) ensureMemory().set(itemId, { ...item, hasImage: false });
 }
 
 export function memoryClaimItem(itemId: number): Item {
@@ -183,6 +204,7 @@ export function memoryInsertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Message {
   const body = validateMessageBody(input.body);
   if (!input.fromToken || !input.toToken) {
@@ -195,6 +217,7 @@ export function memoryInsertMessage(input: {
     toToken: input.toToken,
     toName: input.toName || input.toToken,
     body,
+    itemId: input.itemId ?? null,
     read: false,
     createdAt: new Date().toISOString(),
   };

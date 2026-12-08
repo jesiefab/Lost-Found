@@ -25,9 +25,20 @@ export async function GET(request: Request): Promise<Response> {
       sort: sortParam === "oldest" ? "oldest" : sortParam === "newest" ? "newest" : null,
     };
 
-    const { items, board } = await readBoard();
+    const { items: boardItems, board } = await readBoard();
     const session = await auth();
     const userId = session?.user?.id ?? "";
+
+    // My Finds / My Losts scope the board to the signed-in user's own reports.
+    const mineOnly = params.get("mine") === "1";
+    if (mineOnly && !userId) {
+      return json(
+        { error: "sign in with a @g.msuiit.edu.ph Google account to see your reports" },
+        401,
+      );
+    }
+    const items = mineOnly ? boardItems.filter((item) => item.ownerToken === userId) : boardItems;
+
     const payload = toPayload(new SearchEngine(items).search(query, filters));
     if (userId) {
       const owned = new Set(

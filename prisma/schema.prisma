@@ -29,10 +29,22 @@ model Item {
 
   comments       Comment[]
   notifications  Notification[]
+  messages       Message[]
+  image          ItemImage?
 
   @@map("items")
   @@index([dateIso(sort: Desc)], map: "items_date_idx")
   @@index([isSample], map: "items_sample_idx")
+}
+
+model ItemImage {
+  itemId    BigInt   @id @map("item_id")
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("item_images")
 }
 
 model Comment {
@@ -55,10 +67,13 @@ model Message {
   toToken   String   @map("to_token")
   toName    String   @map("to_name")
   body      String
+  itemId    BigInt?  @map("item_id")
+  item      Item?    @relation(fields: [itemId], references: [id], onDelete: SetNull)
   read      Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("messages")
+  @@index([itemId], map: "messages_item_idx")
   @@index([toToken, read], map: "messages_to_read_idx")
   @@index([fromToken, createdAt(sort: Desc)], map: "messages_from_created_idx")
   @@index([toToken, createdAt(sort: Desc)], map: "messages_to_created_idx")

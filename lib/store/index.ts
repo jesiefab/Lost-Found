@@ -20,6 +20,7 @@ import {
   countUnreadNotifications as prismaCountUnreadNotifications,
   deleteComment as prismaDeleteComment,
   deleteItem as prismaDelete,
+  deleteItemImage as prismaDeleteItemImage,
   deleteNotificationsForItem as prismaDeleteNotificationsForItem,
   getComment as prismaGetComment,
   getItem as prismaGetItem,
@@ -27,6 +28,8 @@ import {
   insertMessage as prismaInsertMessage,
   insertItem as prismaInsert,
   insertNotification as prismaInsertNotification,
+  getItemImage as prismaGetItemImage,
+  saveItemImage as prismaSaveItemImage,
   listComments as prismaListComments,
   listItems,
   listNotifications as prismaListNotifications,
@@ -44,11 +47,14 @@ import {
   memoryCountUnreadNotifications,
   memoryDelete,
   memoryDeleteComment,
+  memoryDeleteImage,
   memoryDeleteNotificationsForItem,
   memoryInsertNotification,
   memoryListNotifications,
   memoryMarkAllNotificationsRead,
   memoryMarkNotificationRead,
+  memoryGetImage,
+  memorySaveImage,
   memoryGet,
   memoryGetComment,
   memoryInsert,
@@ -172,6 +178,48 @@ export async function getItem(itemId: number): Promise<Item | null> {
     const se = error as StoreError;
     if (se instanceof StoreError && se.code === "unavailable") {
       return memoryGet(itemId) ?? null;
+    }
+    throw error;
+  }
+}
+
+export async function saveItemImage(
+  itemId: number,
+  mime: string,
+  data: Uint8Array,
+): Promise<void> {
+  if (snapshotMode()) {
+    memorySaveImage(itemId, mime, data);
+    return;
+  }
+  try {
+    await prismaSaveItemImage(itemId, mime, data);
+  } catch (error) {
+    refuseWrite(error);
+  }
+}
+
+export async function deleteItemImage(itemId: number): Promise<void> {
+  if (snapshotMode()) {
+    memoryDeleteImage(itemId);
+    return;
+  }
+  try {
+    await prismaDeleteItemImage(itemId);
+  } catch (error) {
+    refuseWrite(error);
+  }
+}
+
+export async function getItemImage(
+  itemId: number,
+): Promise<{ mime: string; data: Uint8Array } | null> {
+  if (snapshotMode()) return memoryGetImage(itemId);
+  try {
+    return await prismaGetItemImage(itemId);
+  } catch (error) {
+    if (error instanceof StoreError && error.code === "unavailable") {
+      return memoryGetImage(itemId);
     }
     throw error;
   }
@@ -323,6 +371,7 @@ export async function insertMessage(input: {
   toToken: string;
   toName: string;
   body: string;
+  itemId?: number | null;
 }): Promise<Message> {
   if (snapshotMode()) return memoryInsertMessage(input);
   try {
