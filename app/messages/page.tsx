@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import MessagesWindow from "@/components/MessagesWindow";
+import { BOARD_BG } from "@/lib/boardBackground";
 
 export default function MessagesPage() {
   const router = useRouter();
@@ -9,7 +10,7 @@ export default function MessagesPage() {
   return (
     <div
       className="min-h-screen"
-      style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}
+      style={{ background: BOARD_BG }}
     >
       <MessagesWindow onClose={() => router.push("/")} />
     </div>

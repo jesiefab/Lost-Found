@@ -15,5 +15,5 @@ Thumbs.db
 .dev.log
 .dev-db.log
 .typecheck.log
-
+.idea
 /lib/generated/prisma

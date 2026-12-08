@@ -46,6 +46,9 @@ export default function ItemModal({
   onMessage,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Only a click that starts on the backdrop should dismiss the card, so a
+  // drag that begins inside the card (selecting text) never closes it.
+  const backdropDown = useRef(false);
   const [editing, setEditing] = useState(false);
   const [composing, setComposing] = useState(false);
   const [messageDraft, setMessageDraft] = useState("");
@@ -113,6 +116,13 @@ export default function ItemModal({
       <dialog
         ref={dialogRef}
         onClose={onClose}
+        onPointerDown={(event) => {
+          backdropDown.current = event.target === event.currentTarget;
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget && backdropDown.current) onClose();
+          backdropDown.current = false;
+        }}
         className="w-full max-w-[630px] rounded-xl border border-[#e2dcc8] p-0 shadow-2xl backdrop:bg-slate-900/50"
         style={{ background: "#fbf8ee" }}
       >

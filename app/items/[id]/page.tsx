@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import EditItemDialog, { type EditValues } from "@/components/EditItemDialog";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { BOARD_BG } from "@/lib/boardBackground";
 import { useItemComments } from "@/components/useItemComments";
 import { useCallback, useEffect, useState } from "react";
 import type { PublicItem } from "@/lib/dsa/types";
@@ -194,7 +195,7 @@ export default function ItemDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
+      <div className="flex min-h-[60vh] items-center justify-center" style={{ background: BOARD_BG }}>
         <div className="flex flex-col items-center gap-3">
           <LoadingSpinner />
           <p className="text-sm text-slate-500">Loading…</p>
@@ -215,7 +216,7 @@ export default function ItemDetailPage() {
   }
 
   return (
-    <div className="min-h-full" style={{ background: "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)" }}>
+    <div className="min-h-full" style={{ background: BOARD_BG }}>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">Report #{item.id}</h1>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBoardScope, setBoardScope, subscribeBoardScope } from "@/lib/boardScope";
 import { subscribeItemWindow } from "@/lib/itemWindow";
+import { BOARD_BG } from "@/lib/boardBackground";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
@@ -15,7 +16,6 @@ import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
 const DEBOUNCE_MS = 250;
-const BOARD_BG = "linear-gradient(170deg,#39462b 0%,#45532f 55%,#3c482c 100%)";
 
 type SearchResponse = SearchPayload & { store: StoreState };
 type Toast = { message: string; kind: "info" | "error" };
