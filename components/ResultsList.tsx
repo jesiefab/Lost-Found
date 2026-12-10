@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { openItemWindow } from "@/lib/itemWindow";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
 const PAGE_SIZE = 20; // cards revealed per scroll step
@@ -112,13 +112,14 @@ function Card({
         <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[#6f6d5c]">
           <StatusBadge status={item.status} />
           <span className="font-mono">#{item.id}</span>
-          <Link
-            href={`/items/${item.id}`}
-            aria-label={`Open report #${item.id} in its own page`}
+          <button
+            type="button"
+            onClick={() => openItemWindow(item.id)}
+            aria-label={`Open report #${item.id} in its own window`}
             className="relative z-10 text-[#4a7150] hover:text-[#2f5a35]"
           >
             →
-          </Link>
+          </button>
         </span>
       </div>
 

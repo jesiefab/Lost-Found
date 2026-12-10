@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { openItemWindow } from "@/lib/itemWindow";
 import type { Conversation, Message } from "@/lib/dsa/types";
 
 type Toast = { message: string; kind: "info" | "error" };
@@ -97,8 +98,17 @@ function SendIcon() {
 }
 
 /** The inbox window: floats over whatever page opened it, the board included. */
-export default function MessagesWindow({ onClose }: { onClose: () => void }) {
+export default function MessagesWindow({
+  onClose,
+  onOpenReport,
+}: {
+  onClose: () => void;
+  /** Lets the page or overlay unmount the inbox and open the report once. */
+  onOpenReport?: (itemId: number) => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Set while closing for a report, so the close event does not navigate home.
+  const skipCloseEvent = useRef(false);
   const [signedIn, setSignedIn] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -218,6 +228,22 @@ export default function MessagesWindow({ onClose }: { onClose: () => void }) {
     await send();
   }
 
+  function handleDialogClose() {
+    if (skipCloseEvent.current) {
+      skipCloseEvent.current = false;
+      return;
+    }
+    onClose();
+  }
+
+  /** Close the inbox and open the report the message is about, once. */
+  function openReport(itemId: number) {
+    skipCloseEvent.current = true;
+    if (dialogRef.current?.open) dialogRef.current.close();
+    if (onOpenReport) onOpenReport(itemId);
+    else openItemWindow(itemId);
+  }
+
   const unreadTotal = conversations.reduce((sum, conversation) => sum + conversation.unread, 0);
   const needle = search.trim().toLowerCase();
   const visible = needle
@@ -230,7 +256,7 @@ export default function MessagesWindow({ onClose }: { onClose: () => void }) {
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      onClose={handleDialogClose}
       aria-labelledby="messages-window-title"
       className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-[#e2dcc8] p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-slate-900/25"
       style={{ background: "#fbf8ee" }}
@@ -387,45 +413,66 @@ export default function MessagesWindow({ onClose }: { onClose: () => void }) {
                         key={message.id}
                         className={`flex ${outgoing ? "justify-end" : "justify-start"}`}
                       >
-                        <div className="max-w-[80%]">
+                        <div
+                          className={`flex max-w-[80%] flex-col ${
+                            outgoing ? "items-end" : "items-start"
+                          }`}
+                        >
                           {about && (
-                            <div
-                              className={`mb-1 flex min-w-0 items-center gap-1.5 ${
-                                outgoing ? "justify-end" : ""
-                              }`}
-                            >
-                              {photo && (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={photo}
-                                  alt={`Photo of report #${message.itemId}`}
-                                  className="h-7 w-7 shrink-0 rounded border border-[#e7e1cf] object-cover"
-                                />
-                              )}
+                            <div className="mb-1 flex min-w-0 items-center gap-1.5">
                               <span className="truncate text-[10px] font-medium text-[#a4645a]">
                                 {about}
                               </span>
                             </div>
                           )}
-                          <div
-                            className={`rounded-2xl px-3 py-1.5 ${
-                              outgoing
-                                ? "text-white"
-                                : "border border-[#e7e1cf] bg-white text-[#2e2e26]"
-                            }`}
-                            style={outgoing ? { background: "#7d5a52" } : undefined}
-                          >
-                            <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug">
-                              {message.body}
-                            </p>
-                            <p
-                              className={`mt-0.5 text-[10px] ${
-                                outgoing ? "text-white/70" : "text-[#a29e8a]"
+                          {photo && message.itemId !== null ? (
+                            <div className="relative mb-3 w-[320px] max-w-full">
+                              <button
+                                type="button"
+                                onClick={() => openReport(message.itemId as number)}
+                                aria-label={`Open report #${message.itemId}`}
+                                className="block w-full overflow-hidden rounded-2xl border border-[#e7e1cf] bg-white transition hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d5a52] focus-visible:ring-offset-2"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={photo}
+                                  alt={`Photo of report #${message.itemId}`}
+                                  className="block h-[190px] w-full object-cover"
+                                />
+                              </button>
+                              {/* The bubble sits on the photo, so a tap still opens the report. */}
+                              <div
+                                className={`pointer-events-none absolute -bottom-3 w-fit max-w-[88%] rounded-2xl border border-[#e7e1cf] bg-white px-3 py-1.5 shadow-[0_6px_16px_rgba(30,22,10,0.18)]`}
+                              >
+                                <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug text-[#2e2e26]">
+                                  {message.body}
+                                </p>
+                                <p className="mt-0.5 text-[10px] text-[#a29e8a]">
+                                  {new Date(message.createdAt).toLocaleString()}
+                                </p>
+                              </div>
+                            </div>
+                          ) : (
+                            <div
+                              className={`w-fit rounded-2xl px-3 py-1.5 ${
+                                outgoing
+                                  ? "text-white"
+                                  : "border border-[#e7e1cf] bg-white text-[#2e2e26]"
                               }`}
+                              style={outgoing ? { background: "#7d5a52" } : undefined}
                             >
-                              {new Date(message.createdAt).toLocaleString()}
-                            </p>
-                          </div>
+                              <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug">
+                                {message.body}
+                              </p>
+                              <p
+                                className={`mt-0.5 text-[10px] ${
+                                  outgoing ? "text-white/70" : "text-[#a29e8a]"
+                                }`}
+                              >
+                                {new Date(message.createdAt).toLocaleString()}
+                              </p>
+                            </div>
+                          )}
                         </div>
                       </div>
                     );

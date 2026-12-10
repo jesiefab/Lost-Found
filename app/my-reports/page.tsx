@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 import { BOARD_BG } from "@/lib/boardBackground";
+import { openItemWindow } from "@/lib/itemWindow";
 
 type Toast = { message: string; kind: "info" | "error" };
 
@@ -186,7 +186,13 @@ function MyReportsContent() {
                     {item.kind}
                   </span>
                   <h3 className="min-w-0 flex-1 text-sm font-semibold leading-snug">
-                    <Link href={`/items/${item.id}`} className="hover:underline after:absolute after:inset-0">{item.title}</Link>
+                    <button
+                      type="button"
+                      onClick={() => openItemWindow(item.id)}
+                      className="text-left hover:underline after:absolute after:inset-0"
+                    >
+                      {item.title}
+                    </button>
                   </h3>
                   <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
                     {item.status} · #{item.id}

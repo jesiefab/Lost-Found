@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBoardScope, setBoardScope, subscribeBoardScope } from "@/lib/boardScope";
-import { subscribeItemWindow } from "@/lib/itemWindow";
 import { BOARD_BG } from "@/lib/boardBackground";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
@@ -203,23 +202,6 @@ export default function Board() {
   }, [runSearch]);
 
   useEffect(() => () => controller.current?.abort(), []);
-
-  // Notifications open a report's card here rather than on /items/<id>, so the
-  // board stays behind the window. The row may name an item that is not in the
-  // current result page, so the card is fetched by id.
-  const showItemById = useCallback(
-    async (id: number) => {
-      try {
-        const data = (await api(`/api/items/${id}`)) as { item: PublicItem };
-        setOpenItem({ ...data.item });
-      } catch (error) {
-        showToast((error as Error).message, "error");
-      }
-    },
-    [showToast],
-  );
-
-  useEffect(() => subscribeItemWindow((id) => void showItemById(id)), [showItemById]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 300);

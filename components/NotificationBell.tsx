@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { openItemWindow } from "@/lib/itemWindow";
 
 type NotificationView = {
   id: number;
@@ -82,7 +83,7 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
     if (n.type === "message" || n.itemId === null) {
       router.push("/messages");
     } else {
-      router.push(`/items/${n.itemId}`);
+      openItemWindow(n.itemId);
     }
   }
 

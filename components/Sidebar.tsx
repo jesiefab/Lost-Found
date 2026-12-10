@@ -306,14 +306,12 @@ export default function Sidebar({
       id="app-sidebar"
       aria-label="Sidebar"
       style={{ background: "linear-gradient(180deg, #b3212f 0%, #9c1b28 55%, #8c1523 100%)" }}
-      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-black/10 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${
-        collapsed ? "w-16" : "w-60"
-      }`}
+      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-black/10 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
+        }`}
     >
       <div
-        className={`flex items-center gap-1.5 pb-2 pt-3 ${
-          collapsed ? "justify-center px-2" : "px-2.5"
-        }`}
+        className={`flex items-center gap-1.5 pb-2 pt-3 ${collapsed ? "justify-center px-2" : "px-2.5"
+          }`}
       >
         <button
           type="button"
@@ -341,13 +339,11 @@ export default function Sidebar({
               : item.key === "notifications"
                 ? unreadNotifications
                 : 0;
-          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
-            collapsed ? "justify-center px-0" : "px-2.5"
-          } ${
-            active
+          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${collapsed ? "justify-center px-0" : "px-2.5"
+            } ${active
               ? "bg-white/15 font-medium text-white"
               : "text-white/80 hover:bg-white/10 hover:text-white"
-          }`;
+            }`;
           const content = (
             <>
               <NavIcon name={item.key} />
@@ -478,17 +474,6 @@ export default function Sidebar({
               role="menu"
               className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-black/10 bg-white p-1 text-slate-800 shadow-xl"
             >
-              <Link
-                role="menuitem"
-                href="/my-reports"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onNavigate?.();
-                }}
-                className="block rounded px-2 py-1.5 text-xs font-medium hover:bg-slate-100"
-              >
-                My reports
-              </Link>
               {user ? (
                 <button
                   role="menuitem"

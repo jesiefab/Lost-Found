@@ -19,8 +19,39 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className="h-full">
       <body className="min-h-full bg-slate-50 text-slate-900 antialiased">
         <ClickSound />
-        <AppShell>{children}</AppShell>
+        <AppShell>
+          <main>{children}</main>
+        </AppShell>
+        <ActiveFilterSummary />
       </body>
     </html>
+  );
+}
+
+function ActiveFilterSummary() {
+  if (typeof window === "undefined") return null;
+  const search = window.location.search;
+  const params = new URLSearchParams(search);
+  const filters: string[] = [];
+  if (params.get("q")) filters.push(`search “${params.get("q")}”`);
+  if (params.get("kind")) filters.push(`kind = ${params.get("kind")}`);
+  if (params.get("category")) filters.push(`category = ${params.get("category")}`);
+  if (params.get("status")) filters.push(`status = ${params.get("status")}`);
+  if (params.get("from")) filters.push(`from ${params.get("from")}`);
+  if (params.get("sort") && params.get("sort") !== "newest") filters.push(`sort = ${params.get("sort")}`);
+
+  if (!filters.length) return null;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-3" style={{ background: "#fbf8ee" }}>
+      <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-[#3c482c]">
+        Showing results filtered by:
+        {filters.map((f, i) => (
+          <span key={`${f}-${i}`} className="rounded-full bg-[#f1ebdc] px-2.5 py-0.5 text-[12px] font-semibold">
+            {f}
+          </span>
+        ))}
+      </p>
+    </div>
   );
 }

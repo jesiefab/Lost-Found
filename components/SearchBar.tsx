@@ -17,9 +17,9 @@ type Props = {
   onSort: (value: string) => void;
 };
 
-const KINDS = ["lost", "found"];
-const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
-const STATUSES = ["open", "claimed", "returned"];
+const KINDS = ["lost", "found"] as const;
+const CATEGORIES = ["Things", "Electronics", "ID", "Other"] as const;
+const STATUSES = ["open", "claimed", "returned"] as const;
 
 export default function SearchBar({
   query,
@@ -77,7 +77,11 @@ export default function SearchBar({
       {open && (
         <div
           id="filters-panel"
-          className="absolute left-0 top-full z-20 mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
+          className="absolute left-0 top-full z-20 mt-2 flex flex-wrap items-center gap-2 rounded-lg border bg px-2.5 p-3 shadow-lg"
+          style={{
+            background: "#fbf8ee",
+            borderColor: "#d9d2bf",
+          }}
         >
           <label className="sr-only" htmlFor="kind">
             Kind
@@ -85,6 +89,7 @@ export default function SearchBar({
           <select
             id="kind"
             className="field"
+            style={{ background: "#fff", color: "#39462b" }}
             value={kind}
             onChange={(event) => onKind(event.target.value)}
           >
@@ -102,6 +107,7 @@ export default function SearchBar({
           <select
             id="category"
             className="field"
+            style={{ background: "#fff", color: "#39462b" }}
             value={category}
             onChange={(event) => onCategory(event.target.value)}
           >
@@ -119,6 +125,7 @@ export default function SearchBar({
           <select
             id="status"
             className="field"
+            style={{ background: "#fff", color: "#39462b" }}
             value={status}
             onChange={(event) => onStatus(event.target.value)}
           >
@@ -130,29 +137,57 @@ export default function SearchBar({
             ))}
           </select>
 
-          <label className="sr-only" htmlFor="from">
-            From date
-          </label>
-          <input
-            id="from"
-            type="date"
-            className="field"
-            value={from}
-            onChange={(event) => onFrom(event.target.value)}
-          />
+          <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor="from">
+              From date
+            </label>
+            <div className="flex items-center gap-1">
+              <input
+                id="from"
+                type="date"
+                className="field"
+                style={{ background: "#fff", color: "#39462b" }}
+                value={from}
+                onChange={(event) => onFrom(event.target.value)}
+              />
+              {from ? (
+                <button
+                  type="button"
+                  onClick={() => onFrom("")}
+                  className="rounded px-1 text-[11px] text-[#b3212f] hover:bg-[#f1ebdc]"
+                >
+                  clear
+                </button>
+              ) : null}
+            </div>
+          </div>
 
           <label className="sr-only" htmlFor="sort">
-            Sort order
+            Sort
           </label>
           <select
             id="sort"
             className="field"
+            style={{ background: "#fff", color: "#39462b" }}
             value={sort}
             onChange={(event) => onSort(event.target.value)}
           >
             <option value="newest">newest first</option>
             <option value="oldest">oldest first</option>
           </select>
+
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="ml-auto rounded-md border px-3 py-1.5 text-xs font-semibold text-[#3c482c] transition hover:bg-[#f1ebdc]"
+            style={{
+              background: "#fbf8ee",
+              borderColor: "#d9d2bf",
+              color: "#3c482c",
+            }}
+          >
+            Apply filters
+          </button>
         </div>
       )}
     </div>

@@ -2,6 +2,8 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { openItemWindow } from "@/lib/itemWindow";
+import ItemWindowHost from "./ItemWindowHost";
 import MessagesWindow from "./MessagesWindow";
 import NotificationsWindow from "./NotificationsWindow";
 import Sidebar from "./Sidebar";
@@ -74,7 +76,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {children}
       </div>
 
-      {messagesOpen && <MessagesWindow onClose={() => setMessagesOpen(false)} />}
+      {messagesOpen && (
+        <MessagesWindow
+          onClose={() => setMessagesOpen(false)}
+          onOpenReport={(itemId) => {
+            setMessagesOpen(false);
+            openItemWindow(itemId);
+          }}
+        />
+      )}
 
       {notificationsOpen && (
         <NotificationsWindow
@@ -85,6 +95,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
           }}
         />
       )}
+
+      {/* One report window for every page, so a click never leaves the page. */}
+      <ItemWindowHost />
     </div>
   );
 }
