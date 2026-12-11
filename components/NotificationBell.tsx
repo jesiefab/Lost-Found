@@ -94,32 +94,32 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="relative rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+        className="relative rounded-md border border-olive/25 px-2.5 py-1 text-xs font-medium text-ink/75 hover:bg-cream"
         aria-label="Notifications"
       >
         🔔
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red px-1 text-[10px] font-semibold text-paper">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-20 mt-2 w-80 max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+        <div className="absolute right-0 top-full z-20 mt-2 w-80 max-h-96 overflow-y-auto rounded-lg border border-olive/15 bg-paper p-2 shadow-lg">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-700">Notifications</span>
+            <span className="text-xs font-semibold text-ink/75">Notifications</span>
             {unread > 0 && (
               <button
                 type="button"
                 onClick={() => void markAllRead()}
-                className="text-[11px] text-blue-600 hover:underline"
+                className="text-[11px] text-olive hover:underline"
               >
                 Mark all read
               </button>
             )}
           </div>
           {notifications.length === 0 ? (
-            <p className="px-2 py-4 text-center text-xs text-slate-500">No notifications yet.</p>
+            <p className="px-2 py-4 text-center text-xs text-ink/55">No notifications yet.</p>
           ) : (
             <ul className="space-y-1">
               {notifications.map((n) => (
@@ -127,12 +127,12 @@ export default function NotificationBell({ signedIn }: { signedIn: boolean }) {
                   <button
                     type="button"
                     onClick={() => void handleClick(n)}
-                    className={`w-full rounded-md px-2 py-1.5 text-left text-xs hover:bg-slate-100 ${
-                      n.read ? "text-slate-500" : "bg-slate-50 font-medium text-slate-800"
+                    className={`w-full rounded-md px-2 py-1.5 text-left text-xs hover:bg-cream ${
+                      n.read ? "text-ink/55" : "bg-cream font-medium text-ink"
                     }`}
                   >
                     <p>{n.message}</p>
-                    <p className="mt-0.5 text-[10px] text-slate-400">
+                    <p className="mt-0.5 text-[10px] text-ink/40">
                       {new Date(n.createdAt).toLocaleString()}
                     </p>
                   </button>

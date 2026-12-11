@@ -16,10 +16,10 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
 
   const equalClass =
     !payload || payload.equal === null
-      ? "mt-3 rounded-md bg-slate-100 px-2.5 py-1.5 text-xs text-slate-600"
+      ? "mt-3 rounded-md bg-cream px-2.5 py-1.5 text-xs text-ink/65"
       : payload.equal
-        ? "mt-3 rounded-md bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-800"
-        : "mt-3 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-800";
+        ? "mt-3 rounded-md bg-olive/10 px-2.5 py-1.5 text-xs font-medium text-olive"
+        : "mt-3 rounded-md bg-brick/10 px-2.5 py-1.5 text-xs font-semibold text-red-deep";
 
   const equalText = !payload
     ? "waiting for a query"
@@ -44,7 +44,7 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+    <div className="rounded-xl border border-olive/15 bg-paper p-3 shadow-sm">
       <h2 className="panel-label mb-2">algorithms</h2>
 
       <table className="w-full text-sm">
@@ -66,7 +66,7 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
             <td className="text-right">{linear ? linear.items_examined : "—"}</td>
             <td className="text-right">{linear ? milliseconds(linear.compute_ms) : "—"}</td>
           </tr>
-          <tr className="border-t border-slate-200">
+          <tr className="border-t border-olive/15">
             <td className="pt-1">ratio</td>
             <td className="pt-1 text-right">
               {ratio.items === null ? "—" : `${ratio.items.toFixed(1)}×`}
@@ -80,13 +80,13 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
 
       <p className={equalClass}>{equalText}</p>
 
-      <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-500">
+      <p className="mt-2 font-mono text-[11px] leading-relaxed text-ink/55">
         {stats
           ? `index: ${stats.terms} terms · ${stats.postings} postings · ${stats.trie_nodes} trie nodes · rebuild ${stats.build_ms.toFixed(0)} ms for ${stats.documents} rows`
           : ""}
       </p>
 
-      <p className="mt-1 font-mono text-[11px] leading-relaxed text-slate-500">
+      <p className="mt-1 font-mono text-[11px] leading-relaxed text-ink/55">
         {tree
           ? `tree: height ${tree.height} · rotations ${tree.rotations} · nodes visited ${
               tree.nodes_visited ?? "—"
@@ -99,9 +99,9 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
           values ? (
             <div
               key={name}
-              className="flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-slate-500"
+              className="flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink/55"
             >
-              <span className="text-slate-400">{name}</span>
+              <span className="text-ink/40">{name}</span>
               {Object.entries(values).map(([key, value]) => (
                 <span key={key}>{`${key.replace(/_/g, " ")} ${value}`}</span>
               ))}
@@ -109,11 +109,11 @@ export default function AlgorithmsPanel({ payload, roundTrip }: Props) {
           ) : null,
         )}
       </div>
-      <p className="mt-2 text-[10px] uppercase tracking-wider text-slate-400">
+      <p className="mt-2 text-[10px] uppercase tracking-wider text-ink/40">
         per-path diagnostics — not cross-comparable
       </p>
 
-      <p className="mt-3 border-t border-slate-200 pt-2 font-mono text-[11px] text-slate-500">
+      <p className="mt-3 border-t border-olive/15 pt-2 font-mono text-[11px] text-ink/55">
         {roundTrip === null
           ? "round trip —"
           : `round trip ${roundTrip.toFixed(0)} ms (this browser, network included)`}

@@ -305,8 +305,8 @@ export default function Sidebar({
     <aside
       id="app-sidebar"
       aria-label="Sidebar"
-      style={{ background: "linear-gradient(180deg, #b3212f 0%, #9c1b28 55%, #8c1523 100%)" }}
-      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-black/10 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
+      style={{ background: "linear-gradient(180deg, rgb(var(--red)) 0%, rgb(var(--brick)) 55%, rgb(var(--red-deep)) 100%)" }}
+      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-olive/15 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
         }`}
     >
       <div
@@ -319,12 +319,12 @@ export default function Sidebar({
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!collapsed}
           aria-controls="app-sidebar"
-          className="rounded-md p-1.5 text-white/90 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="rounded-md p-1.5 text-paper/90 transition hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
         >
           <MenuIcon />
         </button>
         {!collapsed && (
-          <span className="truncate text-[13px] font-semibold tracking-wide text-white">
+          <span className="truncate text-[13px] font-semibold tracking-wide text-paper">
             Lost &amp; Found
           </span>
         )}
@@ -339,10 +339,10 @@ export default function Sidebar({
               : item.key === "notifications"
                 ? unreadNotifications
                 : 0;
-          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${collapsed ? "justify-center px-0" : "px-2.5"
+          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70 ${collapsed ? "justify-center px-0" : "px-2.5"
             } ${active
-              ? "bg-white/15 font-medium text-white"
-              : "text-white/80 hover:bg-white/10 hover:text-white"
+              ? "bg-paper/15 font-medium text-paper"
+              : "text-paper/80 hover:bg-paper/10 hover:text-paper"
             }`;
           const content = (
             <>
@@ -350,9 +350,9 @@ export default function Sidebar({
               {!collapsed && <span className="truncate">{item.label}</span>}
               {badge > 0 &&
                 (collapsed ? (
-                  <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+                  <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-paper" />
                 ) : (
-                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-red-deep">
+                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-paper px-1 text-[10px] font-semibold text-red-deep">
                     {badge > 9 ? "9+" : badge}
                   </span>
                 ))}
@@ -421,11 +421,11 @@ export default function Sidebar({
         })}
       </nav>
 
-      <div className="mt-auto border-t border-white/15 bg-black/10 p-2">
+      <div className="mt-auto border-t border-paper/15 bg-black/10 p-2">
         <div ref={menuRef} className="relative">
           <div className={`flex items-center gap-2 rounded-lg p-1 ${collapsed ? "flex-col" : ""}`}>
             {user?.image ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/50">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-paper/50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={user.image}
@@ -435,7 +435,7 @@ export default function Sidebar({
                 />
               </span>
             ) : user ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-xs font-semibold text-red-deep ring-1 ring-white/50">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper/90 text-xs font-semibold text-red-deep ring-1 ring-paper/50">
                 {initials}
               </span>
             ) : (
@@ -444,7 +444,7 @@ export default function Sidebar({
                 onClick={() => void signIn()}
                 aria-label="Sign in with Google"
                 title={collapsed ? "Sign in" : undefined}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white ring-1 ring-white/40 transition hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper/20 text-paper ring-1 ring-paper/40 transition hover:bg-paper/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
               >
                 <PersonIcon />
               </button>
@@ -452,8 +452,8 @@ export default function Sidebar({
 
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-white">{displayName}</p>
-                <p className="truncate text-[10px] text-white/60">{subLabel}</p>
+                <p className="truncate text-xs font-medium text-paper">{displayName}</p>
+                <p className="truncate text-[10px] text-paper/60">{subLabel}</p>
               </div>
             )}
 
@@ -463,7 +463,7 @@ export default function Sidebar({
               aria-label="Account menu"
               aria-haspopup="menu"
               aria-expanded={menuOpen}
-              className="rounded-md p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="rounded-md p-1.5 text-paper/80 transition hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
             >
               <GearIcon />
             </button>
@@ -472,7 +472,7 @@ export default function Sidebar({
           {menuOpen && (
             <div
               role="menu"
-              className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-black/10 bg-white p-1 text-slate-800 shadow-xl"
+              className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-olive/15 bg-paper p-1 text-ink/85 shadow-xl"
             >
               {user ? (
                 <button
@@ -494,13 +494,13 @@ export default function Sidebar({
                     setMenuOpen(false);
                     void signIn();
                   }}
-                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-slate-800 hover:bg-slate-100"
+                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-ink/85 hover:bg-cream"
                 >
                   Sign in with Google
                 </button>
               )}
               {user?.email && (
-                <p className="truncate border-t border-slate-100 px-2 pb-1 pt-1.5 text-[10px] text-slate-400">
+                <p className="truncate border-t border-olive/10 px-2 pb-1 pt-1.5 text-[10px] text-ink/40">
                   {user.email}
                 </p>
               )}

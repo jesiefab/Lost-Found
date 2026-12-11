@@ -25,15 +25,15 @@ function ErrorContent() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Sign-in error</h1>
-      <p className="text-slate-600">{message}</p>
+      <h1 className="text-3xl font-bold tracking-tight text-ink">Sign-in error</h1>
+      <p className="text-ink/65">{message}</p>
       {error && error !== "Default" && (
-        <p className="font-mono text-xs text-slate-400">code: {error}</p>
+        <p className="font-mono text-xs text-ink/40">code: {error}</p>
       )}
       <div className="flex gap-3">
         <Link
           href="/"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+          className="rounded-md bg-olive-deep px-4 py-2 text-sm font-semibold text-paper hover:bg-olive"
         >
           Back to board
         </Link>
@@ -44,7 +44,7 @@ function ErrorContent() {
 
 export default function AuthErrorPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-500">Loading…</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-ink/55">Loading…</div>}>
       <ErrorContent />
     </Suspense>
   );
