@@ -5,7 +5,7 @@ export default function Loading() {
     <div className="flex min-h-[60vh] items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <LoadingSpinner />
-        <p className="text-sm text-ink/55">Loading…</p>
+        <p className="text-sm text-ink/75">Loading…</p>
       </div>
     </div>
   );

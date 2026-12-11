@@ -142,8 +142,8 @@ function MyReportsContent() {
 
       <main className="mx-auto max-w-3xl px-4 py-6">
         {!signedIn && !loading ? (
-          <div className="rounded-lg border border-dashed border-olive/25 px-4 py-8 text-center">
-            <p className="text-sm text-ink/65">
+          <div className="rounded-lg border border-dashed border-paper/25 px-4 py-8 text-center">
+            <p className="text-sm text-paper/75">
               Sign in with a @g.msuiit.edu.ph Google account to see your reported items.
             </p>
             <button
@@ -155,16 +155,16 @@ function MyReportsContent() {
             </button>
           </div>
         ) : loading ? (
-          <p className="text-sm text-ink/55">Loading…</p>
+          <p className="text-sm text-paper/70">Loading…</p>
         ) : (
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="ml-auto text-xs text-ink/55">
+              <span className="ml-auto text-xs text-paper/70">
                 {visible.length} {visible.length === 1 ? "item" : "items"} reported by you
               </span>
             </div>
             {visible.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-olive/25 px-3 py-6 text-sm text-ink/55">
+              <p className="rounded-lg border border-dashed border-paper/25 px-3 py-6 text-sm text-paper/70">
                 {items.length === 0
                   ? "You haven't reported anything yet."
                   : `Nothing marked “${kind}” yet.`}

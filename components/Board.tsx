@@ -359,7 +359,7 @@ export default function Board() {
       <div className="flex min-h-screen items-center justify-center" style={{ background: BOARD_BG }}>
         <div className="flex flex-col items-center gap-3">
           <LoadingSpinner />
-          <p className="text-sm text-ink/55">Loading…</p>
+          <p className="text-sm text-white/80">Loading…</p>
         </div>
       </div>
     );
