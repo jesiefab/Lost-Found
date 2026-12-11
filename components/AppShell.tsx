@@ -64,7 +64,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           tabIndex={-1}
           aria-label="Close sidebar"
           onClick={() => setCollapsed(true)}
-          className="fixed inset-0 z-40 bg-slate-900/40 md:hidden"
+          className="fixed inset-0 z-40 bg-olive-deep/40 md:hidden"
         />
       )}
 

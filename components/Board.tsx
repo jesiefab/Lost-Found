@@ -359,7 +359,7 @@ export default function Board() {
       <div className="flex min-h-screen items-center justify-center" style={{ background: BOARD_BG }}>
         <div className="flex flex-col items-center gap-3">
           <LoadingSpinner />
-          <p className="text-sm text-slate-500">Loading…</p>
+          <p className="text-sm text-ink/55">Loading…</p>
         </div>
       </div>
     );
@@ -372,17 +372,17 @@ export default function Board() {
         className="pointer-events-none fixed inset-0 -z-10"
         style={{ background: BOARD_BG }}
       />
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <StoreBadge store={payload?.store ?? null} />
 
-          <span className="ml-auto text-xs text-slate-500">
+          <span className="ml-auto text-xs text-ink/55">
             <span className="font-mono tabular-nums">{payload?.corpus_size ?? 0}</span> items
           </span>
           <button
             type="button"
             onClick={() => void clearSamples()}
-            className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-md border border-olive/25 px-2.5 py-1 text-xs font-medium text-ink/75 hover:bg-cream"
           >
             Clear sample rows
           </button>
@@ -410,10 +410,10 @@ export default function Board() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pt-4">
-          <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/50">
+          <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-paper/50">
             suggestions
           </h2>
-          <div className="flex flex-wrap items-center gap-1.5 text-sm text-white/55">
+          <div className="flex flex-wrap items-center gap-1.5 text-sm text-paper/55">
             {suggestions.length === 0 ? (
               <p>{suggestionNote}</p>
             ) : (
@@ -425,10 +425,10 @@ export default function Board() {
                     setQuery(suggestion.term);
                     setActiveChip(null);
                   }}
-                  className="inline-flex max-w-[16rem] items-baseline gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[13px] text-white/90 transition hover:border-white/40 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  className="inline-flex max-w-[16rem] items-baseline gap-1.5 rounded-full border border-paper/20 bg-paper/10 px-2.5 py-1 text-[13px] text-paper/90 transition hover:border-paper/40 hover:bg-paper/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
                 >
                   <span className="truncate">{suggestion.term}</span>
-                  <span className="font-mono text-[10px] tabular-nums text-white/55">
+                  <span className="font-mono text-[10px] tabular-nums text-paper/55">
                     {suggestion.df}
                   </span>
                 </button>
@@ -440,14 +440,14 @@ export default function Board() {
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">
           {mine && (
-            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-white/70">
-              <span className="rounded-full bg-white/15 px-2.5 py-1 font-medium text-white/90">
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-paper/70">
+              <span className="rounded-full bg-paper/15 px-2.5 py-1 font-medium text-paper/90">
                 only your {kind === "lost" ? "losts" : kind === "found" ? "finds" : "reports"}
               </span>
               <button
                 type="button"
                 onClick={() => setBoardScope({ mine: false, kind: "" })}
-                className="underline hover:text-white"
+                className="underline hover:text-paper"
               >
                 show everything
               </button>
@@ -455,7 +455,7 @@ export default function Board() {
           )}
 
           {mine && !signedIn ? (
-            <div className="rounded-lg border border-dashed border-white/25 bg-white/5 px-4 py-6 text-sm text-white/75">
+            <div className="rounded-lg border border-dashed border-paper/25 bg-paper/5 px-4 py-6 text-sm text-paper/75">
               <p>
                 Sign in with a @g.msuiit.edu.ph Google account to filter the board to your own
                 reports.
@@ -463,7 +463,7 @@ export default function Board() {
               <button
                 type="button"
                 onClick={() => void signInWithGoogle()}
-                className="mt-3 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                className="mt-3 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-paper hover:brightness-110"
               >
                 Sign in with Google
               </button>
@@ -490,10 +490,9 @@ export default function Board() {
         }}
         title={signedIn ? undefined : "Sign in to report an item"}
         className={
-          "fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 " +
-          (signedIn ? "" : "bg-blue-600 hover:bg-blue-700")
+          "fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-paper shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 " +
+          (signedIn ? "bg-red hover:bg-red-deep" : "bg-accent")
         }
-        style={signedIn ? { background: "linear-gradient(180deg,#b3212f,#8c1523)" } : undefined}
       >
         <span aria-hidden="true" className="text-base leading-none">
           +
@@ -525,7 +524,7 @@ export default function Board() {
         <div
           className={
             "fixed bottom-24 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
-            (toast.kind === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white")
+            (toast.kind === "error" ? "bg-red text-paper" : "bg-olive-deep text-paper")
           }
         >
           {toast.message}
@@ -537,7 +536,7 @@ export default function Board() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
-          className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-md hover:bg-slate-100"
+          className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-olive/25 bg-paper px-3 py-1.5 text-xs font-medium text-ink/75 shadow-md hover:bg-cream"
         >
           ↑ Top
         </button>

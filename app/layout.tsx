@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import AppShell from "@/components/AppShell";
 import ClickSound from "@/components/ClickSound";
 import "./globals.css";
+
+const sans = Instrument_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans-ui",
+});
+
+const serif = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-serif-display",
+});
 
 export const metadata: Metadata = {
   title: "Lost & Found — indexed search",
@@ -16,8 +29,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className={`h-full ${sans.variable} ${serif.variable}`}>
+      <body className="min-h-full bg-paper font-sans text-ink antialiased">
         <ClickSound />
         <AppShell>
           <main>{children}</main>
@@ -43,11 +56,14 @@ function ActiveFilterSummary() {
   if (!filters.length) return null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-3" style={{ background: "#fbf8ee" }}>
-      <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-[#3c482c]">
+    <div className="mx-auto max-w-7xl bg-paper px-4 py-3">
+      <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-olive">
         Showing results filtered by:
         {filters.map((f, i) => (
-          <span key={`${f}-${i}`} className="rounded-full bg-[#f1ebdc] px-2.5 py-0.5 text-[12px] font-semibold">
+          <span
+            key={`${f}-${i}`}
+            className="rounded-full bg-cream px-2.5 py-0.5 text-[12px] font-semibold"
+          >
             {f}
           </span>
         ))}

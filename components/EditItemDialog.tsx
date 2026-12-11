@@ -90,7 +90,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="w-full max-w-lg rounded-xl border border-slate-200 p-0 shadow-xl backdrop:bg-slate-900/40"
+      className="w-full max-w-lg rounded-xl border border-olive/15 p-0 shadow-xl backdrop:bg-olive-deep/40"
     >
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 p-5">
         <div className="flex items-center justify-between">
@@ -98,7 +98,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-slate-300 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100"
+            className="rounded border border-olive/25 px-2 py-0.5 text-xs text-ink/65 hover:bg-cream"
           >
             close
           </button>
@@ -107,14 +107,14 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
         <PhotoField value={photo} onChange={setPhoto} onError={setError} />
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs font-medium text-slate-600">
+          <label className="block text-xs font-medium text-ink/65">
             Type
             <select name="kind" className="field mt-1 w-full" required>
               <option value="lost">Lost</option>
               <option value="found">Found</option>
             </select>
           </label>
-          <label className="block text-xs font-medium text-slate-600">
+          <label className="block text-xs font-medium text-ink/65">
             status
             <select name="status" className="field mt-1 w-full">
               {STATUSES.map((value) => (
@@ -126,7 +126,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           </label>
         </div>
 
-        <label className="block text-xs font-medium text-slate-600">
+        <label className="block text-xs font-medium text-ink/65">
           category
           <select name="category" className="field mt-1 w-full">
             {CATEGORIES.map((value) => (
@@ -137,7 +137,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           </select>
         </label>
 
-        <label className="block text-xs font-medium text-slate-600">
+        <label className="block text-xs font-medium text-ink/65">
           title
           <input
             ref={titleRef}
@@ -148,38 +148,38 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           />
         </label>
 
-        <label className="block text-xs font-medium text-slate-600">
+        <label className="block text-xs font-medium text-ink/65">
           description
           <textarea name="description" rows={3} className="field mt-1 w-full" />
         </label>
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs font-medium text-slate-600">
+          <label className="block text-xs font-medium text-ink/65">
             location
             <input name="location" className="field mt-1 w-full" />
           </label>
-          <label className="block text-xs font-medium text-slate-600">
+          <label className="block text-xs font-medium text-ink/65">
             tags (comma separated)
             <input name="tags" className="field mt-1 w-full" />
           </label>
         </div>
 
         {error && (
-          <p className="rounded-md bg-red-50 px-2.5 py-1.5 text-xs text-red-800">{error}</p>
+          <p className="rounded-md bg-brick/10 px-2.5 py-1.5 text-xs text-red-deep">{error}</p>
         )}
 
         <div className="flex justify-end gap-2 pt-1">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-md border border-olive/25 px-3 py-1.5 text-xs font-medium text-ink/75 hover:bg-cream"
           >
             cancel
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-60"
+            className="rounded-md bg-olive-deep px-3 py-1.5 text-xs font-semibold text-paper hover:bg-olive disabled:opacity-60"
           >
             {busy ? "updating…" : "Update"}
           </button>

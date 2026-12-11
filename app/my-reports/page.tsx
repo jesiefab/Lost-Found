@@ -51,7 +51,7 @@ const KIND_FILTERS = [
 
 export default function MyReportsPage() {
   return (
-    <Suspense fallback={<p className="p-8 text-center text-sm text-white/70" style={{ background: BOARD_BG }}>Loading…</p>}>
+    <Suspense fallback={<p className="p-8 text-center text-sm text-paper/70">Loading…</p>}>
       <MyReportsContent />
     </Suspense>
   );
@@ -127,13 +127,13 @@ function MyReportsContent() {
   }
 
   return (
-    <div className="min-h-full" style={{ background: BOARD_BG }}>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+    <div className="min-h-screen" style={{ background: BOARD_BG }}>
+      <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">My reports</h1>
           <a
             href="/"
-            className="ml-auto rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="ml-auto rounded-md border border-olive/25 px-2.5 py-1 text-xs font-medium text-ink/75 hover:bg-cream"
           >
             Back to board
           </a>
@@ -142,29 +142,29 @@ function MyReportsContent() {
 
       <main className="mx-auto max-w-3xl px-4 py-6">
         {!signedIn && !loading ? (
-          <div className="rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center">
-            <p className="text-sm text-slate-600">
+          <div className="rounded-lg border border-dashed border-olive/25 px-4 py-8 text-center">
+            <p className="text-sm text-ink/65">
               Sign in with a @g.msuiit.edu.ph Google account to see your reported items.
             </p>
             <button
               type="button"
               onClick={() => void postAuth("/api/auth/signin/google")}
-              className="mt-3 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+              className="mt-3 rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-paper hover:brightness-110"
             >
               Sign in with Google
             </button>
           </div>
         ) : loading ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <p className="text-sm text-ink/55">Loading…</p>
         ) : (
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="ml-auto text-xs text-slate-500">
+              <span className="ml-auto text-xs text-ink/55">
                 {visible.length} {visible.length === 1 ? "item" : "items"} reported by you
               </span>
             </div>
             {visible.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-slate-300 px-3 py-6 text-sm text-slate-500">
+              <p className="rounded-lg border border-dashed border-olive/25 px-3 py-6 text-sm text-ink/55">
                 {items.length === 0
                   ? "You haven't reported anything yet."
                   : `Nothing marked “${kind}” yet.`}
@@ -173,14 +173,14 @@ function MyReportsContent() {
               visible.map((item) => (
               <article
                 key={item.id}
-                className="relative rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-slate-300 hover:shadow"
+                className="relative rounded-lg border border-olive/15 bg-paper p-3 shadow-sm transition hover:border-olive/25 hover:shadow"
               >
                 <div className="flex flex-wrap items-start gap-2">
                   <span
                     className={
                       item.kind === "lost"
-                        ? "rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800"
-                        : "rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-800"
+                        ? "rounded bg-red/15 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-red-deep"
+                        : "rounded bg-olive/15 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-olive"
                     }
                   >
                     {item.kind}
@@ -194,19 +194,19 @@ function MyReportsContent() {
                       {item.title}
                     </button>
                   </h3>
-                  <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] text-slate-600">
+                  <span className="rounded-full border border-olive/15 px-2 py-0.5 text-[11px] text-ink/65">
                     {item.status} · #{item.id}
                   </span>
                 </div>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-ink/55">
                   {[item.category, item.location, item.date_iso, item.reporter ? `by ${item.reporter}` : ""]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
 
                 {item.description && (
-                  <p className="mt-1 line-clamp-2 text-sm text-slate-700">{item.description}</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-ink/75">{item.description}</p>
                 )}
 
                 {item.tags.length > 0 && (
@@ -214,7 +214,7 @@ function MyReportsContent() {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600"
+                        className="rounded bg-cream px-1.5 py-0.5 text-[10px] text-ink/65"
                       >
                         {tag}
                       </span>
@@ -227,7 +227,7 @@ function MyReportsContent() {
                     <button
                       type="button"
                       onClick={() => void markStatus(item, "claimed")}
-                      className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                      className="rounded border border-olive/25 px-2 py-0.5 text-[11px] font-medium text-ink/75 hover:bg-cream"
                     >
                       I think this is mine
                     </button>
@@ -237,14 +237,14 @@ function MyReportsContent() {
                       <button
                         type="button"
                         onClick={() => void markStatus(item, "returned")}
-                        className="rounded border border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                        className="rounded border border-olive/25 px-2 py-0.5 text-[11px] font-medium text-ink/75 hover:bg-cream"
                       >
                         Returned
                       </button>
                       <button
                         type="button"
                         onClick={() => void removeItem(item)}
-                        className="rounded border border-red-200 px-2 py-0.5 text-[11px] font-medium text-red-700 hover:bg-red-50"
+                        className="rounded border border-brick/30 px-2 py-0.5 text-[11px] font-medium text-brick hover:bg-brick/10"
                       >
                         Delete
                       </button>
@@ -262,7 +262,7 @@ function MyReportsContent() {
         <div
           className={
             "fixed bottom-4 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
-            (toast.kind === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white")
+            (toast.kind === "error" ? "bg-red text-paper" : "bg-olive-deep text-paper")
           }
         >
           {toast.message}

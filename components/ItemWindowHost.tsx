@@ -186,7 +186,7 @@ export default function ItemWindowHost() {
         <div
           className={
             "fixed bottom-24 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
-            (toast.kind === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white")
+            (toast.kind === "error" ? "bg-red text-paper" : "bg-olive-deep text-paper")
           }
         >
           {toast.message}

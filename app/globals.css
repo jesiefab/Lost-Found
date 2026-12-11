@@ -2,20 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Paper, olive and brick, kept as channels so Tailwind can add opacity. */
+  --paper: 251 248 238;
+  --cream: 244 241 226;
+  --ink: 44 44 36;
+  --olive: 57 70 43;
+  --olive-deep: 43 54 35;
+  --accent: 125 90 82;
+  --red: 179 33 47;
+  --red-deep: 140 21 35;
+  --brick: 163 42 37;
+  color-scheme: light;
+}
+
 @layer components {
-  .chip {
-    @apply rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-100;
-  }
-  .chip-warn {
-    @apply border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100;
-  }
-  .chip-active {
-    @apply border-slate-900 bg-slate-900 text-white hover:bg-slate-800;
-  }
   .field {
-    @apply rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200;
+    @apply rounded-lg border border-olive/25 bg-paper px-2.5 py-2 text-sm text-ink shadow-sm placeholder:text-ink/40 hover:border-olive/40 focus:border-olive/60 focus:outline-none focus:ring-2 focus:ring-olive/20;
   }
   .panel-label {
-    @apply font-mono text-[11px] uppercase tracking-wider text-slate-500;
+    @apply font-mono text-[11px] uppercase tracking-wider text-ink/55;
   }
 }

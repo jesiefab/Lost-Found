@@ -49,7 +49,7 @@ export default function PhotoField({ value, onChange, onError }: Props) {
   }
 
   return (
-    <div className="block text-xs font-medium text-slate-600">
+    <div className="block text-xs font-medium text-brick">
       photo (optional)
       <label
         onDragOver={(event) => {
@@ -67,8 +67,8 @@ export default function PhotoField({ value, onChange, onError }: Props) {
         className={
           "mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed px-3 py-2.5 transition-colors " +
           (dragging
-            ? "border-slate-500 bg-slate-100"
-            : "border-slate-300 bg-slate-50 hover:border-slate-400 hover:bg-white")
+            ? "border-olive/60 bg-olive/10"
+            : "border-olive/30 bg-cream hover:border-olive/45 hover:bg-paper")
         }
       >
         {value ? (
@@ -76,14 +76,14 @@ export default function PhotoField({ value, onChange, onError }: Props) {
           <img
             src={value}
             alt="Selected photo"
-            className="h-14 w-14 shrink-0 rounded border border-slate-200 object-cover"
+            className="h-14 w-14 shrink-0 rounded border border-olive/20 object-cover"
           />
         ) : (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-slate-200 bg-white text-lg text-slate-400">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-olive/20 bg-paper text-lg text-ink/40">
             +
           </span>
         )}
-        <span className="min-w-0 flex-1 text-[11px] font-normal leading-snug text-slate-500">
+        <span className="min-w-0 flex-1 text-[11px] font-normal leading-snug text-ink/60">
           {value
             ? "drag another image here to replace it, or click to choose"
             : "drag and drop an image here, or click to choose (PNG, JPEG or WebP)"}
@@ -106,7 +106,7 @@ export default function PhotoField({ value, onChange, onError }: Props) {
             onChange(null);
             if (inputRef.current) inputRef.current.value = "";
           }}
-          className="mt-1 rounded border border-slate-300 px-2 py-0.5 text-xs font-normal text-slate-600 hover:bg-slate-100"
+          className="mt-1 rounded border border-olive/25 px-2 py-0.5 text-xs font-normal text-brick hover:bg-red/10"
         >
           remove photo
         </button>

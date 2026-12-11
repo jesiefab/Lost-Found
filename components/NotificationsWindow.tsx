@@ -195,16 +195,15 @@ export default function NotificationsWindow({
       ref={dialogRef}
       onClose={onClose}
       aria-labelledby="notifications-window-title"
-      className="mx-auto mb-auto mt-[6vh] w-full max-w-[620px] overflow-hidden rounded-xl border border-[#e2dcc8] p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-slate-900/25"
-      style={{ background: "#fbf8ee" }}
+      className="mx-auto mb-auto mt-[6vh] w-full max-w-[620px] overflow-hidden rounded-xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3 pt-4">
-        <span className="text-[#a32a25]">
+        <span className="text-brick">
           <BellIcon />
         </span>
         <h1
           id="notifications-window-title"
-          className="font-serif text-[19px] font-bold leading-none text-[#2c2c24]"
+          className="font-serif text-[19px] font-bold leading-none text-ink"
         >
           Notifications
         </h1>
@@ -213,7 +212,7 @@ export default function NotificationsWindow({
             type="button"
             onClick={() => void markAllRead()}
             disabled={unread === 0}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#ddd8c4] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#3c3c32] transition hover:bg-[#fdf6ec] disabled:cursor-default disabled:opacity-55"
+            className="inline-flex items-center gap-1.5 rounded-full border border-olive/20 bg-paper px-3 py-1 text-[11.5px] font-semibold text-ink/80 transition hover:bg-cream disabled:cursor-default disabled:opacity-55"
           >
             <CheckIcon />
             Mark all as read
@@ -225,7 +224,7 @@ export default function NotificationsWindow({
               onClose();
             }}
             aria-label="Close notifications"
-            className="rounded px-1.5 text-[15px] leading-none text-[#8a8770] hover:text-[#2c2c24]"
+            className="rounded px-1.5 text-[15px] leading-none text-ink/50 hover:text-ink"
           >
             ✕
           </button>
@@ -243,10 +242,9 @@ export default function NotificationsWindow({
               aria-pressed={active}
               className={`rounded-full px-3.5 py-1 text-[11.5px] font-semibold transition ${
                 active
-                  ? "text-white"
-                  : "border border-[#e7e1cf] bg-[#fdf6ec] text-[#6d6b59] hover:bg-[#f7efdf]"
+                  ? "bg-red-deep text-paper"
+                  : "border border-olive/15 bg-cream text-ink/60 hover:bg-cream"
               }`}
-              style={active ? { background: "#8c1523" } : undefined}
             >
               {chip.label}
             </button>
@@ -254,32 +252,31 @@ export default function NotificationsWindow({
         })}
       </div>
 
-      <div className="max-h-[58vh] min-h-[150px] overflow-y-auto border-t border-[#f0ead8] px-4 py-3">
+      <div className="max-h-[58vh] min-h-[150px] overflow-y-auto border-t border-olive/10 px-4 py-3">
         {loading ? (
           <div className="flex min-h-[120px] flex-col items-center justify-center gap-2">
             <LoadingSpinner />
-            <p className="font-serif text-[12px] text-[#8a8770]">Loading notifications…</p>
+            <p className="font-serif text-[12px] text-ink/50">Loading notifications…</p>
           </div>
         ) : !signedIn ? (
           <div className="flex min-h-[120px] flex-col items-center justify-center gap-3 px-6 text-center">
-            <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-[#6d6b59]">
+            <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-ink/60">
               Sign in with a @g.msuiit.edu.ph Google account to see your notifications.
             </p>
             <button
               type="button"
               onClick={() => void postAuth("/api/auth/signin/google")}
-              className="rounded-md px-3.5 py-1.5 text-[12px] font-semibold text-white"
-              style={{ background: "#7d5a52" }}
+              className="rounded-md bg-accent px-3.5 py-1.5 text-[12px] font-semibold text-paper hover:brightness-110"
             >
               Sign in with Google
             </button>
           </div>
         ) : error ? (
-          <p className="rounded-lg border border-[#e5b8b2] bg-[#fdf5ee] px-3 py-2.5 text-[12.5px] text-[#a32a25]">
+          <p className="rounded-lg border border-brick/30 bg-red/5 px-3 py-2.5 text-[12.5px] text-brick">
             {error}
           </p>
         ) : shown.length === 0 ? (
-          <p className="py-10 text-center font-serif text-[12.5px] text-[#8a8770]">
+          <p className="py-10 text-center font-serif text-[12.5px] text-ink/50">
             Nothing under {filter} yet.
           </p>
         ) : (
@@ -289,26 +286,26 @@ export default function NotificationsWindow({
                 <button
                   type="button"
                   onClick={() => void open(notification)}
-                  className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left transition hover:border-[#ddd8c4] ${
+                  className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left transition hover:border-olive/20 ${
                     notification.read
-                      ? "border-[#eee8d6] bg-white"
-                      : "border-[#e7ded0] bg-[#fdf6ec]"
+                      ? "border-olive/10 bg-paper"
+                      : "border-olive/15 bg-cream"
                   }`}
                 >
                   {!notification.read && (
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a32a25]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brick" />
                   )}
                   <span className="min-w-0 flex-1">
                     <span
                       className={`block text-[12.5px] leading-snug ${
                         notification.read
-                          ? "font-serif text-[#6d6b59]"
-                          : "font-medium text-[#2c2c24]"
+                          ? "font-serif text-ink/60"
+                          : "font-medium text-ink"
                       }`}
                     >
                       {notification.message}
                     </span>
-                    <span className="mt-0.5 block text-[10.5px] text-[#a29e8a]">
+                    <span className="mt-0.5 block text-[10.5px] text-ink/40">
                       {new Date(notification.createdAt).toLocaleString()}
                     </span>
                   </span>

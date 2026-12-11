@@ -352,7 +352,7 @@ export default function Sidebar({
                 (collapsed ? (
                   <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
                 ) : (
-                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-[#9c1b28]">
+                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-red-deep">
                     {badge > 9 ? "9+" : badge}
                   </span>
                 ))}
@@ -435,7 +435,7 @@ export default function Sidebar({
                 />
               </span>
             ) : user ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-xs font-semibold text-[#9c1b28] ring-1 ring-white/50">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-xs font-semibold text-red-deep ring-1 ring-white/50">
                 {initials}
               </span>
             ) : (

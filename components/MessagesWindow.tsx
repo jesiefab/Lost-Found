@@ -258,22 +258,20 @@ export default function MessagesWindow({
       ref={dialogRef}
       onClose={handleDialogClose}
       aria-labelledby="messages-window-title"
-      className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-[#e2dcc8] p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-slate-900/25"
-      style={{ background: "#fbf8ee" }}
+      className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >
       <section className="flex h-[min(72vh,600px)] flex-col md:flex-row">
         <aside
-          className="flex w-full shrink-0 flex-col border-b border-[#e7e1cf] md:w-[250px] md:border-b-0 md:border-r"
-          style={{ background: "#fdf6ec" }}
+          className="flex w-full shrink-0 flex-col border-b border-olive/15 md:w-[250px] md:border-b-0 md:border-r bg-cream"
         >
           <div className="flex items-center gap-2 px-4 pb-3 pt-4">
-            <span className="text-[#a32a25]">
+            <span className="text-brick">
               <MailIcon />
             </span>
-            <h1 id="messages-window-title" className="font-serif text-[16px] font-bold text-[#2c2c24]">
+            <h1 id="messages-window-title" className="font-serif text-[16px] font-bold text-ink">
               Messages
             </h1>
-            <span className="ml-auto shrink-0 rounded-full bg-[#f7ddd7] px-2 py-0.5 text-[10.5px] font-semibold text-[#a32a25]">
+            <span className="ml-auto shrink-0 rounded-full bg-red/15 px-2 py-0.5 text-[10.5px] font-semibold text-brick">
               {unreadTotal} unread
             </span>
           </div>
@@ -284,17 +282,17 @@ export default function MessagesWindow({
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search Conversations..."
               aria-label="Search conversations"
-              className="w-full rounded-lg border border-[#ddd8c4] bg-white px-2.5 py-1.5 text-[12px] text-[#2e2e26] placeholder:text-[#a29e8a] focus:border-[#b7ab8c] focus:outline-none"
+              className="w-full rounded-lg border border-olive/20 bg-paper px-2.5 py-1.5 text-[12px] text-ink placeholder:text-ink/40 focus:border-olive/40 focus:outline-none"
             />
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
             {!signedIn ? (
-              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-[#8a8770]">
+              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-ink/50">
                 Sign in to see your conversations.
               </p>
             ) : visible.length === 0 ? (
-              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-[#8a8770]">
+              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-ink/50">
                 {conversations.length === 0
                   ? "No conversations yet — open a post and message its poster."
                   : "No conversation matches that search."}
@@ -310,28 +308,28 @@ export default function MessagesWindow({
                         onClick={() => void openThread(conversation.token, conversation.name)}
                         aria-current={active ? "true" : undefined}
                         className={`w-full rounded-lg px-2.5 py-2 text-left transition ${
-                          active ? "bg-[#f2ecda]" : "hover:bg-[#f6f1e2]"
+                          active ? "bg-cream" : "hover:bg-cream"
                         }`}
                       >
                         <span className="flex items-baseline gap-2">
-                          <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-[#2c2c24]">
+                          <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink">
                             {conversation.name}
                           </span>
                           {conversation.unread > 0 && (
-                            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#a32a25] px-1 text-[10px] font-semibold text-white">
+                            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-brick px-1 text-[10px] font-semibold text-paper">
                               {conversation.unread > 9 ? "9+" : conversation.unread}
                             </span>
                           )}
                         </span>
-                        <span className="mt-0.5 block truncate font-serif text-[11.5px] text-[#6d6b59]">
+                        <span className="mt-0.5 block truncate font-serif text-[11.5px] text-ink/60">
                           {conversation.preview}
                         </span>
                         {aboutLabel(conversation.aboutItemId, aboutReports) && (
-                          <span className="mt-0.5 block truncate text-[10px] font-medium text-[#a4645a]">
+                          <span className="mt-0.5 block truncate text-[10px] font-medium text-brick/80">
                             {aboutLabel(conversation.aboutItemId, aboutReports)}
                           </span>
                         )}
-                        <span className="mt-0.5 block text-[10px] text-[#a29e8a]">
+                        <span className="mt-0.5 block text-[10px] text-ink/40">
                           {new Date(conversation.lastAt).toLocaleDateString(undefined, {
                             month: "short",
                             day: "numeric",
@@ -347,8 +345,8 @@ export default function MessagesWindow({
         </aside>
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="flex items-center gap-2 border-b border-[#e7e1cf] px-4 py-2.5">
-            <p className="min-w-0 truncate text-[12px] text-[#6d6b59]">
+          <div className="flex items-center gap-2 border-b border-olive/15 px-4 py-2.5">
+            <p className="min-w-0 truncate text-[12px] text-ink/60">
               {activeToken ? activeName : "No conversation selected"}
             </p>
             <button
@@ -358,7 +356,7 @@ export default function MessagesWindow({
                 onClose();
               }}
               aria-label="Close messages"
-              className="ml-auto rounded px-1.5 text-[15px] leading-none text-[#8a8770] hover:text-[#2c2c24]"
+              className="ml-auto rounded px-1.5 text-[15px] leading-none text-ink/50 hover:text-ink"
             >
               ✕
             </button>
@@ -367,25 +365,24 @@ export default function MessagesWindow({
           {loading ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3">
               <LoadingSpinner />
-              <p className="font-serif text-[12px] text-[#8a8770]">Loading messages…</p>
+              <p className="font-serif text-[12px] text-ink/50">Loading messages…</p>
             </div>
           ) : !signedIn ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-              <p className="max-w-[320px] font-serif text-[12.5px] leading-relaxed text-[#6d6b59]">
+              <p className="max-w-[320px] font-serif text-[12.5px] leading-relaxed text-ink/60">
                 Sign in with a @g.msuiit.edu.ph Google account to send and read private messages.
               </p>
               <button
                 type="button"
                 onClick={() => void postAuth("/api/auth/signin/google")}
-                className="rounded-md px-3.5 py-1.5 text-[12px] font-semibold text-white"
-                style={{ background: "#7d5a52" }}
+                className="rounded-md bg-accent px-3.5 py-1.5 text-[12px] font-semibold text-paper hover:brightness-110"
               >
                 Sign in with Google
               </button>
             </div>
           ) : !activeToken ? (
             <div className="flex flex-1 items-center justify-center px-10 text-center">
-              <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-[#8a8770]">
+              <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-ink/50">
                 {conversations.length === 0
                   ? "No conversations yet. Open a post, tap its poster, and message them from their profile."
                   : "Pick a conversation on the left to read it."}
@@ -395,11 +392,11 @@ export default function MessagesWindow({
             <>
               <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 py-4">
                 {loadingThread ? (
-                  <p className="py-6 text-center font-serif text-[12.5px] text-[#8a8770]">
+                  <p className="py-6 text-center font-serif text-[12.5px] text-ink/50">
                     Loading thread…
                   </p>
                 ) : thread.length === 0 ? (
-                  <p className="py-6 text-center font-serif text-[12.5px] text-[#8a8770]">
+                  <p className="py-6 text-center font-serif text-[12.5px] text-ink/50">
                     No messages yet — say hello.
                   </p>
                 ) : (
@@ -420,7 +417,7 @@ export default function MessagesWindow({
                         >
                           {about && (
                             <div className="mb-1 flex min-w-0 items-center gap-1.5">
-                              <span className="truncate text-[10px] font-medium text-[#a4645a]">
+                              <span className="truncate text-[10px] font-medium text-brick/80">
                                 {about}
                               </span>
                             </div>
@@ -431,7 +428,7 @@ export default function MessagesWindow({
                                 type="button"
                                 onClick={() => openReport(message.itemId as number)}
                                 aria-label={`Open report #${message.itemId}`}
-                                className="block w-full overflow-hidden rounded-2xl border border-[#e7e1cf] bg-white transition hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7d5a52] focus-visible:ring-offset-2"
+                                className="block w-full overflow-hidden rounded-2xl border border-olive/15 bg-paper transition hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                               >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
@@ -442,12 +439,12 @@ export default function MessagesWindow({
                               </button>
                               {/* The bubble sits on the photo, so a tap still opens the report. */}
                               <div
-                                className={`pointer-events-none absolute -bottom-3 w-fit max-w-[88%] rounded-2xl border border-[#e7e1cf] bg-white px-3 py-1.5 shadow-[0_6px_16px_rgba(30,22,10,0.18)]`}
+                                className={`pointer-events-none absolute -bottom-3 w-fit max-w-[88%] rounded-2xl border border-olive/15 bg-paper px-3 py-1.5 shadow-[0_6px_16px_rgba(30,22,10,0.18)]`}
                               >
-                                <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug text-[#2e2e26]">
+                                <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug text-ink">
                                   {message.body}
                                 </p>
-                                <p className="mt-0.5 text-[10px] text-[#a29e8a]">
+                                <p className="mt-0.5 text-[10px] text-ink/40">
                                   {new Date(message.createdAt).toLocaleString()}
                                 </p>
                               </div>
@@ -456,17 +453,16 @@ export default function MessagesWindow({
                             <div
                               className={`w-fit rounded-2xl px-3 py-1.5 ${
                                 outgoing
-                                  ? "text-white"
-                                  : "border border-[#e7e1cf] bg-white text-[#2e2e26]"
+                                  ? "bg-accent text-paper"
+                                  : "border border-olive/15 bg-paper text-ink"
                               }`}
-                              style={outgoing ? { background: "#7d5a52" } : undefined}
                             >
                               <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug">
                                 {message.body}
                               </p>
                               <p
                                 className={`mt-0.5 text-[10px] ${
-                                  outgoing ? "text-white/70" : "text-[#a29e8a]"
+                                  outgoing ? "text-paper/70" : "text-ink/40"
                                 }`}
                               >
                                 {new Date(message.createdAt).toLocaleString()}
@@ -481,21 +477,20 @@ export default function MessagesWindow({
                 <div ref={bottomRef} />
               </div>
 
-              <form onSubmit={submit} className="border-t border-[#e7e1cf] px-4 py-3">
-                <div className="flex items-center gap-2 rounded-full border border-[#ddd8c4] bg-white px-3 py-1.5 focus-within:border-[#b7ab8c]">
+              <form onSubmit={submit} className="border-t border-olive/15 px-4 py-3">
+                <div className="flex items-center gap-2 rounded-full border border-olive/20 bg-paper px-3 py-1.5 focus-within:border-olive/40">
                   <input
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     placeholder="Type a message…"
                     aria-label={`Message ${activeName}`}
-                    className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[#2e2e26] placeholder:text-[#a29e8a] focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-[12.5px] text-ink placeholder:text-ink/40 focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
                     disabled={sending || !draft.trim()}
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white transition hover:brightness-110 disabled:opacity-45"
-                    style={{ background: "#a4503f" }}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-paper transition hover:brightness-110 disabled:opacity-45"
                   >
                     <SendIcon />
                   </button>
@@ -510,7 +505,7 @@ export default function MessagesWindow({
         <div
           className={
             "fixed bottom-4 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
-            (toast.kind === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white")
+            (toast.kind === "error" ? "bg-red text-paper" : "bg-olive-deep text-paper")
           }
         >
           {toast.message}

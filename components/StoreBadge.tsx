@@ -3,7 +3,7 @@ import type { StoreState } from "@/lib/store/types";
 export default function StoreBadge({ store }: { store: StoreState | null }) {
   if (!store) {
     return (
-      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+      <span className="rounded-full bg-olive/10 px-2.5 py-1 text-xs font-medium text-ink/60">
         source: …
       </span>
     );
@@ -15,13 +15,13 @@ export default function StoreBadge({ store }: { store: StoreState | null }) {
       <span
         className={
           degraded
-            ? "rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900"
-            : "rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
+            ? "rounded-full bg-red/12 px-2.5 py-1 text-xs font-medium text-red-deep"
+            : "rounded-full bg-olive/12 px-2.5 py-1 text-xs font-medium text-olive"
         }
       >
         source: {degraded ? "snapshot — database unreachable" : store.source}
       </span>
-      <span className="text-xs text-slate-500">
+      <span className="text-xs text-ink/50">
         {store.reason || (store.writable ? "read-write" : "read-only")}
       </span>
     </>
