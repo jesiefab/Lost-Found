@@ -7,6 +7,7 @@ import ItemWindowHost from "./ItemWindowHost";
 import MessagesWindow from "./MessagesWindow";
 import NotificationsWindow from "./NotificationsWindow";
 import Sidebar from "./Sidebar";
+import { setSidebarCollapsed } from "@/lib/sidebarState";
 
 const STORAGE_KEY = "laf:sidebar-collapsed";
 
@@ -28,6 +29,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
     }
     setCollapsed(!window.matchMedia("(min-width: 768px)").matches);
   }, []);
+
+  // The board reads this value, so a collapsed rail gives it one more column.
+  useEffect(() => {
+    setSidebarCollapsed(collapsed);
+  }, [collapsed]);
 
   const toggle = useCallback(() => {
     setCollapsed((previous) => {

@@ -372,7 +372,7 @@ export default function Board() {
         className="pointer-events-none fixed inset-0 -z-10"
         style={{ background: BOARD_BG }}
       />
-      <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
+      {/* <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <StoreBadge store={payload?.store ?? null} />
 
@@ -387,7 +387,7 @@ export default function Board() {
             Clear sample rows
           </button>
         </div>
-      </header>
+      </header> */}
 
       <section className="mx-auto max-w-7xl px-4 pt-4">
         <SearchBar

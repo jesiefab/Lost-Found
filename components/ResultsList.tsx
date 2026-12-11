@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openItemWindow } from "@/lib/itemWindow";
+import { getSidebarCollapsed, subscribeSidebarCollapsed } from "@/lib/sidebarState";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
 const PAGE_SIZE = 20; // cards revealed per scroll step
@@ -174,6 +175,11 @@ export default function ResultsList({
   const [columns, setColumns] = useState(0);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
+  // A collapsed rail leaves more room, so the grid gains one column: three
+  // while the rail is open, four while it is closed.
+  const [railCollapsed, setRailCollapsed] = useState(getSidebarCollapsed);
+  useEffect(() => subscribeSidebarCollapsed(setRailCollapsed), []);
+
   useLayoutEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -192,7 +198,9 @@ export default function ResultsList({
       observer.disconnect();
       window.removeEventListener("resize", read);
     };
-  }, []);
+    // The rail width changes the column classes, which can change the count
+    // without a size change on the grid itself.
+  }, [railCollapsed]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -255,7 +263,10 @@ export default function ResultsList({
 
       <div
         ref={gridRef}
-        className="grid grid-cols-1 items-start gap-x-5 sm:grid-cols-2 xl:grid-cols-3"
+        className={
+          "grid grid-cols-1 items-start gap-x-5 sm:grid-cols-2 " +
+          (railCollapsed ? "lg:grid-cols-3 xl:grid-cols-4" : "xl:grid-cols-3")
+        }
         aria-live="polite"
       >
         {stacks.map((stack, columnIndex) => (
