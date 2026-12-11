@@ -166,14 +166,6 @@ export default function SearchBar({
             <option value="newest">newest first</option>
             <option value="oldest">oldest first</option>
           </select>
-
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="ml-auto rounded-md border px-3 py-1.5 text-xs font-semibold text-olive transition hover:bg-cream"
-          >
-            Apply filters
-          </button>
         </div>
       )}
     </div>
