@@ -274,6 +274,11 @@ export default function Sidebar({
     return () => document.removeEventListener("mousedown", handler);
   }, [menuOpen]);
 
+  // The menu cannot show in the rail, so reset it on every width change.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [collapsed]);
+
   const activeKey: NavKey | null = pathname === "/"
     ? scope.mine && scope.kind === "found"
       ? "finds"
@@ -461,19 +466,21 @@ export default function Sidebar({
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label="Account menu"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              className="rounded-md p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-            >
-              <GearIcon />
-            </button>
+            {!collapsed && (
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-label="Account menu"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                className="rounded-md p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              >
+                <GearIcon />
+              </button>
+            )}
           </div>
 
-          {menuOpen && (
+          {menuOpen && !collapsed && (
             <div
               role="menu"
               className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-black/10 bg-white p-1 text-slate-800 shadow-xl"
