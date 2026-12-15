@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { MAX_PHOTOS } from "@/lib/dsa/types";
 
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 const MAX_EDGE = 1400;
@@ -20,97 +21,132 @@ async function toJpegDataUrl(file: File): Promise<string> {
 }
 
 type Props = {
-  /** The photo to show: a freshly picked data URL, or an existing photo's URL. */
-  value: string | null;
-  onChange: (value: string | null) => void;
+  /** The photos to show: freshly picked data URLs, or existing photo URLs. */
+  values: string[];
+  onChange: (values: string[]) => void;
   onError: (message: string) => void;
 };
 
-/** One drop zone, shared by the report and update dialogs. */
-export default function PhotoField({ value, onChange, onError }: Props) {
+/** One drop zone, shared by the report and update dialogs. Holds up to five. */
+export default function PhotoField({ values, onChange, onError }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const room = MAX_PHOTOS - values.length;
 
-  async function choose(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      onError("attach an image file (PNG, JPEG or WebP)");
+  async function add(files: FileList | null) {
+    const picked = [...(files ?? [])];
+    if (!picked.length) return;
+    if (room <= 0) {
+      onError(`a report can have at most ${MAX_PHOTOS} photos`);
       return;
     }
-    if (file.size > MAX_UPLOAD_BYTES) {
-      onError("that image is larger than 20 MB");
-      return;
+    if (picked.length > room) {
+      onError(
+        `only ${room} more photo${room === 1 ? "" : "s"} fit — a report holds at most ${MAX_PHOTOS}`,
+      );
     }
-    try {
-      onChange(await toJpegDataUrl(file));
-    } catch (error) {
-      onError((error as Error).message);
+    const next = [...values];
+    for (const file of picked.slice(0, room)) {
+      if (!file.type.startsWith("image/")) {
+        onError("attach an image file (PNG, JPEG or WebP)");
+        continue;
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        onError("that image is larger than 20 MB");
+        continue;
+      }
+      try {
+        next.push(await toJpegDataUrl(file));
+        onChange([...next]);
+      } catch (error) {
+        onError((error as Error).message);
+      }
     }
   }
 
   return (
-    <div className="block text-xs font-medium text-brick">
-      photo (optional)
-      <label
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
-        }}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          void choose(event.dataTransfer.files?.[0]);
-        }}
+    <div
+      className="block text-xs font-medium text-brick"
+      onDragOver={(event) => {
+        event.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+      }}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDragging(false);
+        void add(event.dataTransfer.files);
+      }}
+    >
+      photos (optional, up to {MAX_PHOTOS})
+      <div
         className={
-          "mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed px-3 py-2.5 transition-colors " +
+          "mt-1 rounded-lg border border-dashed px-3 py-2.5 transition-colors " +
           (dragging
             ? "border-olive/60 bg-olive/10"
-            : "border-olive/30 bg-cream hover:border-olive/45 hover:bg-paper")
+            : "border-olive/30 bg-cream hover:border-olive/45")
         }
       >
-        {value ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={value}
-            alt="Selected photo"
-            className="h-14 w-14 shrink-0 rounded border border-olive/20 object-cover"
-          />
-        ) : (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-olive/20 bg-paper text-lg text-ink/40">
-            +
-          </span>
+        {values.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {values.map((value, index) => (
+              <li key={`${index}-${value.slice(-24)}`} className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={value}
+                  alt={`Selected photo ${index + 1}`}
+                  className="h-16 w-16 rounded border border-olive/20 object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(values.filter((_, position) => position !== index));
+                  }}
+                  aria-label={`Remove photo ${index + 1}`}
+                  className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-olive/25 bg-paper text-[10px] leading-none text-brick shadow-sm hover:bg-red/10"
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
-        <span className="min-w-0 flex-1 text-[11px] font-normal leading-snug text-ink/60">
-          {value
-            ? "drag another image here to replace it, or click to choose"
-            : "drag and drop an image here, or click to choose (PNG, JPEG or WebP)"}
-        </span>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          className="sr-only"
-          onChange={(event) => {
-            void choose(event.target.files?.[0]);
-            event.target.value = "";
-          }}
-        />
-      </label>
-      {value && (
-        <button
-          type="button"
-          onClick={() => {
-            onChange(null);
-            if (inputRef.current) inputRef.current.value = "";
-          }}
-          className="mt-1 rounded border border-olive/25 px-2 py-0.5 text-xs font-normal text-brick hover:bg-red/10"
-        >
-          remove photo
-        </button>
-      )}
+
+        {room > 0 ? (
+          <label
+            className={
+              "flex cursor-pointer items-center gap-3 rounded " +
+              (values.length ? "mt-2" : "")
+            }
+          >
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-olive/20 bg-paper text-lg text-ink/40">
+              +
+            </span>
+            <span className="min-w-0 flex-1 text-[11px] font-normal leading-snug text-ink/60">
+              {values.length
+                ? `drag more images here, or click to add another (${values.length}/${MAX_PHOTOS})`
+                : `drag and drop images here, or click to choose (PNG, JPEG or WebP, up to ${MAX_PHOTOS})`}
+            </span>
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              className="sr-only"
+              onChange={(event) => {
+                void add(event.target.files);
+                event.target.value = "";
+              }}
+            />
+          </label>
+        ) : (
+          <p className="mt-1 text-[11px] font-normal leading-snug text-ink/60">
+            {MAX_PHOTOS} of {MAX_PHOTOS} photos — remove one to add another.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

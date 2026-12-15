@@ -56,3 +56,6 @@ export type StoreState = {
 };
 
 export type BoardRead = { items: Item[]; board: StoreState };
+
+/** One attached photo's bytes, as both stores store and return them. */
+export type PhotoBytes = { mime: string; data: Uint8Array };

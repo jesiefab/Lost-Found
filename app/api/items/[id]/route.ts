@@ -1,9 +1,9 @@
 import { auth } from "@/auth";
 import { toPublic } from "@/lib/dsa/types";
 import { errorResponse, itemId, json, readJson } from "@/lib/http";
-import { currentBoard, deleteItemImage, deleteRow, getItem, saveItemImage, updateRow } from "@/lib/store";
-import { StoreError } from "@/lib/store/types";
-import { parseImage } from "@/lib/validate";
+import { currentBoard, deleteRow, getItem, getItemImage, saveItemImages, updateRow } from "@/lib/store";
+import { StoreError, type PhotoBytes } from "@/lib/store/types";
+import { parseImages, type ParsedPhoto } from "@/lib/validate";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +33,24 @@ async function requireOwner(itemIdValue: number): Promise<{ userId: string } | R
   return { userId };
 }
 
+/**
+ * Turn the requested photo list into bytes: fresh ones as they arrived, kept
+ * ones read back from this report, so an edit that leaves a photo alone does
+ * not re-encode it.
+ */
+async function resolvePhotos(photos: ParsedPhoto[], targetId: number): Promise<PhotoBytes[]> {
+  const resolved: PhotoBytes[] = [];
+  for (const photo of photos) {
+    if (photo.kind === "new") {
+      resolved.push({ mime: photo.mime, data: photo.bytes });
+      continue;
+    }
+    const kept = await getItemImage(targetId, photo.position);
+    if (kept) resolved.push(kept);
+  }
+  return resolved;
+}
+
 export async function PATCH(request: Request, { params }: Context): Promise<Response> {
   try {
     const { id } = await params;
@@ -40,14 +58,16 @@ export async function PATCH(request: Request, { params }: Context): Promise<Resp
     const owner = await requireOwner(targetId);
     if (owner instanceof Response) return owner;
     const body = await readJson(request);
-    const { image, ...fields } = body;
-    const hasImageChange = Object.prototype.hasOwnProperty.call(body, "image");
-    const parsed = hasImageChange ? parseImage(image) : null;
+    const photosSent =
+      Object.prototype.hasOwnProperty.call(body, "images") ||
+      Object.prototype.hasOwnProperty.call(body, "image");
+    const { image, images, ...fields } = body;
     const updated = await updateRow(targetId, fields, owner.userId);
-    if (hasImageChange) {
-      if (parsed) await saveItemImage(targetId, parsed.mime, parsed.bytes);
-      else await deleteItemImage(targetId);
-      updated.hasImage = Boolean(parsed);
+    if (photosSent) {
+      const photos = await resolvePhotos(parseImages(images ?? image, targetId), targetId);
+      await saveItemImages(targetId, photos);
+      updated.imageCount = photos.length;
+      updated.hasImage = photos.length > 0;
     }
     return json({ item: toPublic(updated), store: currentBoard() });
   } catch (error) {

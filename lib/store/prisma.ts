@@ -8,9 +8,9 @@
 
 import { PrismaClient } from "../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus, type Message, type Notification, type NotificationType } from "../dsa/types";
+import { MAX_PHOTOS, fromRow, type Comment, type Item, type ItemKind, type ItemRow, type ItemStatus, type Message, type Notification, type NotificationType } from "../dsa/types";
 import { fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
-import { StoreError } from "./types";
+import { StoreError, type PhotoBytes } from "./types";
 
 const TIMEOUT_MS = 5000;
 const prisma = new PrismaClient({
@@ -77,7 +77,7 @@ function toRow(prismaItem: {
   tags: unknown;
   ownerToken: string;
   isSample: boolean;
-  image?: { itemId: bigint } | null;
+  photos?: { position: number }[];
 }): ItemRow {
   let tags: unknown = prismaItem.tags ?? [];
   if (typeof tags === "string") {
@@ -100,7 +100,8 @@ function toRow(prismaItem: {
     tags: Array.isArray(tags) ? tags.map((tag) => String(tag)) : [],
     is_sample: prismaItem.isSample,
     owner_token: prismaItem.ownerToken,
-    has_image: Boolean(prismaItem.image),
+    has_image: (prismaItem.photos?.length ?? 0) > 0,
+    image_count: Math.min(MAX_PHOTOS, prismaItem.photos?.length ?? 0),
   };
 }
 
@@ -121,7 +122,7 @@ export async function listItems(): Promise<Item[]> {
     const rows = await run(
       prisma.item.findMany({
         orderBy: { id: "asc" },
-        include: { image: { select: { itemId: true } } },
+        include: { photos: { select: { position: true } } },
       }),
     );
     return rows.map((row) => prismaToItem(row));
@@ -135,7 +136,7 @@ export async function getItem(itemId: number): Promise<Item | null> {
     const row = await run(
       prisma.item.findUnique({
         where: { id: BigInt(itemId) },
-        include: { image: { select: { itemId: true } } },
+        include: { photos: { select: { position: true } } },
       }),
     );
     return row ? prismaToItem(row) : null;
@@ -144,18 +145,19 @@ export async function getItem(itemId: number): Promise<Item | null> {
   }
 }
 
-export async function saveItemImage(
-  itemId: number,
-  mime: string,
-  data: Uint8Array,
-): Promise<void> {
-  const bytes = new Uint8Array(data);
+/** Replace a report's whole photo list, in the order given. */
+export async function saveItemImages(itemId: number, photos: PhotoBytes[]): Promise<void> {
+  const rows = photos.slice(0, MAX_PHOTOS).map((photo, position) => ({
+    itemId: BigInt(itemId),
+    position,
+    mime: photo.mime,
+    data: new Uint8Array(photo.data),
+  }));
   try {
     await run(
-      prisma.itemImage.upsert({
-        where: { itemId: BigInt(itemId) },
-        create: { itemId: BigInt(itemId), mime, data: bytes },
-        update: { mime, data: bytes },
+      prisma.$transaction(async (tx) => {
+        await tx.itemImage.deleteMany({ where: { itemId: BigInt(itemId) } });
+        for (const row of rows) await tx.itemImage.create({ data: row });
       }),
     );
   } catch (error) {
@@ -165,11 +167,12 @@ export async function saveItemImage(
 
 export async function getItemImage(
   itemId: number,
+  position = 0,
 ): Promise<{ mime: string; data: Uint8Array } | null> {
   try {
     const row = await run(
       prisma.itemImage.findUnique({
-        where: { itemId: BigInt(itemId) },
+        where: { itemId_position: { itemId: BigInt(itemId), position } },
         select: { mime: true, data: true },
       }),
     );
@@ -179,7 +182,7 @@ export async function getItemImage(
   }
 }
 
-export async function deleteItemImage(itemId: number): Promise<void> {
+export async function deleteItemImages(itemId: number): Promise<void> {
   try {
     await run(prisma.itemImage.deleteMany({ where: { itemId: BigInt(itemId) } }));
   } catch (error) {
@@ -224,7 +227,7 @@ export async function updateItem(
     row = await run(
       prisma.item.findUnique({
         where: { id: BigInt(itemId) },
-        include: { image: { select: { itemId: true } } },
+        include: { photos: { select: { position: true } } },
       }),
     );
   } catch (error) {
@@ -255,7 +258,7 @@ export async function updateItem(
       prisma.item.update({
         where: { id: BigInt(itemId) },
         data,
-        include: { image: { select: { itemId: true } } },
+        include: { photos: { select: { position: true } } },
       }),
     );
     return prismaToItem(updated);

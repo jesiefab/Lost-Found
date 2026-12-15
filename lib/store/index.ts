@@ -20,7 +20,7 @@ import {
   countUnreadNotifications as prismaCountUnreadNotifications,
   deleteComment as prismaDeleteComment,
   deleteItem as prismaDelete,
-  deleteItemImage as prismaDeleteItemImage,
+  deleteItemImages as prismaDeleteItemImages,
   deleteNotificationsForItem as prismaDeleteNotificationsForItem,
   getComment as prismaGetComment,
   getItem as prismaGetItem,
@@ -29,7 +29,7 @@ import {
   insertItem as prismaInsert,
   insertNotification as prismaInsertNotification,
   getItemImage as prismaGetItemImage,
-  saveItemImage as prismaSaveItemImage,
+  saveItemImages as prismaSaveItemImages,
   listComments as prismaListComments,
   listItems,
   listNotifications as prismaListNotifications,
@@ -47,14 +47,14 @@ import {
   memoryCountUnreadNotifications,
   memoryDelete,
   memoryDeleteComment,
-  memoryDeleteImage,
+  memoryDeleteImages,
   memoryDeleteNotificationsForItem,
   memoryInsertNotification,
   memoryListNotifications,
   memoryMarkAllNotificationsRead,
   memoryMarkNotificationRead,
   memoryGetImage,
-  memorySaveImage,
+  memorySaveImages,
   memoryGet,
   memoryGetComment,
   memoryInsert,
@@ -70,9 +70,9 @@ import {
   memoryUpdate,
   snapshotItems,
 } from "./snapshot";
-import { StoreError, type BoardRead, type StoreState } from "./types";
+import { StoreError, type BoardRead, type PhotoBytes, type StoreState } from "./types";
 
-export { StoreError, type StoreState } from "./types";
+export { StoreError, type PhotoBytes, type StoreState } from "./types";
 
 function snapshotMode(): boolean {
   return (process.env.STORE ?? "").trim().toLowerCase() === "snapshot";
@@ -183,29 +183,26 @@ export async function getItem(itemId: number): Promise<Item | null> {
   }
 }
 
-export async function saveItemImage(
-  itemId: number,
-  mime: string,
-  data: Uint8Array,
-): Promise<void> {
+/** Replace a report's whole photo list, in the order given. */
+export async function saveItemImages(itemId: number, photos: PhotoBytes[]): Promise<void> {
   if (snapshotMode()) {
-    memorySaveImage(itemId, mime, data);
+    memorySaveImages(itemId, photos);
     return;
   }
   try {
-    await prismaSaveItemImage(itemId, mime, data);
+    await prismaSaveItemImages(itemId, photos);
   } catch (error) {
     refuseWrite(error);
   }
 }
 
-export async function deleteItemImage(itemId: number): Promise<void> {
+export async function deleteItemImages(itemId: number): Promise<void> {
   if (snapshotMode()) {
-    memoryDeleteImage(itemId);
+    memoryDeleteImages(itemId);
     return;
   }
   try {
-    await prismaDeleteItemImage(itemId);
+    await prismaDeleteItemImages(itemId);
   } catch (error) {
     refuseWrite(error);
   }
@@ -213,13 +210,14 @@ export async function deleteItemImage(itemId: number): Promise<void> {
 
 export async function getItemImage(
   itemId: number,
-): Promise<{ mime: string; data: Uint8Array } | null> {
-  if (snapshotMode()) return memoryGetImage(itemId);
+  position = 0,
+): Promise<PhotoBytes | null> {
+  if (snapshotMode()) return memoryGetImage(itemId, position);
   try {
-    return await prismaGetItemImage(itemId);
+    return await prismaGetItemImage(itemId, position);
   } catch (error) {
     if (error instanceof StoreError && error.code === "unavailable") {
-      return memoryGetImage(itemId);
+      return memoryGetImage(itemId, position);
     }
     throw error;
   }

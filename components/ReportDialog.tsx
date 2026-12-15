@@ -11,7 +11,8 @@ export type ReportValues = {
   location: string;
   reporter: string;
   tags: string[];
-  image?: string | null;
+  /** Freshly picked photos as data URLs, at most five. */
+  images: string[];
 };
 
 type Props = {
@@ -30,14 +31,14 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [image, setImage] = useState<string | null>(null);
+  const [images, setImages] = useState<string[]>([]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
       setError("");
-      setImage(null);
+      setImages([]);
       formRef.current?.reset();
       if (reporterRef.current && reporterDefault) reporterRef.current.value = reporterDefault;
       if (!dialog.open) dialog.showModal();
@@ -61,7 +62,7 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
         .split(",")
         .map((tag) => tag.trim())
         .filter(Boolean),
-      image,
+      images,
     };
 
     setBusy(true);
@@ -82,7 +83,7 @@ export default function ReportDialog({ open, onClose, onSubmit, reporterDefault 
       className="w-full max-w-lg rounded-xl border border-olive/15 p-0 shadow-xl backdrop:bg-olive-deep/40"
     >
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 p-5">
-        <PhotoField value={image} onChange={setImage} onError={setError} />
+        <PhotoField values={images} onChange={setImages} onError={setError} />
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-ink/65">

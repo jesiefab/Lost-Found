@@ -11,7 +11,7 @@
 import rawSnapshot from "../../data/snapshot.json";
 import { fromRow, type Comment, type Item, type ItemRow, type Message, type Notification, type NotificationType } from "../dsa/types";
 import { applyCleanFields, fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
-import { StoreError } from "./types";
+import { StoreError, type PhotoBytes } from "./types";
 
 type SnapshotPayload = {
   seed_version: string;
@@ -106,22 +106,32 @@ export function memoryDelete(itemId: number, ownerToken: string): Item {
 }
 
 // -- attached photos (offline demo only; the database keeps the real ones) --
-const imageMemory = new Map<number, { mime: string; data: Uint8Array }>();
+const imageMemory = new Map<number, PhotoBytes[]>();
 
-export function memorySaveImage(itemId: number, mime: string, data: Uint8Array): void {
-  imageMemory.set(itemId, { mime, data: new Uint8Array(data) });
+/** Replace a report's whole photo list, in the order given. */
+export function memorySaveImages(itemId: number, photos: PhotoBytes[]): void {
+  const kept = photos.slice(0, 5).map((photo) => ({
+    mime: photo.mime,
+    data: new Uint8Array(photo.data),
+  }));
+  if (kept.length) imageMemory.set(itemId, kept);
+  else imageMemory.delete(itemId);
   const item = ensureMemory().get(itemId);
-  if (item) ensureMemory().set(itemId, { ...item, hasImage: true });
+  if (item) {
+    ensureMemory().set(itemId, {
+      ...item,
+      hasImage: kept.length > 0,
+      imageCount: kept.length,
+    });
+  }
 }
 
-export function memoryGetImage(itemId: number): { mime: string; data: Uint8Array } | null {
-  return imageMemory.get(itemId) ?? null;
+export function memoryGetImage(itemId: number, position = 0): PhotoBytes | null {
+  return imageMemory.get(itemId)?.[position] ?? null;
 }
 
-export function memoryDeleteImage(itemId: number): void {
-  imageMemory.delete(itemId);
-  const item = ensureMemory().get(itemId);
-  if (item) ensureMemory().set(itemId, { ...item, hasImage: false });
+export function memoryDeleteImages(itemId: number): void {
+  memorySaveImages(itemId, []);
 }
 
 export function memoryClaimItem(itemId: number): Item {

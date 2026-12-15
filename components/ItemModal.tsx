@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 import EditItemDialog, { type EditValues } from "./EditItemDialog";
+import ImageLightbox from "./ImageLightbox";
 import { useItemComments } from "./useItemComments";
 
 type Props = {
@@ -23,6 +24,57 @@ const ACTION = "rounded-md px-3 py-1.5 text-[12px] font-semibold transition";
 const ACTION_QUIET = `${ACTION} border border-olive/20 bg-cream text-ink/80 hover:bg-paper`;
 const ACTION_DANGER = `${ACTION} border border-brick/30 bg-red/5 text-brick hover:bg-red/10`;
 const ACTION_PRIMARY = `${ACTION} bg-accent text-paper hover:brightness-110`;
+
+/** One photo fills the row; several share it, and every one opens the viewer. */
+function PhotoGallery({
+  photos,
+  itemId,
+  onOpen,
+}: {
+  photos: string[];
+  itemId: number;
+  onOpen: (index: number) => void;
+}) {
+  if (photos.length === 0) return null;
+  if (photos.length === 1) {
+    return (
+      <button
+        type="button"
+        onClick={() => onOpen(0)}
+        aria-label={`Open the photo of #${itemId}`}
+        className="mt-3 block w-full cursor-zoom-in"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photos[0]}
+          alt={`Photo attached to #${itemId}`}
+          className="max-h-[320px] w-full rounded-lg border border-olive/20 object-cover"
+        />
+      </button>
+    );
+  }
+  return (
+    <ul className="mt-3 grid grid-cols-3 gap-1.5">
+      {photos.map((src, index) => (
+        <li key={`${index}-${src.slice(-24)}`}>
+          <button
+            type="button"
+            onClick={() => onOpen(index)}
+            aria-label={`Open photo ${index + 1} of ${photos.length}`}
+            className="block h-[104px] w-full cursor-zoom-in overflow-hidden rounded-lg border border-olive/20"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={`Photo ${index + 1} of #${itemId}`}
+              className="h-full w-full object-cover"
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function initials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -51,6 +103,8 @@ export default function ItemModal({
   const backdropDown = useRef(false);
   const [editing, setEditing] = useState(false);
   const [composing, setComposing] = useState(false);
+  /** Which photo the full-screen viewer shows, or null when it is closed. */
+  const [viewing, setViewing] = useState<number | null>(null);
   const [messageDraft, setMessageDraft] = useState("");
   const [messageSending, setMessageSending] = useState(false);
   const [messageError, setMessageError] = useState("");
@@ -74,6 +128,9 @@ export default function ItemModal({
       setMessageError("");
     }
   }, [item]);
+
+  // A different report always starts with the viewer closed.
+  useEffect(() => setViewing(null), [item]);
 
   async function submitComment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -156,14 +213,11 @@ export default function ItemModal({
               {item.title}
             </h2>
 
-            {item.image_url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={item.image_url}
-                alt={`Photo attached to #${item.id}`}
-                className="mt-3 max-h-[320px] w-full rounded-lg border border-olive/20 object-cover"
-              />
-            )}
+            <PhotoGallery
+              photos={item.image_urls ?? []}
+              itemId={item.id}
+              onOpen={setViewing}
+            />
 
             {item.description && (
               <p className="mt-3 whitespace-pre-line font-serif text-[14.5px] leading-[1.5] text-ink">
@@ -382,6 +436,13 @@ export default function ItemModal({
         item={item}
         onClose={() => setEditing(false)}
         onSubmit={saveEdit}
+      />
+
+      <ImageLightbox
+        images={item?.image_urls ?? []}
+        index={viewing}
+        onClose={() => setViewing(null)}
+        onIndex={setViewing}
       />
     </>
   );

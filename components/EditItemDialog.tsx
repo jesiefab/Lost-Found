@@ -12,9 +12,17 @@ export type EditValues = {
   location: string;
   tags: string[];
   status: string;
-  /** A new JPEG data URL, null to remove the photo, undefined to leave it. */
-  image?: string | null;
+  /**
+   * The photos to keep: fresh data URLs and this report's own photo URLs, in
+   * order. Empty removes every photo; undefined leaves the list untouched.
+   */
+  images?: string[];
 };
+
+/** True when both lists hold the same photos in the same order. */
+function samePhotos(left: string[], right: string[]): boolean {
+  return left.length === right.length && left.every((value, index) => value === right[index]);
+}
 
 type Props = {
   open: boolean;
@@ -32,14 +40,14 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
   const titleRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [photo, setPhoto] = useState<string | null>(null);
+  const [photos, setPhotos] = useState<string[]>([]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && item) {
       setError("");
-      setPhoto(item.image_url);
+      setPhotos(item.image_urls ?? []);
       if (!dialog.open) dialog.showModal();
       // populate fields
       const form = formRef.current;
@@ -72,7 +80,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
         .map((tag) => tag.trim())
         .filter(Boolean),
       status: String(data.get("status") ?? "open"),
-      image: photo === (item?.image_url ?? null) ? undefined : photo,
+      images: samePhotos(photos, item?.image_urls ?? []) ? undefined : photos,
     };
 
     setBusy(true);
@@ -104,7 +112,7 @@ export default function EditItemDialog({ open, item, onClose, onSubmit }: Props)
           </button>
         </div>
 
-        <PhotoField value={photo} onChange={setPhoto} onError={setError} />
+        <PhotoField values={photos} onChange={setPhotos} onError={setError} />
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-xs font-medium text-ink/65">

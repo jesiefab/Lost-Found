@@ -12,6 +12,9 @@ export type ItemKind = (typeof KINDS)[number];
 export const STATUSES = ["open", "claimed", "returned"] as const;
 export type ItemStatus = (typeof STATUSES)[number];
 
+/** One report carries at most five photos. */
+export const MAX_PHOTOS = 5;
+
 export type Item = {
   id: number;
   kind: ItemKind;
@@ -25,7 +28,9 @@ export type Item = {
   tags: string[];
   isSample: boolean;
   ownerToken: string;
-  /** True when a photo is attached; the bytes live in `item_images`. */
+  /** How many photos are attached; the bytes live in `item_images`. */
+  imageCount?: number;
+  /** True when at least one photo is attached. */
   hasImage?: boolean;
   /** Derived in memory at load. Not a column, not in the snapshot. */
   tokens: string[];
@@ -46,13 +51,16 @@ export type ItemRow = {
   is_sample: boolean;
   owner_token: string;
   has_image?: boolean;
+  image_count?: number;
 };
 
 /** What the browser sees: no owner token and no derived tokens. */
-export type PublicItem = Omit<ItemRow, "owner_token" | "has_image"> & {
+export type PublicItem = Omit<ItemRow, "owner_token" | "has_image" | "image_count"> & {
   mine?: boolean;
-  /** Same-origin URL of the attached photo, or null. */
+  /** Same-origin URL of the first photo, or null. */
   image_url: string | null;
+  /** Every attached photo, in the order the reporter chose (at most five). */
+  image_urls: string[];
 };
 
 export type Comment = {
@@ -275,6 +283,11 @@ export function toRow(item: Item): ItemRow {
 }
 
 export function toPublic(item: Item): PublicItem {
+  const count = Math.max(0, Math.min(MAX_PHOTOS, item.imageCount ?? (item.hasImage ? 1 : 0)));
+  const image_urls = Array.from(
+    { length: count },
+    (_, position) => `/api/items/${item.id}/image/${position}`,
+  );
   return {
     id: item.id,
     kind: item.kind,
@@ -287,7 +300,8 @@ export function toPublic(item: Item): PublicItem {
     reporter: item.reporter,
     tags: [...item.tags],
     is_sample: item.isSample,
-    image_url: item.hasImage ? `/api/items/${item.id}/image` : null,
+    image_url: image_urls[0] ?? null,
+    image_urls,
   };
 }
 
@@ -312,7 +326,8 @@ export function fromRow(row: Partial<ItemRow> & { id: number | string }): Item {
     reporter: text(row.reporter),
     tags: Array.isArray(tags) ? tags.map((tag) => String(tag)) : [],
     isSample: Boolean(row.is_sample),
-    hasImage: Boolean(row.has_image),
+    imageCount: row.image_count ?? (row.has_image ? 1 : 0),
+    hasImage: Boolean(row.has_image) || (row.image_count ?? 0) > 0,
     ownerToken: text(row.owner_token),
     tokens: [],
   };

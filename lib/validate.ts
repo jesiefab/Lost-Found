@@ -5,6 +5,7 @@
 
 import {
   KINDS,
+  MAX_PHOTOS,
   STATUSES,
   type Item,
   type ItemKind,
@@ -126,6 +127,49 @@ export function parseImage(value: unknown): { mime: string; bytes: Uint8Array } 
     throw new StoreError("validation", "image is larger than 4 MB");
   }
   return { mime: match[1], bytes };
+}
+
+/**
+ * One entry of a report's photo list: fresh bytes from the browser, or a photo
+ * the report already has (so an edit can keep it without re-encoding it).
+ */
+export type ParsedPhoto =
+  | { kind: "new"; mime: string; bytes: Uint8Array }
+  | { kind: "existing"; position: number };
+
+const EXISTING_PHOTO = /^\/api\/items\/(\d+)\/image\/(\d+)$/;
+
+/**
+ * Clean a report's photo list. A data URL is new bytes; a URL under the same
+ * report is a photo to keep. At most five survive, and one report cannot point
+ * at another report's photo.
+ */
+export function parseImages(value: unknown, itemId: number): ParsedPhoto[] {
+  if (value === null || value === undefined || value === "") return [];
+  const list = Array.isArray(value) ? value : [value];
+  if (list.length > MAX_PHOTOS) {
+    throw new StoreError("validation", `a report can have at most ${MAX_PHOTOS} photos`);
+  }
+
+  const photos: ParsedPhoto[] = [];
+  for (const entry of list) {
+    if (typeof entry === "string") {
+      const kept = EXISTING_PHOTO.exec(entry.trim());
+      if (kept) {
+        if (Number(kept[1]) !== itemId) {
+          throw new StoreError("validation", "a photo can only be kept on its own report");
+        }
+        const position = Number(kept[2]);
+        if (!photos.some((photo) => photo.kind === "existing" && photo.position === position)) {
+          photos.push({ kind: "existing", position });
+        }
+        continue;
+      }
+    }
+    const parsed = parseImage(entry);
+    if (parsed) photos.push({ kind: "new", mime: parsed.mime, bytes: parsed.bytes });
+  }
+  return photos;
 }
 
 /** Clean a partial update. Unknown or non-editable fields are refused. */
