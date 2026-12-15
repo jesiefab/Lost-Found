@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Instrument_Sans, Newsreader } from "next/font/google";
 import AppShell from "@/components/AppShell";
 import ClickSound from "@/components/ClickSound";
+import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
 
 const sans = Instrument_Sans({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main>{children}</main>
         </AppShell>
         <ActiveFilterSummary />
+        <ScrollProgress />
       </body>
     </html>
   );
