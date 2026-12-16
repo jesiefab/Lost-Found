@@ -372,22 +372,6 @@ export default function Board() {
         className="pointer-events-none fixed inset-0 -z-10"
         style={{ background: BOARD_BG }}
       />
-      <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <StoreBadge store={payload?.store ?? null} />
-
-          <span className="ml-auto text-xs text-ink/55">
-            <span className="font-mono tabular-nums">{payload?.corpus_size ?? 0}</span> items
-          </span>
-          <button
-            type="button"
-            onClick={() => void clearSamples()}
-            className="rounded-md border border-olive/25 px-2.5 py-1 text-xs font-medium text-ink/75 hover:bg-cream"
-          >
-            Clear sample rows
-          </button>
-        </div>
-      </header>
 
       <section className="mx-auto max-w-7xl px-4 pt-4">
         <SearchBar
