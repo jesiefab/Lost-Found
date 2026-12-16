@@ -24,7 +24,7 @@ function ErrorContent() {
   const message = MESSAGES[error] ?? MESSAGES.Default;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-4 px-4 text-center">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-4 px-4 text-center font-fredoka">
       <h1 className="text-3xl font-bold tracking-tight text-ink">Sign-in error</h1>
       <p className="text-ink/65">{message}</p>
       {error && error !== "Default" && (

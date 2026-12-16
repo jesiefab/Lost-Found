@@ -199,7 +199,7 @@ export default function NotificationsWindow({
         event.currentTarget.close();
       }}
       aria-labelledby="notifications-window-title"
-      className="mx-auto mb-auto mt-[6vh] w-full max-w-[620px] overflow-hidden rounded-xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
+      className="mx-auto mb-auto mt-[6vh] w-full max-w-[620px] overflow-hidden rounded-xl border border-olive/20 bg-paper p-0 font-fredoka shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3 pt-4">
         <span className="text-brick">
@@ -207,7 +207,7 @@ export default function NotificationsWindow({
         </span>
         <h1
           id="notifications-window-title"
-          className="font-serif text-[19px] font-bold leading-none text-ink"
+          className="font-fredoka text-[19px] font-bold leading-none text-ink"
         >
           Notifications
         </h1>
@@ -260,11 +260,11 @@ export default function NotificationsWindow({
         {loading ? (
           <div className="flex min-h-[120px] flex-col items-center justify-center gap-2">
             <LoadingSpinner />
-            <p className="font-serif text-[12px] text-ink/50">Loading notifications…</p>
+            <p className="font-fredoka text-[12px] text-ink/50">Loading notifications…</p>
           </div>
         ) : !signedIn ? (
           <div className="flex min-h-[120px] flex-col items-center justify-center gap-3 px-6 text-center">
-            <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-ink/60">
+            <p className="max-w-[340px] font-fredoka text-[12.5px] leading-relaxed text-ink/60">
               Sign in with a @g.msuiit.edu.ph Google account to see your notifications.
             </p>
             <button
@@ -280,7 +280,7 @@ export default function NotificationsWindow({
             {error}
           </p>
         ) : shown.length === 0 ? (
-          <p className="py-10 text-center font-serif text-[12.5px] text-ink/50">
+          <p className="py-10 text-center font-fredoka text-[12.5px] text-ink/50">
             Nothing under {filter} yet.
           </p>
         ) : (
@@ -303,7 +303,7 @@ export default function NotificationsWindow({
                     <span
                       className={`block text-[12.5px] leading-snug ${
                         notification.read
-                          ? "font-serif text-ink/60"
+                          ? "font-fredoka text-ink/60"
                           : "font-medium text-ink"
                       }`}
                     >

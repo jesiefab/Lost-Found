@@ -2,7 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { openItemWindow } from "@/lib/itemWindow";
+import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
 import ItemWindowHost from "./ItemWindowHost";
 import MessagesWindow from "./MessagesWindow";
 import NotificationsWindow from "./NotificationsWindow";
@@ -12,12 +14,34 @@ import { setSidebarCollapsed } from "@/lib/sidebarState";
 const STORAGE_KEY = "laf:sidebar-collapsed";
 
 export default function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [messagesOpen, setMessagesOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [homeView, setHomeViewState] = useState<HomeView>(getHomeView);
 
-  // Follow the stored choice; with none, expand on wide screens and collapse on phones.
+  const landingActive = pathname === "/" && homeView === "landing";
+
+  // Entering the board from the landing starts with the sidebar collapsed.
+  useEffect(
+    () =>
+      subscribeHomeView((view) => {
+        setHomeViewState(view);
+        if (view === "browse" && pathname === "/") setCollapsed(true);
+      }),
+    [pathname],
+  );
+
   useEffect(() => {
+    if (pathname === "/" && homeView === "browse") setCollapsed(true);
+  }, [pathname, homeView]);
+
+  // The home board always starts with the rail closed; other pages follow the stored choice.
+  useEffect(() => {
+    if (pathname === "/") {
+      setCollapsed(true);
+      return;
+    }
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored === "true" || stored === "false") {
@@ -28,7 +52,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       // storage can be blocked; fall through to the viewport default
     }
     setCollapsed(!window.matchMedia("(min-width: 768px)").matches);
-  }, []);
+  }, [pathname]);
 
   // The board reads this value, so a collapsed rail gives it one more column.
   useEffect(() => {
@@ -64,7 +88,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         />
       </Suspense>
 
-      {!collapsed && (
+      {!landingActive && !collapsed && (
         <button
           type="button"
           tabIndex={-1}
@@ -75,9 +99,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
       )}
 
       <div
-        className={`min-h-full pl-16 transition-[padding-left] duration-200 ease-out ${
-          collapsed ? "md:pl-16" : "md:pl-60"
-        }`}
+        className={
+          landingActive
+            ? "min-h-full"
+            : `min-h-full pl-16 transition-[padding-left] duration-200 ease-out ${
+                collapsed ? "md:pl-16" : "md:pl-60"
+              }`
+        }
       >
         {children}
       </div>

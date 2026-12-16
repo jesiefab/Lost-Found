@@ -51,7 +51,7 @@ const KIND_FILTERS = [
 
 export default function MyReportsPage() {
   return (
-    <Suspense fallback={<p className="p-8 text-center text-sm text-paper/70">Loading…</p>}>
+    <Suspense fallback={<p className="p-8 text-center font-fredoka text-sm text-paper/70">Loading…</p>}>
       <MyReportsContent />
     </Suspense>
   );
@@ -127,7 +127,7 @@ function MyReportsContent() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: BOARD_BG }}>
+    <div className="min-h-screen font-fredoka" style={{ background: BOARD_BG }}>
       <header className="sticky top-0 z-40 border-b border-olive/15 bg-paper">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <h1 className="text-lg font-semibold tracking-tight">My reports</h1>

@@ -235,7 +235,7 @@ export default function ItemModal({
           if (event.target === event.currentTarget && backdropDown.current) onClose();
           backdropDown.current = false;
         }}
-        className="w-full max-w-[630px] rounded-xl border border-olive/20 bg-paper p-0 shadow-2xl backdrop:bg-olive-deep/50"
+        className="w-full max-w-[630px] rounded-xl border border-olive/20 bg-paper p-0 font-fredoka shadow-2xl backdrop:bg-olive-deep/50"
       >
         {item && (
           <div className="max-h-[88vh] overflow-y-auto px-5 py-4">
@@ -264,7 +264,7 @@ export default function ItemModal({
               </button>
             </div>
 
-            <h2 className="mt-2 font-serif text-[21px] font-bold leading-tight text-ink">
+            <h2 className="mt-2 font-fredoka text-[21px] font-bold leading-tight text-ink">
               {item.title}
             </h2>
 
@@ -275,7 +275,7 @@ export default function ItemModal({
             />
 
             {item.description && (
-              <p className="mt-3 whitespace-pre-line font-serif text-[14.5px] leading-[1.5] text-ink">
+              <p className="mt-3 whitespace-pre-line font-fredoka text-[14.5px] leading-[1.5] text-ink">
                 {item.description}
               </p>
             )}
@@ -283,19 +283,19 @@ export default function ItemModal({
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
               <div>
                 <p className={LABEL}>Category</p>
-                <p className="mt-0.5 font-serif text-[14px] text-ink">{item.category}</p>
+                <p className="mt-0.5 font-fredoka text-[14px] text-ink">{item.category}</p>
               </div>
               <div>
                 <p className={LABEL}>Location</p>
-                <p className="mt-0.5 font-serif text-[14px] text-ink">{item.location || "—"}</p>
+                <p className="mt-0.5 font-fredoka text-[14px] text-ink">{item.location || "—"}</p>
               </div>
               <div>
                 <p className={LABEL}>Date</p>
-                <p className="mt-0.5 font-serif text-[14px] text-ink">{item.date_iso}</p>
+                <p className="mt-0.5 font-fredoka text-[14px] text-ink">{item.date_iso}</p>
               </div>
               <div>
                 <p className={LABEL}>Status</p>
-                <p className="mt-0.5 font-serif text-[14px] text-ink">{item.status}</p>
+                <p className="mt-0.5 font-fredoka text-[14px] text-ink">{item.status}</p>
               </div>
             </div>
 
@@ -356,7 +356,7 @@ export default function ItemModal({
                 className="mt-3 rounded-lg border border-olive/15 bg-paper px-3 py-2.5"
               >
                 <p className={LABEL}>Private message to {item.reporter || "the reporter"}</p>
-                <p className="mt-1 font-serif text-[11.5px] leading-snug text-ink/50">
+                <p className="mt-1 font-fredoka text-[11.5px] leading-snug text-ink/50">
                   Only the two of you can read this — it stays out of the public comments.
                 </p>
                 <textarea
@@ -365,7 +365,7 @@ export default function ItemModal({
                   rows={3}
                   placeholder="Write a private message…"
                   aria-label={`Private message to ${item.reporter || "the reporter"}`}
-                  className="mt-2 w-full rounded-lg border border-olive/20 bg-cream px-3 py-2 font-serif text-[13.5px] text-ink placeholder:text-ink/40 focus:border-olive/40 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-olive/20 bg-cream px-3 py-2 font-fredoka text-[13.5px] text-ink placeholder:text-ink/40 focus:border-olive/40 focus:outline-none"
                 />
                 {messageError && (
                   <p className="mt-1.5 text-[11.5px] text-brick">{messageError}</p>
@@ -411,9 +411,9 @@ export default function ItemModal({
               </p>
 
               {comments.loading ? (
-                <p className="mt-2 font-serif text-[13px] text-ink/50">Loading comments…</p>
+                <p className="mt-2 font-fredoka text-[13px] text-ink/50">Loading comments…</p>
               ) : comments.count === 0 ? (
-                <p className="mt-2 font-serif text-[13px] text-ink/60">
+                <p className="mt-2 font-fredoka text-[13px] text-ink/60">
                   No comments yet — ask the poster a question below.
                 </p>
               ) : (
@@ -431,7 +431,7 @@ export default function ItemModal({
                           {new Date(comment.createdAt).toLocaleString()}
                         </span>
                       </div>
-                      <p className="mt-1 whitespace-pre-line font-serif text-[13.5px] leading-snug text-ink">
+                      <p className="mt-1 whitespace-pre-line font-fredoka text-[13.5px] leading-snug text-ink">
                         {comment.body}
                       </p>
                       {comment.canDelete && (
@@ -458,7 +458,7 @@ export default function ItemModal({
                       onChange={(event) => comments.setDraft(event.target.value)}
                       rows={3}
                       placeholder={`Comment as ${userName || "you"}…`}
-                      className="w-full rounded-lg border border-olive/20 bg-paper px-3 py-2 font-serif text-[13.5px] text-ink placeholder:text-ink/40 focus:border-olive/40 focus:outline-none"
+                      className="w-full rounded-lg border border-olive/20 bg-paper px-3 py-2 font-fredoka text-[13.5px] text-ink placeholder:text-ink/40 focus:border-olive/40 focus:outline-none"
                     />
                     {comments.error && (
                       <p className="mt-1.5 text-[11.5px] text-brick">{comments.error}</p>

@@ -4,8 +4,8 @@
   "private": true,
   "description": "Lost & found board with an indexed search, on Next.js + TypeScript.",
   "scripts": {
-    "dev": "bun scripts/db-setup.ts && next dev",
-    "build": "prisma generate && bun scripts/db-setup.ts && next build",
+    "dev": "bun scripts/db-setup.ts && next dev --webpack",
+    "build": "prisma generate && bun scripts/db-setup.ts && next build --webpack",
     "db:setup": "bun scripts/db-setup.ts",
     "start": "next start",
     "typecheck": "tsc --noEmit",

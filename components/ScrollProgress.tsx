@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
 
 /**
  * Thin line at the bottom of the browser. It grows as the page scrolls down
@@ -30,6 +32,13 @@ export default function ScrollProgress() {
       observer.disconnect();
     };
   }, []);
+
+  // The landing page is a single screen, so the progress line belongs to the board only.
+  const [view, setView] = useState<HomeView>(getHomeView);
+  useEffect(() => subscribeHomeView(setView), []);
+  const hideForLanding = usePathname() === "/" && view === "landing";
+
+  if (hideForLanding) return null;
 
   return (
     <div
