@@ -6,6 +6,7 @@ import type { Suggestion } from "@/lib/dsa/types";
 type Props = {
   query: string;
   onQuery: (value: string) => void;
+  onSearch?: () => void;
   suggestions: Suggestion[];
   suggestionNote: string;
   onPickSuggestion: (term: string) => void;
@@ -28,6 +29,7 @@ const STATUSES = ["open", "returned"] as const;
 export default function SearchBar({
   query,
   onQuery,
+  onSearch,
   suggestions,
   suggestionNote,
   onPickSuggestion,
@@ -68,12 +70,25 @@ export default function SearchBar({
       {/* The suggestions hang off the input's own box, so they match its width
           and not the wider row that also holds the Filters button. */}
       <div className="relative min-w-[12rem] flex-1">
+        <button
+          type="button"
+          onClick={() => onSearch?.()}
+          aria-label="Search"
+          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-olive/30"
+        >
+          <img
+            src="/magnifying-glass.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-4 w-4 rotate-12"
+          />
+        </button>
         <input
           id="search"
           type="search"
           autoComplete="off"
           placeholder="payong, carved handle, cellphone…"
-          className="field w-full"
+          className="field w-full pr-9"
           value={query}
           onChange={(event) => {
             onQuery(event.target.value);

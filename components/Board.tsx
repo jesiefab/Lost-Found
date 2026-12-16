@@ -392,6 +392,7 @@ export default function Board() {
             setQuery(value);
             setActiveChip(null);
           }}
+          onSearch={() => void runSearch()}
           kind={kind}
           onKind={setKind}
           category={category}
