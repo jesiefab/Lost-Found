@@ -4,7 +4,7 @@ import { BOARD_BG } from "@/lib/boardBackground";
 export default function NotFound() {
   return (
     <main
-      className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 py-12 text-center"
+      className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 py-12 text-center font-fredoka"
       style={{ background: BOARD_BG }}
     >
       {/* The illustration is transparent, so it sits straight on the backdrop. */}
@@ -16,7 +16,7 @@ export default function NotFound() {
         height={282.75}
         className="h-auto w-full max-w-[300px]"
       />
-      <p className="max-w-sm font-serif text-[13px] leading-[1.55] text-cream/70">
+      <p className="max-w-sm text-[13px] leading-[1.55] text-cream/70">
         The page you&apos;re looking for doesn&apos;t exist or has moved.
       </p>
       <Link

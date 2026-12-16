@@ -22,6 +22,7 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-sans-ui)", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["var(--font-serif-display)", "ui-serif", "Georgia", "serif"],
+        fredoka: ["var(--font-fredoka)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

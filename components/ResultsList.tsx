@@ -109,6 +109,14 @@ function Card({
   const meta = [item.category, item.location, item.date_iso, item.reporter ? `by ${item.reporter}` : ""]
     .filter(Boolean)
     .join(" · ");
+  const photos =
+    item.image_urls && item.image_urls.length > 0
+      ? item.image_urls
+      : item.image_url
+        ? [item.image_url]
+        : [];
+  const photoTile =
+    "h-full w-full rounded-none border-0 bg-[#e9e9e6]";
 
   return (
     <article
@@ -125,22 +133,63 @@ function Card({
         (exiting ? " hidden" : "")
       }
     >
-      {/* The photo runs edge to edge at the top; the text card below overlaps
-          its bottom edge and uses the full column width. */}
-      {item.image_url && (
+      {/* Photos run edge to edge at the top; the text card below overlaps
+          their bottom edge and uses the full column width. One photo fills
+          the block, two sit side by side, and more show two plus a "+N" tile. */}
+      {photos.length === 1 && (
         <ReportImage
-          src={item.image_url}
+          src={photos[0]}
           alt={`Photo attached to #${item.id}`}
           boxClassName="aspect-video rounded-[10px] border border-olive/20"
           className="h-full w-full object-cover"
           loadingClassName=""
         />
       )}
+      {photos.length === 2 && (
+        <div className="grid aspect-video grid-cols-2 grid-rows-1 gap-1 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
+          {photos.map((src, index) => (
+            <ReportImage
+              key={src}
+              src={src}
+              alt={`Photo ${index + 1} of #${item.id}`}
+              boxClassName={photoTile}
+              className="h-full w-full object-cover"
+              loadingClassName=""
+            />
+          ))}
+        </div>
+      )}
+      {photos.length >= 3 && (
+        <div className="grid aspect-[4/3] grid-cols-2 grid-rows-2 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
+          {photos.slice(0, 2).map((src, index) => (
+            <ReportImage
+              key={src}
+              src={src}
+              alt={`Photo ${index + 1} of #${item.id}`}
+              boxClassName={photoTile}
+              className="h-full w-full object-cover"
+              loadingClassName=""
+            />
+          ))}
+          <div className="relative col-span-2 h-full w-full overflow-hidden">
+            <ReportImage
+              src={photos[2]}
+              alt={`Photo 3 of #${item.id}`}
+              boxClassName={photoTile}
+              className="h-full w-full object-cover"
+              loadingClassName=""
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-3xl font-bold text-paper">
+              +{photos.length - 2}
+            </span>
+          </div>
+        </div>
+      )}
 
       <div
         className={
           "relative z-10 rounded-[10px] bg-cream p-4 " +
-          (item.image_url ? "-mt-3" : "")
+          (photos.length > 0 ? "-mt-3" : "")
         }
       >
         <div className="flex items-start gap-2">

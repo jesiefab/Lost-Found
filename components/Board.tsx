@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBoardScope, setBoardScope, subscribeBoardScope } from "@/lib/boardScope";
 import { BOARD_BG } from "@/lib/boardBackground";
+import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
@@ -94,7 +95,11 @@ export default function Board() {
   const [signedIn, setSignedIn] = useState(false);
   const [signedInUser, setSignedInUser] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [homeView, setHomeView] = useState<HomeView>(getHomeView);
+  const onLanding = homeView === "landing";
   const controller = useRef<AbortController | null>(null);
+
+  useEffect(() => subscribeHomeView(setHomeView), []);
 
   useEffect(() => {
     fetch("/api/auth/session")
@@ -452,23 +457,25 @@ export default function Board() {
         </section>
       </main>
 
-      <button
-        type="button"
-        onClick={() => {
-          if (signedIn) setReportOpen(true);
-          else void signInWithGoogle();
-        }}
-        title={signedIn ? undefined : "Sign in to report an item"}
-        className={
-          "fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-paper shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 " +
-          (signedIn ? "bg-red hover:bg-red-deep" : "bg-accent")
-        }
-      >
-        <span aria-hidden="true" className="text-base leading-none">
-          +
-        </span>
-        {signedIn ? "Report" : "sign in to report"}
-      </button>
+      {!onLanding && (
+        <button
+          type="button"
+          onClick={() => {
+            if (signedIn) setReportOpen(true);
+            else void signInWithGoogle();
+          }}
+          title={signedIn ? undefined : "Sign in to report an item"}
+          className={
+            "fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-paper shadow-[0_10px_28px_rgba(15,23,42,0.28)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 " +
+            (signedIn ? "bg-red hover:bg-red-deep" : "bg-accent")
+          }
+        >
+          <span aria-hidden="true" className="text-base leading-none">
+            +
+          </span>
+          {signedIn ? "Report" : "sign in to report"}
+        </button>
+      )}
 
       <ItemModal
         item={openItem}
@@ -490,7 +497,7 @@ export default function Board() {
         reporterDefault={signedInUser}
       />
 
-      {toast && (
+      {!onLanding && toast && (
         <div
           className={
             "fixed bottom-24 left-1/2 z-50 max-w-xl -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-lg " +
@@ -501,7 +508,7 @@ export default function Board() {
         </div>
       )}
 
-      {showScrollTop && (
+      {!onLanding && showScrollTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

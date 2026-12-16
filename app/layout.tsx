@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Fredoka, Instrument_Sans, Newsreader } from "next/font/google";
 import AppShell from "@/components/AppShell";
 import ClickSound from "@/components/ClickSound";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -18,6 +18,12 @@ const serif = Newsreader({
   variable: "--font-serif-display",
 });
 
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fredoka",
+});
+
 export const metadata: Metadata = {
   title: "Lost & Found — indexed search",
   icons: {
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`h-full ${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`h-full ${sans.variable} ${serif.variable} ${fredoka.variable}`}>
       <body className="min-h-full bg-paper font-sans text-ink antialiased">
         <ClickSound />
         <AppShell>

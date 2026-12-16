@@ -26,7 +26,7 @@ const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: "notifications", href: "/notifications", label: "Notifications" },
 ];
 
-const ICON_CLASS = "h-[18px] w-[18px] shrink-0";
+const ICON_CLASS = "h-5 w-5 shrink-0";
 
 function MenuIcon() {
   return (
@@ -53,7 +53,7 @@ function GearIcon() {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4 shrink-0"
+      className="h-[18px] w-[18px] shrink-0"
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="3.1" />
@@ -70,7 +70,7 @@ function PersonIcon() {
       stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
-      className="h-[18px] w-[18px] shrink-0"
+      className="h-5 w-5 shrink-0"
       aria-hidden="true"
     >
       <circle cx="12" cy="8.5" r="3.2" />
@@ -306,7 +306,7 @@ export default function Sidebar({
       id="app-sidebar"
       aria-label="Sidebar"
       style={{ background: "linear-gradient(180deg, rgb(var(--red)) 0%, rgb(var(--brick)) 55%, rgb(var(--red-deep)) 100%)" }}
-      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-olive/15 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
+      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-olive/15 font-fredoka shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
         }`}
     >
       <div
@@ -324,7 +324,7 @@ export default function Sidebar({
           <MenuIcon />
         </button>
         {!collapsed && (
-          <span className="truncate text-[13px] font-semibold tracking-wide text-paper">
+          <span className="truncate text-[15px] font-semibold tracking-wide text-paper">
             Lost &amp; Found
           </span>
         )}
@@ -339,7 +339,7 @@ export default function Sidebar({
               : item.key === "notifications"
                 ? unreadNotifications
                 : 0;
-          const className = `relative flex items-center gap-3 rounded-md py-2 text-[13px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70 ${collapsed ? "justify-center px-0" : "px-2.5"
+          const className = `relative flex items-center gap-3 rounded-md py-2.5 text-[14.5px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70 ${collapsed ? "justify-center px-0" : "px-2.5"
             } ${active
               ? "bg-paper/15 font-medium text-paper"
               : "text-paper/80 hover:bg-paper/10 hover:text-paper"
@@ -350,9 +350,9 @@ export default function Sidebar({
               {!collapsed && <span className="truncate">{item.label}</span>}
               {badge > 0 &&
                 (collapsed ? (
-                  <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-paper" />
+                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-paper" />
                 ) : (
-                  <span className="ml-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-paper px-1 text-[10px] font-semibold text-red-deep">
+                  <span className="ml-auto flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-paper px-1 text-[11px] font-semibold text-red-deep">
                     {badge > 9 ? "9+" : badge}
                   </span>
                 ))}
@@ -425,7 +425,7 @@ export default function Sidebar({
         <div ref={menuRef} className="relative">
           <div className={`flex items-center gap-2 rounded-lg p-1 ${collapsed ? "flex-col" : ""}`}>
             {user?.image ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-paper/50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-paper/50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={user.image}
@@ -435,7 +435,7 @@ export default function Sidebar({
                 />
               </span>
             ) : user ? (
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper/90 text-xs font-semibold text-red-deep ring-1 ring-paper/50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paper/90 text-[13px] font-semibold text-red-deep ring-1 ring-paper/50">
                 {initials}
               </span>
             ) : (
@@ -444,7 +444,7 @@ export default function Sidebar({
                 onClick={() => void signIn()}
                 aria-label="Sign in with Google"
                 title={collapsed ? "Sign in" : undefined}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper/20 text-paper ring-1 ring-paper/40 transition hover:bg-paper/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paper/20 text-paper ring-1 ring-paper/40 transition hover:bg-paper/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
               >
                 <PersonIcon />
               </button>
@@ -452,8 +452,8 @@ export default function Sidebar({
 
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-paper">{displayName}</p>
-                <p className="truncate text-[10px] text-paper/60">{subLabel}</p>
+                <p className="truncate text-[13px] font-medium text-paper">{displayName}</p>
+                <p className="truncate text-[11px] text-paper/60">{subLabel}</p>
               </div>
             )}
 
@@ -482,7 +482,7 @@ export default function Sidebar({
                     setMenuOpen(false);
                     void signOut();
                   }}
-                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-red-700 hover:bg-red-50"
+                  className="block w-full rounded px-2 py-1.5 text-left text-[13px] font-medium text-red-700 hover:bg-red-50"
                 >
                   Sign out
                 </button>
@@ -494,13 +494,13 @@ export default function Sidebar({
                     setMenuOpen(false);
                     void signIn();
                   }}
-                  className="block w-full rounded px-2 py-1.5 text-left text-xs font-medium text-ink/85 hover:bg-cream"
+                  className="block w-full rounded px-2 py-1.5 text-left text-[13px] font-medium text-ink/85 hover:bg-cream"
                 >
                   Sign in with Google
                 </button>
               )}
               {user?.email && (
-                <p className="truncate border-t border-olive/10 px-2 pb-1 pt-1.5 text-[10px] text-ink/40">
+                <p className="truncate border-t border-olive/10 px-2 pb-1 pt-1.5 text-[11px] text-ink/40">
                   {user.email}
                 </p>
               )}

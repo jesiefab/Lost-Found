@@ -1,5 +1,5 @@
-import Board from "@/components/Board";
+import HomeExperience from "@/components/HomeExperience";
 
 export default function Page() {
-  return <Board />;
+  return <HomeExperience />;
 }

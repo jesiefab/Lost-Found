@@ -22,6 +22,29 @@ if (!url) {
   process.exit(0);
 }
 
+function hostOf(connectionString: string): string {
+  try {
+    return new URL(connectionString).hostname;
+  } catch {
+    return "";
+  }
+}
+
+// A missing or unreachable database is not a reason to block `bun run dev`:
+// the board falls back to the committed snapshot. Only a reachable database
+// with the wrong schema should stop the start-up.
+const UNREACHABLE_CODES = new Set([
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "28P01",
+  "3D000",
+]);
+
 const client = new Client({ connectionString: url });
 
 try {
@@ -49,12 +72,22 @@ try {
   const state = rows[0];
   if (!state?.has_id || !state?.has_position || !state?.has_order_index) {
     console.error("db-setup: item_images is still the one-photo table", state);
-    process.exit(1);
+    process.exitCode = 1;
+  } else {
+    console.log("db-setup: item_images supports five ordered photos");
   }
-  console.log("db-setup: item_images supports five ordered photos");
 } catch (error) {
-  console.error(`db-setup: ${(error as Error).message}`);
-  process.exit(1);
+  const code = (error as NodeJS.ErrnoException).code;
+  const host = hostOf(url);
+  if (code && UNREACHABLE_CODES.has(code)) {
+    console.warn(
+      `db-setup: cannot reach the database${host ? ` at ${host}` : ""} (${code}). ` +
+        "Skipping the schema step; the board will use the snapshot fallback.",
+    );
+  } else {
+    console.error(`db-setup: ${(error as Error).message}`);
+    process.exitCode = 1;
+  }
 } finally {
   await client.end().catch(() => undefined);
 }

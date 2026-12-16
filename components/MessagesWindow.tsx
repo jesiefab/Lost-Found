@@ -258,7 +258,7 @@ export default function MessagesWindow({
       ref={dialogRef}
       onClose={handleDialogClose}
       aria-labelledby="messages-window-title"
-      className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
+      className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-olive/20 bg-paper p-0 font-fredoka shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >
       <section className="flex h-[min(72vh,600px)] flex-col md:flex-row">
         <aside
@@ -268,7 +268,7 @@ export default function MessagesWindow({
             <span className="text-brick">
               <MailIcon />
             </span>
-            <h1 id="messages-window-title" className="font-serif text-[16px] font-bold text-ink">
+            <h1 id="messages-window-title" className="font-fredoka text-[16px] font-bold text-ink">
               Messages
             </h1>
             <span className="ml-auto shrink-0 rounded-full bg-red/15 px-2 py-0.5 text-[10.5px] font-semibold text-brick">
@@ -288,11 +288,11 @@ export default function MessagesWindow({
 
           <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
             {!signedIn ? (
-              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-ink/50">
+              <p className="px-2 py-4 text-center font-fredoka text-[12px] leading-snug text-ink/50">
                 Sign in to see your conversations.
               </p>
             ) : visible.length === 0 ? (
-              <p className="px-2 py-4 text-center font-serif text-[12px] leading-snug text-ink/50">
+              <p className="px-2 py-4 text-center font-fredoka text-[12px] leading-snug text-ink/50">
                 {conversations.length === 0
                   ? "No conversations yet — open a post and message its poster."
                   : "No conversation matches that search."}
@@ -321,7 +321,7 @@ export default function MessagesWindow({
                             </span>
                           )}
                         </span>
-                        <span className="mt-0.5 block truncate font-serif text-[11.5px] text-ink/60">
+                        <span className="mt-0.5 block truncate font-fredoka text-[11.5px] text-ink/60">
                           {conversation.preview}
                         </span>
                         {aboutLabel(conversation.aboutItemId, aboutReports) && (
@@ -365,11 +365,11 @@ export default function MessagesWindow({
           {loading ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3">
               <LoadingSpinner />
-              <p className="font-serif text-[12px] text-ink/50">Loading messages…</p>
+              <p className="font-fredoka text-[12px] text-ink/50">Loading messages…</p>
             </div>
           ) : !signedIn ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-              <p className="max-w-[320px] font-serif text-[12.5px] leading-relaxed text-ink/60">
+              <p className="max-w-[320px] font-fredoka text-[12.5px] leading-relaxed text-ink/60">
                 Sign in with a @g.msuiit.edu.ph Google account to send and read private messages.
               </p>
               <button
@@ -382,7 +382,7 @@ export default function MessagesWindow({
             </div>
           ) : !activeToken ? (
             <div className="flex flex-1 items-center justify-center px-10 text-center">
-              <p className="max-w-[340px] font-serif text-[12.5px] leading-relaxed text-ink/50">
+              <p className="max-w-[340px] font-fredoka text-[12.5px] leading-relaxed text-ink/50">
                 {conversations.length === 0
                   ? "No conversations yet. Open a post, tap its poster, and message them from their profile."
                   : "Pick a conversation on the left to read it."}
@@ -392,11 +392,11 @@ export default function MessagesWindow({
             <>
               <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 py-4">
                 {loadingThread ? (
-                  <p className="py-6 text-center font-serif text-[12.5px] text-ink/50">
+                  <p className="py-6 text-center font-fredoka text-[12.5px] text-ink/50">
                     Loading thread…
                   </p>
                 ) : thread.length === 0 ? (
-                  <p className="py-6 text-center font-serif text-[12.5px] text-ink/50">
+                  <p className="py-6 text-center font-fredoka text-[12.5px] text-ink/50">
                     No messages yet — say hello.
                   </p>
                 ) : (
@@ -441,7 +441,7 @@ export default function MessagesWindow({
                               <div
                                 className={`pointer-events-none absolute -bottom-3 w-fit max-w-[88%] rounded-2xl border border-olive/15 bg-paper px-3 py-1.5 shadow-[0_6px_16px_rgba(30,22,10,0.18)]`}
                               >
-                                <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug text-ink">
+                                <p className="whitespace-pre-wrap font-fredoka text-[13px] leading-snug text-ink">
                                   {message.body}
                                 </p>
                                 <p className="mt-0.5 text-[10px] text-ink/40">
@@ -457,7 +457,7 @@ export default function MessagesWindow({
                                   : "border border-olive/15 bg-paper text-ink"
                               }`}
                             >
-                              <p className="whitespace-pre-wrap font-serif text-[13px] leading-snug">
+                              <p className="whitespace-pre-wrap font-fredoka text-[13px] leading-snug">
                                 {message.body}
                               </p>
                               <p
