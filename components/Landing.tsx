@@ -1,18 +1,33 @@
-export default function Landing() {
+import { BOARD_BG } from "@/lib/boardBackground";
+import LandingSearch from "./LandingSearch";
+
+type Props = {
+  onSearch: () => void;
+};
+
+export default function Landing({ onSearch }: Props) {
   return (
     <section id="landing" className="landing" aria-label="MSU-IIT Lost and Found">
-      <header className="landing-topbar">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/landing/logo.svg"
-          alt="Lost and Found cat mascot peeking out of a box"
-          className="landing-logo"
-          draggable={false}
-        />
-        <p className="landing-kicker">a university-based lost and found digital hub</p>
+      <header className="landing-top">
+        <div className="landing-logo-clip" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/landing/logo.svg"
+            alt=""
+            className="landing-logo"
+            draggable={false}
+          />
+        </div>
+
+        <LandingSearch onSearchAction={onSearch} />
+
+        <h1 className="landing-title">
+          <span className="landing-title-top">MSU - IIT’s</span>
+          <span className="landing-title-main">LOST AND FOUND</span>
+        </h1>
       </header>
 
-      <div className="landing-hero">
+      <div className="landing-scene" style={{ background: BOARD_BG }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/campus.svg"
@@ -22,27 +37,7 @@ export default function Landing() {
           draggable={false}
         />
 
-        <h1 className="landing-title">
-          <span className="landing-title-top">MSU - IIT’s</span>
-          <span className="landing-title-card">
-            <span>LOST</span>
-            <span>AND</span>
-            <span>FOUND</span>
-          </span>
-        </h1>
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/landing/mascot.svg"
-          alt="Lost and Found cat mascot holding a magnifying glass"
-          className="landing-mascot"
-          draggable={false}
-        />
-
-        <p className="landing-tagline">
-          <span>EVERY LOST ITEM DESERVES</span>
-          <span>A WAY HOME!</span>
-        </p>
+        <p className="landing-tagline">EVERY LOST ITEM DESERVES A WAY HOME!</p>
 
         <p className="landing-copy">
           Lost &amp; Found is a dedicated digital hub for the MSU-IIT community, bringing
@@ -51,6 +46,14 @@ export default function Landing() {
           the way, members of the IIT community can easily post, browse, and search
           listings—because every lost item deserves a way home!
         </p>
+
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/landing/mascot.svg"
+          alt="Lost and Found cat mascot holding a magnifying glass"
+          className="landing-mascot"
+          draggable={false}
+        />
       </div>
     </section>
   );
