@@ -306,7 +306,7 @@ export default function Sidebar({
       id="app-sidebar"
       aria-label="Sidebar"
       style={{ background: "linear-gradient(180deg, rgb(var(--red)) 0%, rgb(var(--brick)) 55%, rgb(var(--red-deep)) 100%)" }}
-      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden border-r border-olive/15 font-fredoka shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
+      className={`fixed inset-y-0 left-0 z-50 flex flex-col overflow-visible border-r border-olive/15 shadow-[4px_0_24px_rgba(15,23,42,0.12)] transition-[width] duration-200 ease-out ${collapsed ? "w-16" : "w-60"
         }`}
     >
       <div
