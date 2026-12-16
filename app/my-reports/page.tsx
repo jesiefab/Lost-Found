@@ -223,24 +223,17 @@ function MyReportsContent() {
                 )}
 
                 <div className="relative z-10 mt-2 flex flex-wrap gap-1.5">
-                  {!item.mine && (
-                    <button
-                      type="button"
-                      onClick={() => void markStatus(item, "claimed")}
-                      className="rounded border border-olive/25 px-2 py-0.5 text-[11px] font-medium text-ink/75 hover:bg-cream"
-                    >
-                      I think this is mine
-                    </button>
-                  )}
                   {item.mine && (
                     <>
-                      <button
-                        type="button"
-                        onClick={() => void markStatus(item, "returned")}
-                        className="rounded border border-olive/25 px-2 py-0.5 text-[11px] font-medium text-ink/75 hover:bg-cream"
-                      >
-                        Returned
-                      </button>
+                      {item.status !== "returned" && (
+                        <button
+                          type="button"
+                          onClick={() => void markStatus(item, "returned")}
+                          className="rounded border border-olive/25 px-2 py-0.5 text-[11px] font-medium text-ink/75 hover:bg-cream"
+                        >
+                          Returned
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => void removeItem(item)}

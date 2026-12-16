@@ -388,12 +388,24 @@ export async function deleteComment(
   }
 }
 
-export async function claimItem(itemId: number): Promise<Item> {
+export async function hasClaimNotice(
+  itemId: number,
+  actorToken: string,
+  recipientToken: string,
+): Promise<boolean> {
   try {
-    const updated = await run(
-      prisma.item.update({ where: { id: BigInt(itemId) }, data: { status: "claimed" } }),
+    const found = await run(
+      prisma.notification.findFirst({
+        where: {
+          type: "claim",
+          itemId: BigInt(itemId),
+          actorToken,
+          recipientToken,
+        },
+        select: { id: true },
+      }),
     );
-    return prismaToItem(updated);
+    return found !== null;
   } catch (error) {
     throw toStoreError(error);
   }

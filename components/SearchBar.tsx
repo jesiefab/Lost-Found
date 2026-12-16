@@ -23,7 +23,7 @@ type Props = {
 
 const KINDS = ["lost", "found"] as const;
 const CATEGORIES = ["Things", "Electronics", "ID", "Other"] as const;
-const STATUSES = ["open", "claimed", "returned"] as const;
+const STATUSES = ["open", "returned"] as const;
 
 export default function SearchBar({
   query,

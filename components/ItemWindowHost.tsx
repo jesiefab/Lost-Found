@@ -115,9 +115,12 @@ export default function ItemWindowHost() {
       try {
         const data = (await api(`/api/items/${target.id}/claim`, {
           method: "POST",
-        })) as { item: PublicItem };
-        setItem({ ...data.item, mine: Boolean(target.mine) });
-        showToast(`#${target.id} marked claimed`);
+        })) as { alreadyNotified?: boolean };
+        showToast(
+          data.alreadyNotified
+            ? `You already notified the reporter for #${target.id}`
+            : `Reporter notified for #${target.id}`,
+        );
       } catch (error) {
         if ((error as Error).message.toLowerCase().includes("sign in")) {
           showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");

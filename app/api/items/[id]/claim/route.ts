@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
-import { toPublic } from "@/lib/dsa/types";
 import { errorResponse, itemId, json } from "@/lib/http";
-import { claimItem, getItem, insertNotification } from "@/lib/store";
+import { getItem, hasClaimNotice, insertNotification } from "@/lib/store";
 import { StoreError } from "@/lib/store/types";
 
 export const dynamic = "force-dynamic";
@@ -25,26 +24,31 @@ export async function POST(_request: Request, { params }: Context): Promise<Resp
     if (item.kind === "lost") {
       return json({ error: "lost reports cannot be claimed" }, 400);
     }
-
-    const wasClaimed = item.status === "claimed";
-    const updated = await claimItem(targetId);
-
-    if (!wasClaimed && item.ownerToken && item.ownerToken !== userId) {
-      try {
-        await insertNotification({
-          recipientToken: item.ownerToken,
-          type: "claim",
-          itemId: targetId,
-          actorToken: userId,
-          actorName: session.user?.name ?? session.user?.email ?? userId,
-          message: `${session.user?.name ?? session.user?.email ?? "Someone"} thinks item #${targetId} “${item.title}” is theirs`,
-        });
-      } catch {
-        // notification failure must not fail the claim
-      }
+    if (item.status === "returned") {
+      return json({ error: "this report is already marked returned" }, 400);
+    }
+    if (!item.ownerToken) {
+      return json({ error: "this report has no reporter to notify" }, 400);
+    }
+    if (item.ownerToken === userId) {
+      return json({ error: "you cannot claim your own report" }, 400);
     }
 
-    return json({ item: toPublic(updated) });
+    const alreadyNotified = await hasClaimNotice(targetId, userId, item.ownerToken);
+    if (alreadyNotified) {
+      return json({ ok: true, alreadyNotified: true });
+    }
+
+    await insertNotification({
+      recipientToken: item.ownerToken,
+      type: "claim",
+      itemId: targetId,
+      actorToken: userId,
+      actorName: session.user?.name ?? session.user?.email ?? userId,
+      message: `${session.user?.name ?? session.user?.email ?? "Someone"} thinks item #${targetId} “${item.title}” is theirs`,
+    });
+
+    return json({ ok: true, alreadyNotified: false });
   } catch (error) {
     return errorResponse(error);
   }

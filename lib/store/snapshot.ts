@@ -134,13 +134,14 @@ export function memoryDeleteImages(itemId: number): void {
   memorySaveImages(itemId, []);
 }
 
-export function memoryClaimItem(itemId: number): Item {
-  const map = ensureMemory();
-  const item = map.get(itemId);
-  if (!item) throw new StoreError("not_found", `item ${itemId} does not exist`);
-  const updated = { ...item, status: "claimed" as Item["status"] };
-  map.set(itemId, updated);
-  return updated;
+export function memoryHasClaimNotice(itemId: number, actorToken: string, recipientToken: string): boolean {
+  return notificationMemory.some(
+    (n) =>
+      n.type === "claim" &&
+      n.itemId === itemId &&
+      n.actorToken === actorToken &&
+      n.recipientToken === recipientToken,
+  );
 }
 
 // -- notifications (in-memory, for the offline demo / degraded reads) ------

@@ -14,7 +14,7 @@
 
 import type { Comment, Item, Message, Notification, NotificationType } from "../dsa/types";
 import {
-  claimItem as prismaClaimItem,
+  hasClaimNotice as prismaHasClaimNotice,
   clearSamples as prismaClearSamples,
   countUnreadMessages as prismaCountUnreadMessages,
   countUnreadNotifications as prismaCountUnreadNotifications,
@@ -42,7 +42,7 @@ import {
 } from "./prisma";
 import {
   SNAPSHOT_META,
-  memoryClaimItem,
+  memoryHasClaimNotice,
   memoryClearSamples,
   memoryCountUnreadNotifications,
   memoryDelete,
@@ -269,12 +269,20 @@ export async function deleteComment(
   }
 }
 
-export async function claimItem(itemId: number): Promise<Item> {
-  if (snapshotMode()) return memoryClaimItem(itemId);
+export async function hasClaimNotice(
+  itemId: number,
+  actorToken: string,
+  recipientToken: string,
+): Promise<boolean> {
+  if (snapshotMode()) return memoryHasClaimNotice(itemId, actorToken, recipientToken);
   try {
-    return await prismaClaimItem(itemId);
+    return await prismaHasClaimNotice(itemId, actorToken, recipientToken);
   } catch (error) {
-    return refuseWrite(error) as never;
+    const se = error as StoreError;
+    if (se instanceof StoreError && se.code === "unavailable") {
+      return memoryHasClaimNotice(itemId, actorToken, recipientToken);
+    }
+    throw error;
   }
 }
 

@@ -251,10 +251,12 @@ export default function Board() {
       try {
         const data = (await api(`/api/items/${item.id}/claim`, {
           method: "POST",
-        })) as { item: PublicItem };
-        showToast(`#${item.id} marked claimed`);
-        applyOpenItem(data.item, Boolean(item.mine));
-        void runSearch();
+        })) as { alreadyNotified?: boolean };
+        showToast(
+          data.alreadyNotified
+            ? `You already notified the reporter for #${item.id}`
+            : `Reporter notified for #${item.id}`,
+        );
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) {
           showToast("Sign in with a @g.msuiit.edu.ph Google account", "error");
@@ -264,7 +266,7 @@ export default function Board() {
         showToast((error as Error).message, "error");
       }
     },
-    [runSearch, showToast],
+    [showToast],
   );
 
   const removeItem = useCallback(
@@ -381,7 +383,9 @@ export default function Board() {
         style={{ background: BOARD_BG }}
       />
 
-      <section className="mx-auto max-w-7xl px-4 pt-4">
+      {/* Stays at the top of the screen while the cards scroll under it. */}
+      <div className="sticky top-0 z-30 border-b border-paper/10 bg-olive-deep/90 backdrop-blur">
+      <section className="mx-auto max-w-7xl px-4 py-3">
         <SearchBar
           query={query}
           onQuery={(value) => {
@@ -406,6 +410,7 @@ export default function Board() {
           }}
         />
       </section>
+      </div>
 
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">

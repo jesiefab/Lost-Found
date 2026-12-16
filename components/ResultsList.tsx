@@ -179,9 +179,11 @@ function Card({
               className="h-full w-full object-cover"
               loadingClassName=""
             />
-            <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-3xl font-bold text-paper">
-              +{photos.length - 2}
-            </span>
+            {photos.length > 3 && (
+              <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-4xl font-bold text-paper">
+                +{photos.length - 3}
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -232,7 +234,7 @@ function Card({
         )}
 
         <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
-          {!item.mine && item.kind !== "lost" && (
+          {!item.mine && item.kind !== "lost" && item.status !== "returned" && (
             <Action label="I think this is mine" onClick={() => onClaim(item)} />
           )}
           {item.mine && (
