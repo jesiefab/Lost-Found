@@ -19,6 +19,7 @@ type Props = {
   onFrom: (value: string) => void;
   sort: string;
   onSort: (value: string) => void;
+    scrolled?: boolean;
 };
 
 const KINDS = ["lost", "found"] as const;
@@ -41,10 +42,14 @@ export default function SearchBar({
   onFrom,
   sort,
   onSort,
+    scrolled = false,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+    const blend = scrolled
+    ? "!bg-white"
+    : "!border-white/40 !bg-white/15 !text-white backdrop-blur-sm placeholder:!text-white/70";
 
   useEffect(() => {
     if (!open && !suggestOpen) return;
@@ -73,7 +78,7 @@ export default function SearchBar({
           type="search"
           autoComplete="off"
           placeholder="payong, carved handle, cellphone…"
-          className="field w-full"
+          className={`field w-full transition-colors duration-300 ${blend}`}
           value={query}
           onChange={(event) => {
             onQuery(event.target.value);
@@ -151,7 +156,7 @@ export default function SearchBar({
           setOpen((value) => !value);
           setSuggestOpen(false);
         }}
-        className="field shrink-0"
+        className={`field shrink-0 transition-colors duration-300 ${blend}`}
         aria-expanded={open}
         aria-controls="filters-panel"
       >

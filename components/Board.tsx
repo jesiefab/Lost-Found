@@ -73,6 +73,14 @@ async function signInWithGoogle() {
 
 
 export default function Board() {
+    const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<string>(() => getBoardScope().kind);
   // My Finds / My Losts narrow the board to the signed-in user's own reports.
@@ -381,8 +389,16 @@ export default function Board() {
         style={{ background: BOARD_BG }}
       />
 
-      <section className="mx-auto max-w-7xl px-4 pt-4">
+      <div className="sticky top-0 z-30">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white/90 to-transparent transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      <section className="relative mx-auto max-w-7xl px-4 pb-6 pt-4">
         <SearchBar
+        scrolled={scrolled}
           query={query}
           onQuery={(value) => {
             setQuery(value);
@@ -405,7 +421,7 @@ export default function Board() {
             setActiveChip(null);
           }}
         />
-      </section>
+      </section></div>
 
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">
