@@ -421,7 +421,7 @@ export default function Board() {
       <div className="sticky top-0 z-30">
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white/90 to-transparent transition-opacity duration-300 ${
+          className={`board-top-haze pointer-events-none absolute inset-0 transition-opacity duration-300 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />

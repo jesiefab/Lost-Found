@@ -15,6 +15,9 @@
   --red: 179 33 47;
   --red-deep: 140 21 35;
   --brick: 163 42 37;
+  /* Warm haze shared by the landing bottom and the board top. */
+  --page-haze: 255 255 255;
+  --page-haze-opacity: 0.85;
   color-scheme: light;
 }
 
@@ -416,14 +419,33 @@ body::-webkit-scrollbar {
       rgba(95, 55, 40, 0.5) 47%,
       rgba(110, 65, 48, 0.58) 60%,
       rgba(170, 122, 108, 0.56) 72%,
-      rgba(205, 170, 162, 0.62) 80%,
-      rgba(218, 194, 188, 0.88) 100%
+      rgba(205, 170, 162, 0.68) 82%,
+      rgb(var(--page-haze) / var(--page-haze-opacity)) 100%
+    ),
+    /* Olive base under the soften white, so the landing's last pixel matches
+       the board's top fade (white at the same opacity over the olive board). */
+    linear-gradient(
+      180deg,
+      rgb(51 64 42 / 0) 82%,
+      rgb(51 64 42) 100%
     ),
     radial-gradient(
       60% 55% at 50% 0%,
       rgba(52, 38, 22, 0.46) 0%,
       rgba(52, 38, 22, 0) 75%
     );
+}
+
+/* Top fade on the board: begins with the exact haze color at the landing's
+   bottom edge, then dissolves into the olive board background. */
+.board-top-haze {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--page-haze) / var(--page-haze-opacity)) 0%,
+    rgb(var(--page-haze) / 0.8) 38%,
+    rgb(var(--page-haze) / 0.5) 68%,
+    rgb(var(--page-haze) / 0) 100%
+  );
 }
 
 .landing-tagline {
