@@ -74,13 +74,13 @@ export default function SearchBar({
           type="button"
           onClick={() => onSearch?.()}
           aria-label="Search"
-          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded opacity-70 transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-olive/30"
+          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md border border-olive/30 bg-paper/90 opacity-90 shadow-sm transition hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-olive/30"
         >
           <img
             src="/magnifying-glass.svg"
             alt=""
             aria-hidden="true"
-            className="h-4 w-4 rotate-12"
+            className="h-5 w-5 rotate-12"
           />
         </button>
         <input
@@ -88,7 +88,7 @@ export default function SearchBar({
           type="search"
           autoComplete="off"
           placeholder="payong, carved handle, cellphone…"
-          className="field w-full pr-9"
+          className="field w-full pr-12"
           value={query}
           onChange={(event) => {
             onQuery(event.target.value);
