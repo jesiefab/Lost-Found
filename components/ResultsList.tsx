@@ -202,7 +202,6 @@ function Card({
               onClick={() => onOpen(item)}
               className="text-left hover:underline"
             >
-              {item.title}
             </button>
           </h3>
           <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink/55">
@@ -218,6 +217,10 @@ function Card({
             </button>
           </span>
         </div>
+
+        <h3 className="mt-1.5 min-w-0 flex-1 text-[15px] font-bold leading-snug text-ink">
+            {item.title}
+        </h3>
 
         <p className="mt-1.5 font-serif text-[12.5px] leading-snug text-ink/60">{meta}</p>
 
