@@ -146,7 +146,7 @@ function Card({
         />
       )}
       {photos.length === 2 && (
-        <div className="grid aspect-video grid-cols-2 grid-rows-1 gap-1 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
+        <div className="grid aspect-video grid-cols-2 grid-rows-1 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
           {photos.map((src, index) => (
             <ReportImage
               key={src}
@@ -179,9 +179,11 @@ function Card({
               className="h-full w-full object-cover"
               loadingClassName=""
             />
-            <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-3xl font-bold text-paper">
-              +{photos.length - 2}
-            </span>
+            {photos.length > 3 && (
+              <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-4xl font-bold text-paper">
+                +{photos.length - 3}
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -200,7 +202,6 @@ function Card({
               onClick={() => onOpen(item)}
               className="text-left hover:underline"
             >
-              {item.title}
             </button>
           </h3>
           <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink/55">
@@ -217,6 +218,10 @@ function Card({
           </span>
         </div>
 
+        <h3 className="mt-1.5 min-w-0 flex-1 text-[15px] font-bold leading-snug text-ink">
+            {item.title}
+        </h3>
+
         <p className="mt-1.5 font-serif text-[12.5px] leading-snug text-ink/60">{meta}</p>
 
         {item.description && (
@@ -232,7 +237,7 @@ function Card({
         )}
 
         <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
-          {!item.mine && item.kind !== "lost" && (
+          {!item.mine && item.kind !== "lost" && item.status !== "returned" && (
             <Action label="I think this is mine" onClick={() => onClaim(item)} />
           )}
           {item.mine && (

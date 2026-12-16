@@ -2,9 +2,10 @@
 
 - Date: 2026-11-26
 - Course: CCC121 (data structures & algorithms project)
-- Stack: Next.js (App Router) + TypeScript on Vercel, Supabase Postgres, Tailwind CSS
-- Status: approved — revision 2, implementation not started
+- Stack: Next.js (App Router) + TypeScript, Postgres via Prisma, Tailwind CSS
+- Status: implemented — revision 3 (2026-12-16)
 - Revision 2 (2026-11-26): Python and Flask removed, one TypeScript runtime, binary search tree added.
+- Revision 3 (2026-12-16): storage moved from Supabase REST to Prisma + Postgres; Google sign-in added (see `2026-12-04-msuiit-auth-design.md`); up to 5 photos per report; comments, private messages, and notifications added; item status reduced to `open` / `returned` (`claimed` removed — "I think this is mine" now sends a claim notice only); sample rows each carry a placeholder photo; banner added. The DSA layer (`lib/dsa/`) is unchanged.
 
 ## Intent and why
 
@@ -30,7 +31,7 @@ This revision changes the **stack**, not the feature. Every behaviour the previo
 
 ### Out of scope
 
-Accounts, sign-in, roles, image upload, moderation queues, notifications, real-time push, a mobile app, multi-campus tenancy, a long-running server, a search library (no Lunr, no Fuse, no Postgres FTS), fuzzy typo correction, stemming.
+Roles, moderation queues, real-time push, a mobile app, multi-campus tenancy, a long-running server, a search library (no Lunr, no Fuse, no Postgres FTS), fuzzy typo correction, stemming. (Sign-in, image upload, and notifications were added in revision 3.)
 
 ### Removed in this revision
 
@@ -87,7 +88,7 @@ The availability finder was runner-up: the strongest structure-versus-naive cont
 
 - **Next.js App Router + TypeScript.** One `next build` produces the page, the components and the route handlers. Pin the current stable Next.js at install; no framework-specific tricks are relied on beyond route handlers and one server component.
 - **Server-side search.** `GET /api/search` builds the engine from the rows and answers; the browser holds no index and no corpus. That is what makes the panel's numbers real rather than a client-side re-enactment.
-- **Supabase Postgres over the REST data API**, called with plain `fetch` and a 5 s `AbortSignal.timeout` — not `@supabase/supabase-js`. The app needs four verbs on one table, and the SDK is a wrapper around the same HTTP; skipping it removes a dependency and keeps the timeout and the error mapping ours.
+- **Postgres via Prisma** (`@prisma/client` + `@prisma/adapter-pg`). Reads/writes go through `lib/store/prisma.ts`; a 5 s timeout bounds every call so `readBoard` can fall back to the snapshot. (Revision 2 used Supabase REST; revision 3 replaced it.)
 - **Tailwind v3 via PostCSS** (`app/globals.css` holds the directives; `tailwind.config.js` content points at `app/` and `components/`). No separate CSS script, no committed stylesheet.
 - **Vercel**, the existing host and the existing environment variables. No host migration, no new secrets.
 
@@ -105,7 +106,7 @@ export type Item = {
   category: string;      // umbrella | id | phone | bag | paper | other
   location: string;
   dateIso: string;       // reported date, drives browse order
-  status: "open" | "claimed" | "returned";
+  status: "open" | "returned";  // "claimed" removed in revision 3
   reporter: string;
   tags: string[];
   isSample: boolean;
@@ -268,7 +269,7 @@ The failure this project refuses to accept: the room's wifi dies, or the free-ti
 | Framework preset | Next.js (auto-detected from `package.json`) |
 | Build command | `next build` (default) |
 | Runtime | Node 24 (`engines`), same major as local |
-| Environment variables | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` |
+| Environment variables | `DATABASE_URL`, `AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
 | `vercel.json` | not needed |
 | `STORE` | **not set on Vercel** — the deployed app is always database-first, with the fixture as fallback |
 

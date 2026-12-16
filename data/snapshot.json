@@ -2,7 +2,7 @@
   "seed_version": "lost-found-seed-v1",
   "seed": 20261123,
   "count": 500,
-  "sha256": "238c6e8cc516cf584991a946e1742d287c0ec237c955cc7f38a190fbbd6d5fbc",
+  "sha256": "0c3d20f1deeb79653bad84a5fe2b105533467a3aafc74e0c031db5f974ba0204",
   "rows": [
     {
       "id": 1,
@@ -16,7 +16,9 @@
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-001"
+      "owner_token": "sample-001",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 2,
@@ -30,7 +32,9 @@
       "reporter": "denden",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-002"
+      "owner_token": "sample-002",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 3,
@@ -46,7 +50,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-003"
+      "owner_token": "sample-003",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 4,
@@ -60,7 +66,9 @@
       "reporter": "ate shai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-004"
+      "owner_token": "sample-004",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 5,
@@ -70,7 +78,7 @@
       "category": "phone",
       "location": "back gate",
       "date_iso": "2026-09-24",
-      "status": "claimed",
+      "status": "open",
       "reporter": "paolo",
       "tags": [
         "lost",
@@ -78,7 +86,9 @@
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-005"
+      "owner_token": "sample-005",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 6,
@@ -92,7 +102,9 @@
       "reporter": "chesca",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-006"
+      "owner_token": "sample-006",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 7,
@@ -106,7 +118,9 @@
       "reporter": "karlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-007"
+      "owner_token": "sample-007",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 8,
@@ -116,11 +130,13 @@
       "category": "id",
       "location": "beside the water dispenser",
       "date_iso": "2026-09-30",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-008"
+      "owner_token": "sample-008",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 9,
@@ -137,7 +153,9 @@
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-009"
+      "owner_token": "sample-009",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 10,
@@ -147,14 +165,16 @@
       "category": "id",
       "location": "admin building",
       "date_iso": "2026-10-02",
-      "status": "claimed",
+      "status": "open",
       "reporter": "renzo",
       "tags": [
         "tumbler",
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-010"
+      "owner_token": "sample-010",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 11,
@@ -164,13 +184,15 @@
       "category": "id",
       "location": "elevator lobby",
       "date_iso": "2026-10-03",
-      "status": "claimed",
+      "status": "open",
       "reporter": "abby",
       "tags": [
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-011"
+      "owner_token": "sample-011",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 12,
@@ -186,7 +208,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-012"
+      "owner_token": "sample-012",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 13,
@@ -204,7 +228,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-013"
+      "owner_token": "sample-013",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 14,
@@ -220,7 +246,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-014"
+      "owner_token": "sample-014",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 15,
@@ -230,7 +258,7 @@
       "category": "bag",
       "location": "avr",
       "date_iso": "2026-09-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jp",
       "tags": [
         "unclaimed",
@@ -238,7 +266,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-015"
+      "owner_token": "sample-015",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 16,
@@ -254,7 +284,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-016"
+      "owner_token": "sample-016",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 17,
@@ -272,7 +304,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-017"
+      "owner_token": "sample-017",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 18,
@@ -290,7 +324,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-018"
+      "owner_token": "sample-018",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 19,
@@ -307,7 +343,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-019"
+      "owner_token": "sample-019",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 20,
@@ -321,7 +359,9 @@
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-020"
+      "owner_token": "sample-020",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 21,
@@ -335,7 +375,9 @@
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-021"
+      "owner_token": "sample-021",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 22,
@@ -345,13 +387,15 @@
       "category": "phone",
       "location": "jeepney stop",
       "date_iso": "2026-09-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jr",
       "tags": [
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-022"
+      "owner_token": "sample-022",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 23,
@@ -368,7 +412,9 @@
         "ID"
       ],
       "is_sample": true,
-      "owner_token": "sample-023"
+      "owner_token": "sample-023",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 24,
@@ -384,7 +430,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-024"
+      "owner_token": "sample-024",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 25,
@@ -394,14 +442,16 @@
       "category": "other",
       "location": "gym lobby",
       "date_iso": "2026-08-19",
-      "status": "claimed",
+      "status": "open",
       "reporter": "joy",
       "tags": [
         "susi",
         "puti"
       ],
       "is_sample": true,
-      "owner_token": "sample-025"
+      "owner_token": "sample-025",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 26,
@@ -415,7 +465,9 @@
       "reporter": "paolo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-026"
+      "owner_token": "sample-026",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 27,
@@ -432,7 +484,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-027"
+      "owner_token": "sample-027",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 28,
@@ -442,13 +496,15 @@
       "category": "other",
       "location": "canteen table 12",
       "date_iso": "2026-11-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-028"
+      "owner_token": "sample-028",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 29,
@@ -462,7 +518,9 @@
       "reporter": "tintin",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-029"
+      "owner_token": "sample-029",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 30,
@@ -472,13 +530,15 @@
       "category": "paper",
       "location": "bike rack",
       "date_iso": "2026-08-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-030"
+      "owner_token": "sample-030",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 31,
@@ -495,7 +555,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-031"
+      "owner_token": "sample-031",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 32,
@@ -511,7 +573,9 @@
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-032"
+      "owner_token": "sample-032",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 33,
@@ -529,7 +593,9 @@
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-033"
+      "owner_token": "sample-033",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 34,
@@ -546,7 +612,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-034"
+      "owner_token": "sample-034",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 35,
@@ -564,7 +632,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-035"
+      "owner_token": "sample-035",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 36,
@@ -580,7 +650,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-036"
+      "owner_token": "sample-036",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 37,
@@ -590,13 +662,15 @@
       "category": "umbrella",
       "location": "printing shop",
       "date_iso": "2026-09-11",
-      "status": "claimed",
+      "status": "open",
       "reporter": "karlo",
       "tags": [
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-037"
+      "owner_token": "sample-037",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 38,
@@ -606,11 +680,13 @@
       "category": "id",
       "location": "flagpole",
       "date_iso": "2026-09-22",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-038"
+      "owner_token": "sample-038",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 39,
@@ -624,7 +700,9 @@
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-039"
+      "owner_token": "sample-039",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 40,
@@ -640,7 +718,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-040"
+      "owner_token": "sample-040",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 41,
@@ -654,7 +734,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-041"
+      "owner_token": "sample-041",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 42,
@@ -668,7 +750,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-042"
+      "owner_token": "sample-042",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 43,
@@ -684,7 +768,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-043"
+      "owner_token": "sample-043",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 44,
@@ -698,7 +784,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-044"
+      "owner_token": "sample-044",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 45,
@@ -708,14 +796,16 @@
       "category": "umbrella",
       "location": "canteen line",
       "date_iso": "2026-08-11",
-      "status": "claimed",
+      "status": "open",
       "reporter": "che",
       "tags": [
         "calculator",
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-045"
+      "owner_token": "sample-045",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 46,
@@ -731,7 +821,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-046"
+      "owner_token": "sample-046",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 47,
@@ -745,7 +837,9 @@
       "reporter": "lala",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-047"
+      "owner_token": "sample-047",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 48,
@@ -759,7 +853,9 @@
       "reporter": "camille",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-048"
+      "owner_token": "sample-048",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 49,
@@ -769,13 +865,15 @@
       "category": "phone",
       "location": "chapel entrance",
       "date_iso": "2026-10-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jr",
       "tags": [
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-049"
+      "owner_token": "sample-049",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 50,
@@ -789,7 +887,9 @@
       "reporter": "gelo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-050"
+      "owner_token": "sample-050",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 51,
@@ -803,7 +903,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-051"
+      "owner_token": "sample-051",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 52,
@@ -819,7 +921,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-052"
+      "owner_token": "sample-052",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 53,
@@ -829,7 +933,7 @@
       "category": "bag",
       "location": "quadrangle",
       "date_iso": "2026-08-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bryan",
       "tags": [
         "lanyard",
@@ -837,7 +941,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-053"
+      "owner_token": "sample-053",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 54,
@@ -847,14 +953,16 @@
       "category": "other",
       "location": "main gate",
       "date_iso": "2026-10-30",
-      "status": "claimed",
+      "status": "open",
       "reporter": "renzo",
       "tags": [
         "PE",
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-054"
+      "owner_token": "sample-054",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 55,
@@ -871,7 +979,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-055"
+      "owner_token": "sample-055",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 56,
@@ -889,7 +999,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-056"
+      "owner_token": "sample-056",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 57,
@@ -906,7 +1018,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-057"
+      "owner_token": "sample-057",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 58,
@@ -923,7 +1037,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-058"
+      "owner_token": "sample-058",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 59,
@@ -933,14 +1049,16 @@
       "category": "bag",
       "location": "quadrangle",
       "date_iso": "2026-09-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mai",
       "tags": [
         "notebook",
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-059"
+      "owner_token": "sample-059",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 60,
@@ -954,7 +1072,9 @@
       "reporter": "tintin",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-060"
+      "owner_token": "sample-060",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 61,
@@ -970,7 +1090,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-061"
+      "owner_token": "sample-061",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 62,
@@ -987,7 +1109,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-062"
+      "owner_token": "sample-062",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 63,
@@ -1003,7 +1127,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-063"
+      "owner_token": "sample-063",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 64,
@@ -1019,7 +1145,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-064"
+      "owner_token": "sample-064",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 65,
@@ -1029,11 +1157,13 @@
       "category": "umbrella",
       "location": "silent area",
       "date_iso": "2026-08-01",
-      "status": "claimed",
+      "status": "open",
       "reporter": "lala",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-065"
+      "owner_token": "sample-065",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 66,
@@ -1049,7 +1179,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-066"
+      "owner_token": "sample-066",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 67,
@@ -1065,7 +1197,9 @@
         "puti"
       ],
       "is_sample": true,
-      "owner_token": "sample-067"
+      "owner_token": "sample-067",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 68,
@@ -1075,13 +1209,15 @@
       "category": "phone",
       "location": "new building",
       "date_iso": "2026-09-18",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ivan",
       "tags": [
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-068"
+      "owner_token": "sample-068",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 69,
@@ -1097,7 +1233,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-069"
+      "owner_token": "sample-069",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 70,
@@ -1107,7 +1245,7 @@
       "category": "umbrella",
       "location": "stage right",
       "date_iso": "2026-11-06",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [
         "unclaimed",
@@ -1115,7 +1253,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-070"
+      "owner_token": "sample-070",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 71,
@@ -1129,7 +1269,9 @@
       "reporter": "andrea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-071"
+      "owner_token": "sample-071",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 72,
@@ -1139,13 +1281,15 @@
       "category": "id",
       "location": "stage left",
       "date_iso": "2026-11-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "carlo",
       "tags": [
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-072"
+      "owner_token": "sample-072",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 73,
@@ -1162,7 +1306,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-073"
+      "owner_token": "sample-073",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 74,
@@ -1179,7 +1325,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-074"
+      "owner_token": "sample-074",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 75,
@@ -1193,7 +1341,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-075"
+      "owner_token": "sample-075",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 76,
@@ -1209,7 +1359,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-076"
+      "owner_token": "sample-076",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 77,
@@ -1226,7 +1378,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-077"
+      "owner_token": "sample-077",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 78,
@@ -1242,7 +1396,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-078"
+      "owner_token": "sample-078",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 79,
@@ -1256,7 +1412,9 @@
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-079"
+      "owner_token": "sample-079",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 80,
@@ -1272,7 +1430,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-080"
+      "owner_token": "sample-080",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 81,
@@ -1286,7 +1446,9 @@
       "reporter": "mai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-081"
+      "owner_token": "sample-081",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 82,
@@ -1296,13 +1458,15 @@
       "category": "bag",
       "location": "science lab",
       "date_iso": "2026-09-04",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-082"
+      "owner_token": "sample-082",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 83,
@@ -1312,13 +1476,15 @@
       "category": "bag",
       "location": "motor shed",
       "date_iso": "2026-09-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kuya ron",
       "tags": [
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-083"
+      "owner_token": "sample-083",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 84,
@@ -1335,7 +1501,9 @@
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-084"
+      "owner_token": "sample-084",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 85,
@@ -1352,7 +1520,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-085"
+      "owner_token": "sample-085",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 86,
@@ -1370,7 +1540,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-086"
+      "owner_token": "sample-086",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 87,
@@ -1384,7 +1556,9 @@
       "reporter": "jessa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-087"
+      "owner_token": "sample-087",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 88,
@@ -1394,14 +1568,16 @@
       "category": "umbrella",
       "location": "guard house",
       "date_iso": "2026-09-11",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bryan",
       "tags": [
         "calculator",
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-088"
+      "owner_token": "sample-088",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 89,
@@ -1411,11 +1587,13 @@
       "category": "other",
       "location": "third floor lobby",
       "date_iso": "2026-10-29",
-      "status": "claimed",
+      "status": "open",
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-089"
+      "owner_token": "sample-089",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 90,
@@ -1433,7 +1611,9 @@
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-090"
+      "owner_token": "sample-090",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 91,
@@ -1447,7 +1627,9 @@
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-091"
+      "owner_token": "sample-091",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 92,
@@ -1465,7 +1647,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-092"
+      "owner_token": "sample-092",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 93,
@@ -1479,7 +1663,9 @@
       "reporter": "trisha",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-093"
+      "owner_token": "sample-093",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 94,
@@ -1493,7 +1679,9 @@
       "reporter": "hazel",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-094"
+      "owner_token": "sample-094",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 95,
@@ -1509,7 +1697,9 @@
         "checked"
       ],
       "is_sample": true,
-      "owner_token": "sample-095"
+      "owner_token": "sample-095",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 96,
@@ -1525,7 +1715,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-096"
+      "owner_token": "sample-096",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 97,
@@ -1543,7 +1735,9 @@
         "rush"
       ],
       "is_sample": true,
-      "owner_token": "sample-097"
+      "owner_token": "sample-097",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 98,
@@ -1553,11 +1747,13 @@
       "category": "paper",
       "location": "canteen counter",
       "date_iso": "2026-09-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jp",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-098"
+      "owner_token": "sample-098",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 99,
@@ -1567,11 +1763,13 @@
       "category": "paper",
       "location": "waiting shed",
       "date_iso": "2026-10-23",
-      "status": "claimed",
+      "status": "open",
       "reporter": "joy",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-099"
+      "owner_token": "sample-099",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 100,
@@ -1587,7 +1785,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-100"
+      "owner_token": "sample-100",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 101,
@@ -1601,7 +1801,9 @@
       "reporter": "mai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-101"
+      "owner_token": "sample-101",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 102,
@@ -1619,7 +1821,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-102"
+      "owner_token": "sample-102",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 103,
@@ -1629,11 +1833,13 @@
       "category": "bag",
       "location": "bike rack",
       "date_iso": "2026-10-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "karlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-103"
+      "owner_token": "sample-103",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 104,
@@ -1647,7 +1853,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-104"
+      "owner_token": "sample-104",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 105,
@@ -1661,7 +1869,9 @@
       "reporter": "migs",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-105"
+      "owner_token": "sample-105",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 106,
@@ -1671,14 +1881,16 @@
       "category": "paper",
       "location": "waiting shed",
       "date_iso": "2026-08-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "karlo",
       "tags": [
         "second hand",
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-106"
+      "owner_token": "sample-106",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 107,
@@ -1692,7 +1904,9 @@
       "reporter": "mika",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-107"
+      "owner_token": "sample-107",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 108,
@@ -1702,7 +1916,7 @@
       "category": "phone",
       "location": "footbridge",
       "date_iso": "2026-09-07",
-      "status": "claimed",
+      "status": "open",
       "reporter": "joy",
       "tags": [
         "lanyard",
@@ -1710,7 +1924,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-108"
+      "owner_token": "sample-108",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 109,
@@ -1720,13 +1936,15 @@
       "category": "phone",
       "location": "jeepney terminal",
       "date_iso": "2026-10-23",
-      "status": "claimed",
+      "status": "open",
       "reporter": "paolo",
       "tags": [
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-109"
+      "owner_token": "sample-109",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 110,
@@ -1736,11 +1954,13 @@
       "category": "phone",
       "location": "elevator lobby",
       "date_iso": "2026-10-01",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jp",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-110"
+      "owner_token": "sample-110",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 111,
@@ -1756,7 +1976,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-111"
+      "owner_token": "sample-111",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 112,
@@ -1772,7 +1994,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-112"
+      "owner_token": "sample-112",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 113,
@@ -1788,7 +2012,9 @@
         "canteen"
       ],
       "is_sample": true,
-      "owner_token": "sample-113"
+      "owner_token": "sample-113",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 114,
@@ -1802,7 +2028,9 @@
       "reporter": "karlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-114"
+      "owner_token": "sample-114",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 115,
@@ -1818,7 +2046,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-115"
+      "owner_token": "sample-115",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 116,
@@ -1832,7 +2062,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-116"
+      "owner_token": "sample-116",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 117,
@@ -1848,7 +2080,9 @@
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-117"
+      "owner_token": "sample-117",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 118,
@@ -1866,7 +2100,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-118"
+      "owner_token": "sample-118",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 119,
@@ -1884,7 +2120,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-119"
+      "owner_token": "sample-119",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 120,
@@ -1900,7 +2138,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-120"
+      "owner_token": "sample-120",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 121,
@@ -1914,7 +2154,9 @@
       "reporter": "gelo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-121"
+      "owner_token": "sample-121",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 122,
@@ -1931,7 +2173,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-122"
+      "owner_token": "sample-122",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 123,
@@ -1947,7 +2191,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-123"
+      "owner_token": "sample-123",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 124,
@@ -1957,13 +2203,15 @@
       "category": "bag",
       "location": "basketball court",
       "date_iso": "2026-10-17",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ate shai",
       "tags": [
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-124"
+      "owner_token": "sample-124",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 125,
@@ -1973,13 +2221,15 @@
       "category": "id",
       "location": "back gate",
       "date_iso": "2026-08-25",
-      "status": "claimed",
+      "status": "open",
       "reporter": "denden",
       "tags": [
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-125"
+      "owner_token": "sample-125",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 126,
@@ -1989,14 +2239,16 @@
       "category": "phone",
       "location": "waiting shed",
       "date_iso": "2026-08-14",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bryan",
       "tags": [
         "second hand",
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-126"
+      "owner_token": "sample-126",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 127,
@@ -2006,14 +2258,16 @@
       "category": "other",
       "location": "gym stage",
       "date_iso": "2026-08-03",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kuya ron",
       "tags": [
         "exam week",
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-127"
+      "owner_token": "sample-127",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 128,
@@ -2023,11 +2277,13 @@
       "category": "bag",
       "location": "field",
       "date_iso": "2026-09-06",
-      "status": "claimed",
+      "status": "open",
       "reporter": "tintin",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-128"
+      "owner_token": "sample-128",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 129,
@@ -2044,7 +2300,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-129"
+      "owner_token": "sample-129",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 130,
@@ -2058,7 +2316,9 @@
       "reporter": "jr",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-130"
+      "owner_token": "sample-130",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 131,
@@ -2075,7 +2335,9 @@
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-131"
+      "owner_token": "sample-131",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 132,
@@ -2085,11 +2347,13 @@
       "category": "phone",
       "location": "bookstore",
       "date_iso": "2026-08-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-132"
+      "owner_token": "sample-132",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 133,
@@ -2099,11 +2363,13 @@
       "category": "umbrella",
       "location": "thesis room",
       "date_iso": "2026-11-19",
-      "status": "claimed",
+      "status": "open",
       "reporter": "denden",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-133"
+      "owner_token": "sample-133",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 134,
@@ -2113,14 +2379,16 @@
       "category": "umbrella",
       "location": "flagpole",
       "date_iso": "2026-10-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "che",
       "tags": [
         "canteen",
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-134"
+      "owner_token": "sample-134",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 135,
@@ -2134,7 +2402,9 @@
       "reporter": "trisha",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-135"
+      "owner_token": "sample-135",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 136,
@@ -2144,7 +2414,7 @@
       "category": "bag",
       "location": "covered court, bench 3",
       "date_iso": "2026-10-24",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jr",
       "tags": [
         "itim",
@@ -2152,7 +2422,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-136"
+      "owner_token": "sample-136",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 137,
@@ -2169,7 +2441,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-137"
+      "owner_token": "sample-137",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 138,
@@ -2185,7 +2459,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-138"
+      "owner_token": "sample-138",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 139,
@@ -2199,7 +2475,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-139"
+      "owner_token": "sample-139",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 140,
@@ -2215,7 +2493,9 @@
         "may reward"
       ],
       "is_sample": true,
-      "owner_token": "sample-140"
+      "owner_token": "sample-140",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 141,
@@ -2225,13 +2505,15 @@
       "category": "paper",
       "location": "annex building",
       "date_iso": "2026-09-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "migs",
       "tags": [
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-141"
+      "owner_token": "sample-141",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 142,
@@ -2248,7 +2530,9 @@
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-142"
+      "owner_token": "sample-142",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 143,
@@ -2265,7 +2549,9 @@
         "salamat"
       ],
       "is_sample": true,
-      "owner_token": "sample-143"
+      "owner_token": "sample-143",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 144,
@@ -2275,7 +2561,7 @@
       "category": "phone",
       "location": "canteen line",
       "date_iso": "2026-09-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bong",
       "tags": [
         "barya",
@@ -2283,7 +2569,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-144"
+      "owner_token": "sample-144",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 145,
@@ -2299,7 +2587,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-145"
+      "owner_token": "sample-145",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 146,
@@ -2315,7 +2605,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-146"
+      "owner_token": "sample-146",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 147,
@@ -2325,14 +2617,16 @@
       "category": "paper",
       "location": "field bleachers",
       "date_iso": "2026-10-09",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [
         "gym",
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-147"
+      "owner_token": "sample-147",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 148,
@@ -2349,7 +2643,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-148"
+      "owner_token": "sample-148",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 149,
@@ -2363,7 +2659,9 @@
       "reporter": "che",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-149"
+      "owner_token": "sample-149",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 150,
@@ -2377,7 +2675,9 @@
       "reporter": "franco",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-150"
+      "owner_token": "sample-150",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 151,
@@ -2395,7 +2695,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-151"
+      "owner_token": "sample-151",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 152,
@@ -2412,7 +2714,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-152"
+      "owner_token": "sample-152",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 153,
@@ -2422,13 +2726,15 @@
       "category": "bag",
       "location": "covered walk",
       "date_iso": "2026-09-14",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mark",
       "tags": [
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-153"
+      "owner_token": "sample-153",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 154,
@@ -2438,7 +2744,7 @@
       "category": "other",
       "location": "study hall",
       "date_iso": "2026-09-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mark",
       "tags": [
         "exam week",
@@ -2446,7 +2752,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-154"
+      "owner_token": "sample-154",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 155,
@@ -2460,7 +2768,9 @@
       "reporter": "andrea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-155"
+      "owner_token": "sample-155",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 156,
@@ -2474,7 +2784,9 @@
       "reporter": "chesca",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-156"
+      "owner_token": "sample-156",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 157,
@@ -2490,7 +2802,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-157"
+      "owner_token": "sample-157",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 158,
@@ -2507,7 +2821,9 @@
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-158"
+      "owner_token": "sample-158",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 159,
@@ -2523,7 +2839,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-159"
+      "owner_token": "sample-159",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 160,
@@ -2541,7 +2859,9 @@
         "canteen"
       ],
       "is_sample": true,
-      "owner_token": "sample-160"
+      "owner_token": "sample-160",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 161,
@@ -2558,7 +2878,9 @@
         "salamat"
       ],
       "is_sample": true,
-      "owner_token": "sample-161"
+      "owner_token": "sample-161",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 162,
@@ -2568,13 +2890,15 @@
       "category": "id",
       "location": "gym bleachers",
       "date_iso": "2026-08-24",
-      "status": "claimed",
+      "status": "open",
       "reporter": "trisha",
       "tags": [
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-162"
+      "owner_token": "sample-162",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 163,
@@ -2592,7 +2916,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-163"
+      "owner_token": "sample-163",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 164,
@@ -2602,13 +2928,15 @@
       "category": "umbrella",
       "location": "third floor lobby",
       "date_iso": "2026-10-21",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kuya ron",
       "tags": [
         "may reward"
       ],
       "is_sample": true,
-      "owner_token": "sample-164"
+      "owner_token": "sample-164",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 165,
@@ -2618,14 +2946,16 @@
       "category": "bag",
       "location": "avr",
       "date_iso": "2026-11-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "rish",
       "tags": [
         "pitaka",
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-165"
+      "owner_token": "sample-165",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 166,
@@ -2642,7 +2972,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-166"
+      "owner_token": "sample-166",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 167,
@@ -2658,7 +2990,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-167"
+      "owner_token": "sample-167",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 168,
@@ -2674,7 +3008,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-168"
+      "owner_token": "sample-168",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 169,
@@ -2690,7 +3026,9 @@
         "puti"
       ],
       "is_sample": true,
-      "owner_token": "sample-169"
+      "owner_token": "sample-169",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 170,
@@ -2706,7 +3044,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-170"
+      "owner_token": "sample-170",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 171,
@@ -2720,7 +3060,9 @@
       "reporter": "mika",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-171"
+      "owner_token": "sample-171",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 172,
@@ -2738,7 +3080,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-172"
+      "owner_token": "sample-172",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 173,
@@ -2754,7 +3098,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-173"
+      "owner_token": "sample-173",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 174,
@@ -2768,7 +3114,9 @@
       "reporter": "mark",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-174"
+      "owner_token": "sample-174",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 175,
@@ -2778,11 +3126,13 @@
       "category": "phone",
       "location": "chapel entrance",
       "date_iso": "2026-08-13",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-175"
+      "owner_token": "sample-175",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 176,
@@ -2792,7 +3142,7 @@
       "category": "umbrella",
       "location": "stage left",
       "date_iso": "2026-11-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "gym",
@@ -2800,7 +3150,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-176"
+      "owner_token": "sample-176",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 177,
@@ -2816,7 +3168,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-177"
+      "owner_token": "sample-177",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 178,
@@ -2830,7 +3184,9 @@
       "reporter": "jp",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-178"
+      "owner_token": "sample-178",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 179,
@@ -2840,13 +3196,15 @@
       "category": "bag",
       "location": "waiting shed",
       "date_iso": "2026-11-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "joy",
       "tags": [
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-179"
+      "owner_token": "sample-179",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 180,
@@ -2856,14 +3214,16 @@
       "category": "umbrella",
       "location": "stage left",
       "date_iso": "2026-10-27",
-      "status": "claimed",
+      "status": "open",
       "reporter": "che",
       "tags": [
         "jacket",
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-180"
+      "owner_token": "sample-180",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 181,
@@ -2879,7 +3239,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-181"
+      "owner_token": "sample-181",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 182,
@@ -2895,7 +3257,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-182"
+      "owner_token": "sample-182",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 183,
@@ -2911,7 +3275,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-183"
+      "owner_token": "sample-183",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 184,
@@ -2925,7 +3291,9 @@
       "reporter": "jr",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-184"
+      "owner_token": "sample-184",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 185,
@@ -2942,7 +3310,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-185"
+      "owner_token": "sample-185",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 186,
@@ -2952,7 +3322,7 @@
       "category": "other",
       "location": "back gate",
       "date_iso": "2026-08-30",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bea",
       "tags": [
         "rosary",
@@ -2960,7 +3330,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-186"
+      "owner_token": "sample-186",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 187,
@@ -2976,7 +3348,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-187"
+      "owner_token": "sample-187",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 188,
@@ -2993,7 +3367,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-188"
+      "owner_token": "sample-188",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 189,
@@ -3009,7 +3385,9 @@
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-189"
+      "owner_token": "sample-189",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 190,
@@ -3027,7 +3405,9 @@
         "salamat"
       ],
       "is_sample": true,
-      "owner_token": "sample-190"
+      "owner_token": "sample-190",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 191,
@@ -3037,11 +3417,13 @@
       "category": "paper",
       "location": "flagpole",
       "date_iso": "2026-08-31",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-191"
+      "owner_token": "sample-191",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 192,
@@ -3057,7 +3439,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-192"
+      "owner_token": "sample-192",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 193,
@@ -3074,7 +3458,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-193"
+      "owner_token": "sample-193",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 194,
@@ -3084,11 +3470,13 @@
       "category": "umbrella",
       "location": "room 415",
       "date_iso": "2026-09-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-194"
+      "owner_token": "sample-194",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 195,
@@ -3098,11 +3486,13 @@
       "category": "id",
       "location": "registrar window",
       "date_iso": "2026-09-20",
-      "status": "claimed",
+      "status": "open",
       "reporter": "rish",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-195"
+      "owner_token": "sample-195",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 196,
@@ -3116,7 +3506,9 @@
       "reporter": "mika",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-196"
+      "owner_token": "sample-196",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 197,
@@ -3134,7 +3526,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-197"
+      "owner_token": "sample-197",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 198,
@@ -3152,7 +3546,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-198"
+      "owner_token": "sample-198",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 199,
@@ -3168,7 +3564,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-199"
+      "owner_token": "sample-199",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 200,
@@ -3184,7 +3582,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-200"
+      "owner_token": "sample-200",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 201,
@@ -3201,7 +3601,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-201"
+      "owner_token": "sample-201",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 202,
@@ -3218,7 +3620,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-202"
+      "owner_token": "sample-202",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 203,
@@ -3234,7 +3638,9 @@
         "checked"
       ],
       "is_sample": true,
-      "owner_token": "sample-203"
+      "owner_token": "sample-203",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 204,
@@ -3244,11 +3650,13 @@
       "category": "bag",
       "location": "gym stage",
       "date_iso": "2026-10-19",
-      "status": "claimed",
+      "status": "open",
       "reporter": "denden",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-204"
+      "owner_token": "sample-204",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 205,
@@ -3266,7 +3674,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-205"
+      "owner_token": "sample-205",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 206,
@@ -3280,7 +3690,9 @@
       "reporter": "ella",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-206"
+      "owner_token": "sample-206",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 207,
@@ -3290,14 +3702,16 @@
       "category": "phone",
       "location": "room 415",
       "date_iso": "2026-09-17",
-      "status": "claimed",
+      "status": "open",
       "reporter": "camille",
       "tags": [
         "payong",
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-207"
+      "owner_token": "sample-207",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 208,
@@ -3311,7 +3725,9 @@
       "reporter": "bryan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-208"
+      "owner_token": "sample-208",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 209,
@@ -3321,7 +3737,7 @@
       "category": "bag",
       "location": "bleachers near the stage",
       "date_iso": "2026-08-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "joy",
       "tags": [
         "found",
@@ -3329,7 +3745,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-209"
+      "owner_token": "sample-209",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 210,
@@ -3346,7 +3764,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-210"
+      "owner_token": "sample-210",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 211,
@@ -3360,7 +3780,9 @@
       "reporter": "bong",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-211"
+      "owner_token": "sample-211",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 212,
@@ -3374,7 +3796,9 @@
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-212"
+      "owner_token": "sample-212",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 213,
@@ -3392,7 +3816,9 @@
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-213"
+      "owner_token": "sample-213",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 214,
@@ -3402,14 +3828,16 @@
       "category": "other",
       "location": "covered walk",
       "date_iso": "2026-09-02",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bea",
       "tags": [
         "library",
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-214"
+      "owner_token": "sample-214",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 215,
@@ -3427,7 +3855,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-215"
+      "owner_token": "sample-215",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 216,
@@ -3437,14 +3867,16 @@
       "category": "umbrella",
       "location": "sakayan ng jeep",
       "date_iso": "2026-11-07",
-      "status": "claimed",
+      "status": "open",
       "reporter": "adrian",
       "tags": [
         "tumbler",
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-216"
+      "owner_token": "sample-216",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 217,
@@ -3460,7 +3892,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-217"
+      "owner_token": "sample-217",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 218,
@@ -3476,7 +3910,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-218"
+      "owner_token": "sample-218",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 219,
@@ -3492,7 +3928,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-219"
+      "owner_token": "sample-219",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 220,
@@ -3508,7 +3946,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-220"
+      "owner_token": "sample-220",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 221,
@@ -3518,13 +3958,15 @@
       "category": "id",
       "location": "back gate",
       "date_iso": "2026-09-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "gigi",
       "tags": [
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-221"
+      "owner_token": "sample-221",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 222,
@@ -3540,7 +3982,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-222"
+      "owner_token": "sample-222",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 223,
@@ -3554,7 +3998,9 @@
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-223"
+      "owner_token": "sample-223",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 224,
@@ -3564,11 +4010,13 @@
       "category": "paper",
       "location": "sakayan ng jeep",
       "date_iso": "2026-10-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "paolo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-224"
+      "owner_token": "sample-224",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 225,
@@ -3584,7 +4032,9 @@
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-225"
+      "owner_token": "sample-225",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 226,
@@ -3598,7 +4048,9 @@
       "reporter": "che",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-226"
+      "owner_token": "sample-226",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 227,
@@ -3616,7 +4068,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-227"
+      "owner_token": "sample-227",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 228,
@@ -3626,13 +4080,15 @@
       "category": "other",
       "location": "chapel",
       "date_iso": "2026-10-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mark",
       "tags": [
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-228"
+      "owner_token": "sample-228",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 229,
@@ -3646,7 +4102,9 @@
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-229"
+      "owner_token": "sample-229",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 230,
@@ -3663,7 +4121,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-230"
+      "owner_token": "sample-230",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 231,
@@ -3679,7 +4139,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-231"
+      "owner_token": "sample-231",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 232,
@@ -3689,13 +4151,15 @@
       "category": "umbrella",
       "location": "tennis court",
       "date_iso": "2026-09-29",
-      "status": "claimed",
+      "status": "open",
       "reporter": "gigi",
       "tags": [
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-232"
+      "owner_token": "sample-232",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 233,
@@ -3705,11 +4169,13 @@
       "category": "paper",
       "location": "flagpole",
       "date_iso": "2026-11-02",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mark",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-233"
+      "owner_token": "sample-233",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 234,
@@ -3725,7 +4191,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-234"
+      "owner_token": "sample-234",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 235,
@@ -3739,7 +4207,9 @@
       "reporter": "mai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-235"
+      "owner_token": "sample-235",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 236,
@@ -3757,7 +4227,9 @@
         "ID"
       ],
       "is_sample": true,
-      "owner_token": "sample-236"
+      "owner_token": "sample-236",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 237,
@@ -3775,7 +4247,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-237"
+      "owner_token": "sample-237",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 238,
@@ -3789,7 +4263,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-238"
+      "owner_token": "sample-238",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 239,
@@ -3799,7 +4275,7 @@
       "category": "id",
       "location": "faculty lounge",
       "date_iso": "2026-09-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nicole",
       "tags": [
         "urgent",
@@ -3807,7 +4283,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-239"
+      "owner_token": "sample-239",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 240,
@@ -3823,7 +4301,9 @@
         "salamat"
       ],
       "is_sample": true,
-      "owner_token": "sample-240"
+      "owner_token": "sample-240",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 241,
@@ -3833,11 +4313,13 @@
       "category": "umbrella",
       "location": "bike rack",
       "date_iso": "2026-09-02",
-      "status": "claimed",
+      "status": "open",
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-241"
+      "owner_token": "sample-241",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 242,
@@ -3847,13 +4329,15 @@
       "category": "bag",
       "location": "gym stage",
       "date_iso": "2026-08-06",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-242"
+      "owner_token": "sample-242",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 243,
@@ -3867,7 +4351,9 @@
       "reporter": "dave",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-243"
+      "owner_token": "sample-243",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 244,
@@ -3881,7 +4367,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-244"
+      "owner_token": "sample-244",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 245,
@@ -3891,13 +4379,15 @@
       "category": "bag",
       "location": "volleyball court",
       "date_iso": "2026-10-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "karlo",
       "tags": [
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-245"
+      "owner_token": "sample-245",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 246,
@@ -3915,7 +4405,9 @@
         "may reward"
       ],
       "is_sample": true,
-      "owner_token": "sample-246"
+      "owner_token": "sample-246",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 247,
@@ -3931,7 +4423,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-247"
+      "owner_token": "sample-247",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 248,
@@ -3947,7 +4441,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-248"
+      "owner_token": "sample-248",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 249,
@@ -3957,7 +4453,7 @@
       "category": "other",
       "location": "bookstore",
       "date_iso": "2026-09-21",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jessa",
       "tags": [
         "notebook",
@@ -3965,7 +4461,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-249"
+      "owner_token": "sample-249",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 250,
@@ -3983,7 +4481,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-250"
+      "owner_token": "sample-250",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 251,
@@ -4001,7 +4501,9 @@
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-251"
+      "owner_token": "sample-251",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 252,
@@ -4011,13 +4513,15 @@
       "category": "umbrella",
       "location": "main gate",
       "date_iso": "2026-09-18",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ate shai",
       "tags": [
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-252"
+      "owner_token": "sample-252",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 253,
@@ -4033,7 +4537,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-253"
+      "owner_token": "sample-253",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 254,
@@ -4043,13 +4549,15 @@
       "category": "bag",
       "location": "computer lab 2",
       "date_iso": "2026-10-17",
-      "status": "claimed",
+      "status": "open",
       "reporter": "camille",
       "tags": [
         "may reward"
       ],
       "is_sample": true,
-      "owner_token": "sample-254"
+      "owner_token": "sample-254",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 255,
@@ -4059,13 +4567,15 @@
       "category": "other",
       "location": "group study room",
       "date_iso": "2026-11-04",
-      "status": "claimed",
+      "status": "open",
       "reporter": "hazel",
       "tags": [
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-255"
+      "owner_token": "sample-255",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 256,
@@ -4081,7 +4591,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-256"
+      "owner_token": "sample-256",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 257,
@@ -4095,7 +4607,9 @@
       "reporter": "rish",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-257"
+      "owner_token": "sample-257",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 258,
@@ -4111,7 +4625,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-258"
+      "owner_token": "sample-258",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 259,
@@ -4127,7 +4643,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-259"
+      "owner_token": "sample-259",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 260,
@@ -4137,11 +4655,13 @@
       "category": "id",
       "location": "gym lobby",
       "date_iso": "2026-09-07",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jr",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-260"
+      "owner_token": "sample-260",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 261,
@@ -4159,7 +4679,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-261"
+      "owner_token": "sample-261",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 262,
@@ -4175,7 +4697,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-262"
+      "owner_token": "sample-262",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 263,
@@ -4189,7 +4713,9 @@
       "reporter": "adrian",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-263"
+      "owner_token": "sample-263",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 264,
@@ -4207,7 +4733,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-264"
+      "owner_token": "sample-264",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 265,
@@ -4223,7 +4751,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-265"
+      "owner_token": "sample-265",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 266,
@@ -4239,7 +4769,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-266"
+      "owner_token": "sample-266",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 267,
@@ -4256,7 +4788,9 @@
         "rush"
       ],
       "is_sample": true,
-      "owner_token": "sample-267"
+      "owner_token": "sample-267",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 268,
@@ -4266,14 +4800,16 @@
       "category": "phone",
       "location": "auditorium",
       "date_iso": "2026-10-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "calculator",
         "notebook"
       ],
       "is_sample": true,
-      "owner_token": "sample-268"
+      "owner_token": "sample-268",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 269,
@@ -4291,7 +4827,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-269"
+      "owner_token": "sample-269",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 270,
@@ -4309,7 +4847,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-270"
+      "owner_token": "sample-270",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 271,
@@ -4323,7 +4863,9 @@
       "reporter": "bong",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-271"
+      "owner_token": "sample-271",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 272,
@@ -4333,7 +4875,7 @@
       "category": "bag",
       "location": "flagpole",
       "date_iso": "2026-11-18",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ella",
       "tags": [
         "library",
@@ -4341,7 +4883,9 @@
         "canteen"
       ],
       "is_sample": true,
-      "owner_token": "sample-272"
+      "owner_token": "sample-272",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 273,
@@ -4351,14 +4895,16 @@
       "category": "id",
       "location": "room 204",
       "date_iso": "2026-11-20",
-      "status": "claimed",
+      "status": "open",
       "reporter": "trisha",
       "tags": [
         "unclaimed",
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-273"
+      "owner_token": "sample-273",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 274,
@@ -4372,7 +4918,9 @@
       "reporter": "ate shai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-274"
+      "owner_token": "sample-274",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 275,
@@ -4390,7 +4938,9 @@
         "folder"
       ],
       "is_sample": true,
-      "owner_token": "sample-275"
+      "owner_token": "sample-275",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 276,
@@ -4400,13 +4950,15 @@
       "category": "paper",
       "location": "covered court, bench 3",
       "date_iso": "2026-08-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "andrea",
       "tags": [
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-276"
+      "owner_token": "sample-276",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 277,
@@ -4422,7 +4974,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-277"
+      "owner_token": "sample-277",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 278,
@@ -4436,7 +4990,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-278"
+      "owner_token": "sample-278",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 279,
@@ -4450,7 +5006,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-279"
+      "owner_token": "sample-279",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 280,
@@ -4460,14 +5018,16 @@
       "category": "paper",
       "location": "field",
       "date_iso": "2026-11-09",
-      "status": "claimed",
+      "status": "open",
       "reporter": "camille",
       "tags": [
         "tumbler",
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-280"
+      "owner_token": "sample-280",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 281,
@@ -4481,7 +5041,9 @@
       "reporter": "gigi",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-281"
+      "owner_token": "sample-281",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 282,
@@ -4499,7 +5061,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-282"
+      "owner_token": "sample-282",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 283,
@@ -4517,7 +5081,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-283"
+      "owner_token": "sample-283",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 284,
@@ -4531,7 +5097,9 @@
       "reporter": "bong",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-284"
+      "owner_token": "sample-284",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 285,
@@ -4547,7 +5115,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-285"
+      "owner_token": "sample-285",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 286,
@@ -4565,7 +5135,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-286"
+      "owner_token": "sample-286",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 287,
@@ -4575,13 +5147,15 @@
       "category": "umbrella",
       "location": "footbridge",
       "date_iso": "2026-11-15",
-      "status": "claimed",
+      "status": "open",
       "reporter": "dave",
       "tags": [
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-287"
+      "owner_token": "sample-287",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 288,
@@ -4598,7 +5172,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-288"
+      "owner_token": "sample-288",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 289,
@@ -4616,7 +5192,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-289"
+      "owner_token": "sample-289",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 290,
@@ -4632,7 +5210,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-290"
+      "owner_token": "sample-290",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 291,
@@ -4648,7 +5228,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-291"
+      "owner_token": "sample-291",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 292,
@@ -4662,7 +5244,9 @@
       "reporter": "mark",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-292"
+      "owner_token": "sample-292",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 293,
@@ -4678,7 +5262,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-293"
+      "owner_token": "sample-293",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 294,
@@ -4692,7 +5278,9 @@
       "reporter": "gigi",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-294"
+      "owner_token": "sample-294",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 295,
@@ -4708,7 +5296,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-295"
+      "owner_token": "sample-295",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 296,
@@ -4718,7 +5308,7 @@
       "category": "umbrella",
       "location": "tricycle stop",
       "date_iso": "2026-10-23",
-      "status": "claimed",
+      "status": "open",
       "reporter": "rish",
       "tags": [
         "folder",
@@ -4726,7 +5316,9 @@
         "may reward"
       ],
       "is_sample": true,
-      "owner_token": "sample-296"
+      "owner_token": "sample-296",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 297,
@@ -4742,7 +5334,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-297"
+      "owner_token": "sample-297",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 298,
@@ -4758,7 +5352,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-298"
+      "owner_token": "sample-298",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 299,
@@ -4772,7 +5368,9 @@
       "reporter": "camille",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-299"
+      "owner_token": "sample-299",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 300,
@@ -4788,7 +5386,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-300"
+      "owner_token": "sample-300",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 301,
@@ -4802,7 +5402,9 @@
       "reporter": "carlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-301"
+      "owner_token": "sample-301",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 302,
@@ -4819,7 +5421,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-302"
+      "owner_token": "sample-302",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 303,
@@ -4836,7 +5440,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-303"
+      "owner_token": "sample-303",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 304,
@@ -4846,11 +5452,13 @@
       "category": "id",
       "location": "chapel",
       "date_iso": "2026-11-22",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-304"
+      "owner_token": "sample-304",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 305,
@@ -4866,7 +5474,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-305"
+      "owner_token": "sample-305",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 306,
@@ -4876,11 +5486,13 @@
       "category": "phone",
       "location": "locker room",
       "date_iso": "2026-09-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nicole",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-306"
+      "owner_token": "sample-306",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 307,
@@ -4890,14 +5502,16 @@
       "category": "id",
       "location": "waiting shed",
       "date_iso": "2026-08-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "ivan",
       "tags": [
         "gym",
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-307"
+      "owner_token": "sample-307",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 308,
@@ -4907,13 +5521,15 @@
       "category": "other",
       "location": "old building",
       "date_iso": "2026-10-23",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mai",
       "tags": [
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-308"
+      "owner_token": "sample-308",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 309,
@@ -4927,7 +5543,9 @@
       "reporter": "denden",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-309"
+      "owner_token": "sample-309",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 310,
@@ -4937,14 +5555,16 @@
       "category": "umbrella",
       "location": "beside the water dispenser",
       "date_iso": "2026-10-22",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jessa",
       "tags": [
         "may reward",
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-310"
+      "owner_token": "sample-310",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 311,
@@ -4960,7 +5580,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-311"
+      "owner_token": "sample-311",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 312,
@@ -4974,7 +5596,9 @@
       "reporter": "andrea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-312"
+      "owner_token": "sample-312",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 313,
@@ -4990,7 +5614,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-313"
+      "owner_token": "sample-313",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 314,
@@ -5006,7 +5632,9 @@
         "puti"
       ],
       "is_sample": true,
-      "owner_token": "sample-314"
+      "owner_token": "sample-314",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 315,
@@ -5023,7 +5651,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-315"
+      "owner_token": "sample-315",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 316,
@@ -5037,7 +5667,9 @@
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-316"
+      "owner_token": "sample-316",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 317,
@@ -5055,7 +5687,9 @@
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-317"
+      "owner_token": "sample-317",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 318,
@@ -5071,7 +5705,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-318"
+      "owner_token": "sample-318",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 319,
@@ -5085,7 +5721,9 @@
       "reporter": "karlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-319"
+      "owner_token": "sample-319",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 320,
@@ -5095,11 +5733,13 @@
       "category": "umbrella",
       "location": "basketball court",
       "date_iso": "2026-10-27",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-320"
+      "owner_token": "sample-320",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 321,
@@ -5116,7 +5756,9 @@
         "ID"
       ],
       "is_sample": true,
-      "owner_token": "sample-321"
+      "owner_token": "sample-321",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 322,
@@ -5126,11 +5768,13 @@
       "category": "other",
       "location": "gym stage",
       "date_iso": "2026-10-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "rish",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-322"
+      "owner_token": "sample-322",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 323,
@@ -5140,7 +5784,7 @@
       "category": "paper",
       "location": "bench sa may gate",
       "date_iso": "2026-10-24",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bea",
       "tags": [
         "bag",
@@ -5148,7 +5792,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-323"
+      "owner_token": "sample-323",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 324,
@@ -5165,7 +5811,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-324"
+      "owner_token": "sample-324",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 325,
@@ -5183,7 +5831,9 @@
         "checked"
       ],
       "is_sample": true,
-      "owner_token": "sample-325"
+      "owner_token": "sample-325",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 326,
@@ -5199,7 +5849,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-326"
+      "owner_token": "sample-326",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 327,
@@ -5217,7 +5869,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-327"
+      "owner_token": "sample-327",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 328,
@@ -5227,11 +5881,13 @@
       "category": "phone",
       "location": "motor shed",
       "date_iso": "2026-09-27",
-      "status": "claimed",
+      "status": "open",
       "reporter": "gelo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-328"
+      "owner_token": "sample-328",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 329,
@@ -5241,7 +5897,7 @@
       "category": "umbrella",
       "location": "tricycle stop",
       "date_iso": "2026-11-04",
-      "status": "claimed",
+      "status": "open",
       "reporter": "mark",
       "tags": [
         "library",
@@ -5249,7 +5905,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-329"
+      "owner_token": "sample-329",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 330,
@@ -5265,7 +5923,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-330"
+      "owner_token": "sample-330",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 331,
@@ -5275,11 +5935,13 @@
       "category": "umbrella",
       "location": "room 302",
       "date_iso": "2026-09-28",
-      "status": "claimed",
+      "status": "open",
       "reporter": "chesca",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-331"
+      "owner_token": "sample-331",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 332,
@@ -5295,7 +5957,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-332"
+      "owner_token": "sample-332",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 333,
@@ -5313,7 +5977,9 @@
         "checked"
       ],
       "is_sample": true,
-      "owner_token": "sample-333"
+      "owner_token": "sample-333",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 334,
@@ -5330,7 +5996,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-334"
+      "owner_token": "sample-334",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 335,
@@ -5348,7 +6016,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-335"
+      "owner_token": "sample-335",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 336,
@@ -5358,11 +6028,13 @@
       "category": "paper",
       "location": "jeepney stop",
       "date_iso": "2026-09-17",
-      "status": "claimed",
+      "status": "open",
       "reporter": "migs",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-336"
+      "owner_token": "sample-336",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 337,
@@ -5376,7 +6048,9 @@
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-337"
+      "owner_token": "sample-337",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 338,
@@ -5394,7 +6068,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-338"
+      "owner_token": "sample-338",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 339,
@@ -5408,7 +6084,9 @@
       "reporter": "lala",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-339"
+      "owner_token": "sample-339",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 340,
@@ -5422,7 +6100,9 @@
       "reporter": "camille",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-340"
+      "owner_token": "sample-340",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 341,
@@ -5440,7 +6120,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-341"
+      "owner_token": "sample-341",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 342,
@@ -5450,11 +6132,13 @@
       "category": "other",
       "location": "avr",
       "date_iso": "2026-08-07",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nicole",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-342"
+      "owner_token": "sample-342",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 343,
@@ -5472,7 +6156,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-343"
+      "owner_token": "sample-343",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 344,
@@ -5488,7 +6174,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-344"
+      "owner_token": "sample-344",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 345,
@@ -5504,7 +6192,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-345"
+      "owner_token": "sample-345",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 346,
@@ -5518,7 +6208,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-346"
+      "owner_token": "sample-346",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 347,
@@ -5532,7 +6224,9 @@
       "reporter": "ella",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-347"
+      "owner_token": "sample-347",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 348,
@@ -5546,7 +6240,9 @@
       "reporter": "carlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-348"
+      "owner_token": "sample-348",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 349,
@@ -5562,7 +6258,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-349"
+      "owner_token": "sample-349",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 350,
@@ -5572,7 +6270,7 @@
       "category": "umbrella",
       "location": "lab 1",
       "date_iso": "2026-10-03",
-      "status": "claimed",
+      "status": "open",
       "reporter": "karlo",
       "tags": [
         "tumbler",
@@ -5580,7 +6278,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-350"
+      "owner_token": "sample-350",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 351,
@@ -5596,7 +6296,9 @@
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-351"
+      "owner_token": "sample-351",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 352,
@@ -5610,7 +6312,9 @@
       "reporter": "chesca",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-352"
+      "owner_token": "sample-352",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 353,
@@ -5626,7 +6330,9 @@
         "barya"
       ],
       "is_sample": true,
-      "owner_token": "sample-353"
+      "owner_token": "sample-353",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 354,
@@ -5642,7 +6348,9 @@
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-354"
+      "owner_token": "sample-354",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 355,
@@ -5658,7 +6366,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-355"
+      "owner_token": "sample-355",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 356,
@@ -5672,7 +6382,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-356"
+      "owner_token": "sample-356",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 357,
@@ -5690,7 +6402,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-357"
+      "owner_token": "sample-357",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 358,
@@ -5700,11 +6414,13 @@
       "category": "phone",
       "location": "side gate",
       "date_iso": "2026-09-21",
-      "status": "claimed",
+      "status": "open",
       "reporter": "trisha",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-358"
+      "owner_token": "sample-358",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 359,
@@ -5720,7 +6436,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-359"
+      "owner_token": "sample-359",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 360,
@@ -5738,7 +6456,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-360"
+      "owner_token": "sample-360",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 361,
@@ -5752,7 +6472,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-361"
+      "owner_token": "sample-361",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 362,
@@ -5769,7 +6491,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-362"
+      "owner_token": "sample-362",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 363,
@@ -5785,7 +6509,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-363"
+      "owner_token": "sample-363",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 364,
@@ -5801,7 +6527,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-364"
+      "owner_token": "sample-364",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 365,
@@ -5815,7 +6543,9 @@
       "reporter": "joy",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-365"
+      "owner_token": "sample-365",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 366,
@@ -5825,7 +6555,7 @@
       "category": "id",
       "location": "guard house",
       "date_iso": "2026-10-14",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [
         "gym",
@@ -5833,7 +6563,9 @@
         "school"
       ],
       "is_sample": true,
-      "owner_token": "sample-366"
+      "owner_token": "sample-366",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 367,
@@ -5843,11 +6575,13 @@
       "category": "umbrella",
       "location": "computer lab 2",
       "date_iso": "2026-10-09",
-      "status": "claimed",
+      "status": "open",
       "reporter": "migs",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-367"
+      "owner_token": "sample-367",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 368,
@@ -5863,7 +6597,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-368"
+      "owner_token": "sample-368",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 369,
@@ -5881,7 +6617,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-369"
+      "owner_token": "sample-369",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 370,
@@ -5891,11 +6629,13 @@
       "category": "other",
       "location": "silent area",
       "date_iso": "2026-09-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "che",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-370"
+      "owner_token": "sample-370",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 371,
@@ -5912,7 +6652,9 @@
         "puti"
       ],
       "is_sample": true,
-      "owner_token": "sample-371"
+      "owner_token": "sample-371",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 372,
@@ -5930,7 +6672,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-372"
+      "owner_token": "sample-372",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 373,
@@ -5944,7 +6688,9 @@
       "reporter": "gigi",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-373"
+      "owner_token": "sample-373",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 374,
@@ -5958,7 +6704,9 @@
       "reporter": "che",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-374"
+      "owner_token": "sample-374",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 375,
@@ -5974,7 +6722,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-375"
+      "owner_token": "sample-375",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 376,
@@ -5992,7 +6742,9 @@
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-376"
+      "owner_token": "sample-376",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 377,
@@ -6010,7 +6762,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-377"
+      "owner_token": "sample-377",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 378,
@@ -6024,7 +6778,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-378"
+      "owner_token": "sample-378",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 379,
@@ -6040,7 +6796,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-379"
+      "owner_token": "sample-379",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 380,
@@ -6054,7 +6812,9 @@
       "reporter": "jomar",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-380"
+      "owner_token": "sample-380",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 381,
@@ -6068,7 +6828,9 @@
       "reporter": "camille",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-381"
+      "owner_token": "sample-381",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 382,
@@ -6082,7 +6844,9 @@
       "reporter": "nicole",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-382"
+      "owner_token": "sample-382",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 383,
@@ -6098,7 +6862,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-383"
+      "owner_token": "sample-383",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 384,
@@ -6112,7 +6878,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-384"
+      "owner_token": "sample-384",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 385,
@@ -6126,7 +6894,9 @@
       "reporter": "dave",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-385"
+      "owner_token": "sample-385",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 386,
@@ -6140,7 +6910,9 @@
       "reporter": "bryan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-386"
+      "owner_token": "sample-386",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 387,
@@ -6154,7 +6926,9 @@
       "reporter": "jessa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-387"
+      "owner_token": "sample-387",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 388,
@@ -6164,11 +6938,13 @@
       "category": "other",
       "location": "walkway near gate",
       "date_iso": "2026-10-13",
-      "status": "claimed",
+      "status": "open",
       "reporter": "gelo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-388"
+      "owner_token": "sample-388",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 389,
@@ -6184,7 +6960,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-389"
+      "owner_token": "sample-389",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 390,
@@ -6202,7 +6980,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-390"
+      "owner_token": "sample-390",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 391,
@@ -6216,7 +6996,9 @@
       "reporter": "joy",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-391"
+      "owner_token": "sample-391",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 392,
@@ -6230,7 +7012,9 @@
       "reporter": "adrian",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-392"
+      "owner_token": "sample-392",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 393,
@@ -6240,13 +7024,15 @@
       "category": "id",
       "location": "covered court, bench 3",
       "date_iso": "2026-10-26",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jessa",
       "tags": [
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-393"
+      "owner_token": "sample-393",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 394,
@@ -6263,7 +7049,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-394"
+      "owner_token": "sample-394",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 395,
@@ -6277,7 +7065,9 @@
       "reporter": "andrea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-395"
+      "owner_token": "sample-395",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 396,
@@ -6291,7 +7081,9 @@
       "reporter": "jr",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-396"
+      "owner_token": "sample-396",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 397,
@@ -6305,7 +7097,9 @@
       "reporter": "mark",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-397"
+      "owner_token": "sample-397",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 398,
@@ -6321,7 +7115,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-398"
+      "owner_token": "sample-398",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 399,
@@ -6335,7 +7131,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-399"
+      "owner_token": "sample-399",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 400,
@@ -6351,7 +7149,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-400"
+      "owner_token": "sample-400",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 401,
@@ -6369,7 +7169,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-401"
+      "owner_token": "sample-401",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 402,
@@ -6379,7 +7181,7 @@
       "category": "id",
       "location": "elevator lobby",
       "date_iso": "2026-08-22",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "asap",
@@ -6387,7 +7189,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-402"
+      "owner_token": "sample-402",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 403,
@@ -6397,13 +7201,15 @@
       "category": "umbrella",
       "location": "org room",
       "date_iso": "2026-08-01",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "rush"
       ],
       "is_sample": true,
-      "owner_token": "sample-403"
+      "owner_token": "sample-403",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 404,
@@ -6421,7 +7227,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-404"
+      "owner_token": "sample-404",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 405,
@@ -6435,7 +7243,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-405"
+      "owner_token": "sample-405",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 406,
@@ -6451,7 +7261,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-406"
+      "owner_token": "sample-406",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 407,
@@ -6461,11 +7273,13 @@
       "category": "other",
       "location": "walkway near gate",
       "date_iso": "2026-11-20",
-      "status": "claimed",
+      "status": "open",
       "reporter": "rish",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-407"
+      "owner_token": "sample-407",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 408,
@@ -6482,7 +7296,9 @@
         "checked"
       ],
       "is_sample": true,
-      "owner_token": "sample-408"
+      "owner_token": "sample-408",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 409,
@@ -6496,7 +7312,9 @@
       "reporter": "dave",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-409"
+      "owner_token": "sample-409",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 410,
@@ -6510,7 +7328,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-410"
+      "owner_token": "sample-410",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 411,
@@ -6526,7 +7346,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-411"
+      "owner_token": "sample-411",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 412,
@@ -6536,14 +7358,16 @@
       "category": "other",
       "location": "covered court, bench 3",
       "date_iso": "2026-11-06",
-      "status": "claimed",
+      "status": "open",
       "reporter": "camille",
       "tags": [
         "ukay",
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-412"
+      "owner_token": "sample-412",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 413,
@@ -6553,14 +7377,16 @@
       "category": "phone",
       "location": "bleachers near the stage",
       "date_iso": "2026-10-11",
-      "status": "claimed",
+      "status": "open",
       "reporter": "dave",
       "tags": [
         "gym",
         "second hand"
       ],
       "is_sample": true,
-      "owner_token": "sample-413"
+      "owner_token": "sample-413",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 414,
@@ -6576,7 +7402,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-414"
+      "owner_token": "sample-414",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 415,
@@ -6592,7 +7420,9 @@
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-415"
+      "owner_token": "sample-415",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 416,
@@ -6609,7 +7439,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-416"
+      "owner_token": "sample-416",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 417,
@@ -6623,7 +7455,9 @@
       "reporter": "dave",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-417"
+      "owner_token": "sample-417",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 418,
@@ -6639,7 +7473,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-418"
+      "owner_token": "sample-418",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 419,
@@ -6655,7 +7491,9 @@
         "ID"
       ],
       "is_sample": true,
-      "owner_token": "sample-419"
+      "owner_token": "sample-419",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 420,
@@ -6669,7 +7507,9 @@
       "reporter": "denden",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-420"
+      "owner_token": "sample-420",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 421,
@@ -6686,7 +7526,9 @@
         "resibo"
       ],
       "is_sample": true,
-      "owner_token": "sample-421"
+      "owner_token": "sample-421",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 422,
@@ -6704,7 +7546,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-422"
+      "owner_token": "sample-422",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 423,
@@ -6721,7 +7565,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-423"
+      "owner_token": "sample-423",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 424,
@@ -6737,7 +7583,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-424"
+      "owner_token": "sample-424",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 425,
@@ -6755,7 +7603,9 @@
         "calculator"
       ],
       "is_sample": true,
-      "owner_token": "sample-425"
+      "owner_token": "sample-425",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 426,
@@ -6771,7 +7621,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-426"
+      "owner_token": "sample-426",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 427,
@@ -6785,7 +7637,9 @@
       "reporter": "bea",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-427"
+      "owner_token": "sample-427",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 428,
@@ -6801,7 +7655,9 @@
         "asul"
       ],
       "is_sample": true,
-      "owner_token": "sample-428"
+      "owner_token": "sample-428",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 429,
@@ -6815,7 +7671,9 @@
       "reporter": "jessa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-429"
+      "owner_token": "sample-429",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 430,
@@ -6829,7 +7687,9 @@
       "reporter": "adrian",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-430"
+      "owner_token": "sample-430",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 431,
@@ -6847,7 +7707,9 @@
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-431"
+      "owner_token": "sample-431",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 432,
@@ -6861,7 +7723,9 @@
       "reporter": "karlo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-432"
+      "owner_token": "sample-432",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 433,
@@ -6871,11 +7735,13 @@
       "category": "id",
       "location": "faculty room",
       "date_iso": "2026-11-01",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-433"
+      "owner_token": "sample-433",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 434,
@@ -6885,11 +7751,13 @@
       "category": "bag",
       "location": "fourth floor hallway",
       "date_iso": "2026-10-22",
-      "status": "claimed",
+      "status": "open",
       "reporter": "tintin",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-434"
+      "owner_token": "sample-434",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 435,
@@ -6906,7 +7774,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-435"
+      "owner_token": "sample-435",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 436,
@@ -6920,7 +7790,9 @@
       "reporter": "che",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-436"
+      "owner_token": "sample-436",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 437,
@@ -6934,7 +7806,9 @@
       "reporter": "joy",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-437"
+      "owner_token": "sample-437",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 438,
@@ -6948,7 +7822,9 @@
       "reporter": "kim",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-438"
+      "owner_token": "sample-438",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 439,
@@ -6958,14 +7834,16 @@
       "category": "umbrella",
       "location": "new building",
       "date_iso": "2026-09-21",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bryan",
       "tags": [
         "puti",
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-439"
+      "owner_token": "sample-439",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 440,
@@ -6983,7 +7861,9 @@
         "earphones"
       ],
       "is_sample": true,
-      "owner_token": "sample-440"
+      "owner_token": "sample-440",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 441,
@@ -6997,7 +7877,9 @@
       "reporter": "ivan",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-441"
+      "owner_token": "sample-441",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 442,
@@ -7007,14 +7889,16 @@
       "category": "umbrella",
       "location": "org room",
       "date_iso": "2026-11-04",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bea",
       "tags": [
         "earphones",
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-442"
+      "owner_token": "sample-442",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 443,
@@ -7030,7 +7914,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-443"
+      "owner_token": "sample-443",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 444,
@@ -7044,7 +7930,9 @@
       "reporter": "camille",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-444"
+      "owner_token": "sample-444",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 445,
@@ -7060,7 +7948,9 @@
         "ID"
       ],
       "is_sample": true,
-      "owner_token": "sample-445"
+      "owner_token": "sample-445",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 446,
@@ -7074,7 +7964,9 @@
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-446"
+      "owner_token": "sample-446",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 447,
@@ -7092,7 +7984,9 @@
         "cellphone"
       ],
       "is_sample": true,
-      "owner_token": "sample-447"
+      "owner_token": "sample-447",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 448,
@@ -7109,7 +8003,9 @@
         "lanyard"
       ],
       "is_sample": true,
-      "owner_token": "sample-448"
+      "owner_token": "sample-448",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 449,
@@ -7123,7 +8019,9 @@
       "reporter": "rish",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-449"
+      "owner_token": "sample-449",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 450,
@@ -7139,7 +8037,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-450"
+      "owner_token": "sample-450",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 451,
@@ -7155,7 +8055,9 @@
         "found"
       ],
       "is_sample": true,
-      "owner_token": "sample-451"
+      "owner_token": "sample-451",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 452,
@@ -7172,7 +8074,9 @@
         "lost"
       ],
       "is_sample": true,
-      "owner_token": "sample-452"
+      "owner_token": "sample-452",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 453,
@@ -7189,7 +8093,9 @@
         "wallet"
       ],
       "is_sample": true,
-      "owner_token": "sample-453"
+      "owner_token": "sample-453",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 454,
@@ -7199,13 +8105,15 @@
       "category": "phone",
       "location": "canteen sink",
       "date_iso": "2026-08-31",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bea",
       "tags": [
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-454"
+      "owner_token": "sample-454",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 455,
@@ -7215,13 +8123,15 @@
       "category": "bag",
       "location": "room 311",
       "date_iso": "2026-09-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-455"
+      "owner_token": "sample-455",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 456,
@@ -7237,7 +8147,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-456"
+      "owner_token": "sample-456",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 457,
@@ -7254,7 +8166,9 @@
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-457"
+      "owner_token": "sample-457",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 458,
@@ -7268,7 +8182,9 @@
       "reporter": "hazel",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-458"
+      "owner_token": "sample-458",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 459,
@@ -7284,7 +8200,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-459"
+      "owner_token": "sample-459",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 460,
@@ -7300,7 +8218,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-460"
+      "owner_token": "sample-460",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 461,
@@ -7316,7 +8236,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-461"
+      "owner_token": "sample-461",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 462,
@@ -7332,7 +8254,9 @@
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-462"
+      "owner_token": "sample-462",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 463,
@@ -7349,7 +8273,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-463"
+      "owner_token": "sample-463",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 464,
@@ -7359,13 +8285,15 @@
       "category": "other",
       "location": "side gate",
       "date_iso": "2026-10-04",
-      "status": "claimed",
+      "status": "open",
       "reporter": "tintin",
       "tags": [
         "itim"
       ],
       "is_sample": true,
-      "owner_token": "sample-464"
+      "owner_token": "sample-464",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 465,
@@ -7375,7 +8303,7 @@
       "category": "umbrella",
       "location": "clinic waiting area",
       "date_iso": "2026-09-21",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jessa",
       "tags": [
         "pula",
@@ -7383,7 +8311,9 @@
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-465"
+      "owner_token": "sample-465",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 466,
@@ -7397,7 +8327,9 @@
       "reporter": "ate shai",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-466"
+      "owner_token": "sample-466",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 467,
@@ -7407,14 +8339,16 @@
       "category": "other",
       "location": "chapel",
       "date_iso": "2026-08-16",
-      "status": "claimed",
+      "status": "open",
       "reporter": "jr",
       "tags": [
         "resibo",
         "ngalan"
       ],
       "is_sample": true,
-      "owner_token": "sample-467"
+      "owner_token": "sample-467",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 468,
@@ -7428,7 +8362,9 @@
       "reporter": "mark",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-468"
+      "owner_token": "sample-468",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 469,
@@ -7446,7 +8382,9 @@
         "payong"
       ],
       "is_sample": true,
-      "owner_token": "sample-469"
+      "owner_token": "sample-469",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 470,
@@ -7462,7 +8400,9 @@
         "susi"
       ],
       "is_sample": true,
-      "owner_token": "sample-470"
+      "owner_token": "sample-470",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 471,
@@ -7479,7 +8419,9 @@
         "pula"
       ],
       "is_sample": true,
-      "owner_token": "sample-471"
+      "owner_token": "sample-471",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 472,
@@ -7489,13 +8431,15 @@
       "category": "other",
       "location": "cashier window",
       "date_iso": "2026-09-27",
-      "status": "claimed",
+      "status": "open",
       "reporter": "dave",
       "tags": [
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-472"
+      "owner_token": "sample-472",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 473,
@@ -7511,7 +8455,9 @@
         "charger"
       ],
       "is_sample": true,
-      "owner_token": "sample-473"
+      "owner_token": "sample-473",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 474,
@@ -7527,7 +8473,9 @@
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-474"
+      "owner_token": "sample-474",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 475,
@@ -7543,7 +8491,9 @@
         "bag"
       ],
       "is_sample": true,
-      "owner_token": "sample-475"
+      "owner_token": "sample-475",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 476,
@@ -7553,13 +8503,15 @@
       "category": "phone",
       "location": "cashier window",
       "date_iso": "2026-10-24",
-      "status": "claimed",
+      "status": "open",
       "reporter": "tintin",
       "tags": [
         "ukay"
       ],
       "is_sample": true,
-      "owner_token": "sample-476"
+      "owner_token": "sample-476",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 477,
@@ -7577,7 +8529,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-477"
+      "owner_token": "sample-477",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 478,
@@ -7595,7 +8549,9 @@
         "jacket"
       ],
       "is_sample": true,
-      "owner_token": "sample-478"
+      "owner_token": "sample-478",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 479,
@@ -7605,11 +8561,13 @@
       "category": "id",
       "location": "gym bleachers",
       "date_iso": "2026-08-10",
-      "status": "claimed",
+      "status": "open",
       "reporter": "nico",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-479"
+      "owner_token": "sample-479",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 480,
@@ -7623,7 +8581,9 @@
       "reporter": "joy",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-480"
+      "owner_token": "sample-480",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 481,
@@ -7637,7 +8597,9 @@
       "reporter": "mika",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-481"
+      "owner_token": "sample-481",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 482,
@@ -7651,7 +8613,9 @@
       "reporter": "gelo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-482"
+      "owner_token": "sample-482",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 483,
@@ -7669,7 +8633,9 @@
         "library"
       ],
       "is_sample": true,
-      "owner_token": "sample-483"
+      "owner_token": "sample-483",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 484,
@@ -7683,7 +8649,9 @@
       "reporter": "gigi",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-484"
+      "owner_token": "sample-484",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 485,
@@ -7697,7 +8665,9 @@
       "reporter": "gigi",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-485"
+      "owner_token": "sample-485",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 486,
@@ -7713,7 +8683,9 @@
         "salamat"
       ],
       "is_sample": true,
-      "owner_token": "sample-486"
+      "owner_token": "sample-486",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 487,
@@ -7723,14 +8695,16 @@
       "category": "bag",
       "location": "fourth floor hallway",
       "date_iso": "2026-08-05",
-      "status": "claimed",
+      "status": "open",
       "reporter": "franco",
       "tags": [
         "unclaimed",
         "asap"
       ],
       "is_sample": true,
-      "owner_token": "sample-487"
+      "owner_token": "sample-487",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 488,
@@ -7740,13 +8714,15 @@
       "category": "umbrella",
       "location": "beside the water dispenser",
       "date_iso": "2026-08-09",
-      "status": "claimed",
+      "status": "open",
       "reporter": "kim",
       "tags": [
         "pitaka"
       ],
       "is_sample": true,
-      "owner_token": "sample-488"
+      "owner_token": "sample-488",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 489,
@@ -7756,7 +8732,7 @@
       "category": "umbrella",
       "location": "jeepney terminal",
       "date_iso": "2026-08-08",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bryan",
       "tags": [
         "wallet",
@@ -7764,7 +8740,9 @@
         "tumbler"
       ],
       "is_sample": true,
-      "owner_token": "sample-489"
+      "owner_token": "sample-489",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 490,
@@ -7774,13 +8752,15 @@
       "category": "paper",
       "location": "admin building",
       "date_iso": "2026-09-12",
-      "status": "claimed",
+      "status": "open",
       "reporter": "bong",
       "tags": [
         "gym"
       ],
       "is_sample": true,
-      "owner_token": "sample-490"
+      "owner_token": "sample-490",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 491,
@@ -7794,7 +8774,9 @@
       "reporter": "kim",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-491"
+      "owner_token": "sample-491",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 492,
@@ -7808,7 +8790,9 @@
       "reporter": "sasa",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-492"
+      "owner_token": "sample-492",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 493,
@@ -7822,7 +8806,9 @@
       "reporter": "kuya ron",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-493"
+      "owner_token": "sample-493",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 494,
@@ -7838,7 +8824,9 @@
         "rosary"
       ],
       "is_sample": true,
-      "owner_token": "sample-494"
+      "owner_token": "sample-494",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 495,
@@ -7854,7 +8842,9 @@
         "PE"
       ],
       "is_sample": true,
-      "owner_token": "sample-495"
+      "owner_token": "sample-495",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 496,
@@ -7870,7 +8860,9 @@
         "exam week"
       ],
       "is_sample": true,
-      "owner_token": "sample-496"
+      "owner_token": "sample-496",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 497,
@@ -7888,7 +8880,9 @@
         "unclaimed"
       ],
       "is_sample": true,
-      "owner_token": "sample-497"
+      "owner_token": "sample-497",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 498,
@@ -7902,7 +8896,9 @@
       "reporter": "renzo",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-498"
+      "owner_token": "sample-498",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 499,
@@ -7919,7 +8915,9 @@
         "urgent"
       ],
       "is_sample": true,
-      "owner_token": "sample-499"
+      "owner_token": "sample-499",
+      "has_image": true,
+      "image_count": 1
     },
     {
       "id": 500,
@@ -7933,7 +8931,9 @@
       "reporter": "lala",
       "tags": [],
       "is_sample": true,
-      "owner_token": "sample-500"
+      "owner_token": "sample-500",
+      "has_image": true,
+      "image_count": 1
     }
   ]
 }

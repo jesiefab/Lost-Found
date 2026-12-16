@@ -192,7 +192,7 @@ export function validatePatch(changes: unknown): CleanFields {
         break;
       case "status":
         if (!STATUSES.includes(value as ItemStatus)) {
-          throw new StoreError("validation", "status must be 'open', 'claimed' or 'returned'");
+          throw new StoreError("validation", "status must be 'open' or 'returned'");
         }
         clean.status = value as ItemStatus;
         break;

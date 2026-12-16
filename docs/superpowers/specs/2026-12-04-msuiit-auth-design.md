@@ -2,7 +2,7 @@
 
 - Date: 2026-12-04
 - Course: CCC121 (data structures & algorithms project)
-- Status: approved
+- Status: implemented
 
 ## Intent and why
 

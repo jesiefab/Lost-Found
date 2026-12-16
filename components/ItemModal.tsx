@@ -26,7 +26,11 @@ const ACTION_QUIET = `${ACTION} border border-olive/20 bg-cream text-ink/80 hove
 const ACTION_DANGER = `${ACTION} border border-brick/30 bg-red/5 text-brick hover:bg-red/10`;
 const ACTION_PRIMARY = `${ACTION} bg-accent text-paper hover:brightness-110`;
 
-/** One photo fills the row; several share it, and every one opens the viewer. */
+/**
+ * Same photo layout as the result cards: one photo fills the block, two sit
+ * side by side, and more show two plus a "+N" tile that covers the third
+ * photo. Every tile opens the viewer.
+ */
 function PhotoGallery({
   photos,
   itemId,
@@ -37,45 +41,93 @@ function PhotoGallery({
   onOpen: (index: number) => void;
 }) {
   if (photos.length === 0) return null;
+  const tile = "h-full w-full rounded-none border-0 bg-[#e9e9e6]";
+  const tileButton = "block h-full w-full cursor-zoom-in overflow-hidden";
+  const frame =
+    "mt-3 grid overflow-hidden rounded-lg border border-olive/20 bg-[#e9e9e6]";
+
   if (photos.length === 1) {
     return (
       <button
         type="button"
         onClick={() => onOpen(0)}
         aria-label={`Open the photo of #${itemId}`}
-        className="mt-3 block w-full cursor-zoom-in"
+        className="mt-3 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-olive/20"
       >
         <ReportImage
           src={photos[0]}
           alt={`Photo attached to #${itemId}`}
-          boxClassName="rounded-lg border border-olive/20"
-          className="max-h-[320px] w-full object-cover"
-          loadingClassName="min-h-[220px]"
+          boxClassName="aspect-video w-full"
+          className="h-full w-full object-cover"
+          loadingClassName=""
         />
       </button>
     );
   }
-  return (
-    <ul className="mt-3 grid grid-cols-3 gap-1.5">
-      {photos.map((src, index) => (
-        <li key={`${index}-${src.slice(-24)}`}>
+
+  if (photos.length === 2) {
+    return (
+      <div className={`${frame} aspect-video grid-cols-2 grid-rows-1 gap-1`}>
+        {photos.map((src, index) => (
           <button
+            key={`${index}-${src.slice(-24)}`}
             type="button"
             onClick={() => onOpen(index)}
             aria-label={`Open photo ${index + 1} of ${photos.length}`}
-            className="block h-[104px] w-full cursor-zoom-in overflow-hidden rounded-lg border border-olive/20"
+            className={tileButton}
           >
             <ReportImage
               src={src}
               alt={`Photo ${index + 1} of #${itemId}`}
-              boxClassName="h-full w-full"
+              boxClassName={tile}
               className="h-full w-full object-cover"
               loadingClassName=""
             />
           </button>
-        </li>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${frame} aspect-[4/3] grid-cols-2 grid-rows-2 gap-1`}>
+      {photos.slice(0, 2).map((src, index) => (
+        <button
+          key={`${index}-${src.slice(-24)}`}
+          type="button"
+          onClick={() => onOpen(index)}
+          aria-label={`Open photo ${index + 1} of ${photos.length}`}
+          className={tileButton}
+        >
+          <ReportImage
+            src={src}
+            alt={`Photo ${index + 1} of #${itemId}`}
+            boxClassName={tile}
+            className="h-full w-full object-cover"
+            loadingClassName=""
+          />
+        </button>
       ))}
-    </ul>
+      <button
+        type="button"
+        onClick={() => onOpen(2)}
+        aria-label={`Open photo 3 of ${photos.length}`}
+        className={`${tileButton} relative col-span-2`}
+      >
+        <ReportImage
+          src={photos[2]}
+          alt={`Photo 3 of #${itemId}`}
+          boxClassName={tile}
+          className="h-full w-full object-cover"
+          loadingClassName=""
+        />
+        {photos.length > 3 && (
+          <span className="absolute inset-0 flex items-center justify-center bg-ink/70 font-serif text-4xl font-bold text-paper">
+            +{photos.length - 3}
+          </span>
+        )}
+      </button>
+    </div>
   );
 }
 
@@ -276,7 +328,7 @@ export default function ItemModal({
                     Delete
                   </button>
                 )}
-                {!item.mine && item.kind !== "lost" && (
+                {!item.mine && item.kind !== "lost" && item.status !== "returned" && (
                   <button
                     type="button"
                     onClick={() => onClaim(item)}
@@ -415,7 +467,7 @@ export default function ItemModal({
                       type="submit"
                       disabled={comments.posting || !comments.draft.trim()}
                       className="mt-2 rounded-md bg-accent px-3.5 py-1.5 text-[12px] font-semibold text-paper hover:brightness-110 disabled:opacity-50"
-                      >
+                    >
                       {comments.posting ? "Posting…" : "Post comment"}
                     </button>
                   </>

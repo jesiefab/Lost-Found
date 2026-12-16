@@ -32,7 +32,7 @@ type Props = {
 };
 
 const CATEGORIES = ["Things", "Electronics", "ID", "Other"];
-const STATUSES = ["open", "claimed", "returned"];
+const STATUSES = ["open", "returned"];
 
 export default function EditItemDialog({ open, item, onClose, onSubmit }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
