@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getBoardScope, setBoardScope, subscribeBoardScope } from "@/lib/boardScope";
 import { BOARD_BG } from "@/lib/boardBackground";
+import {
+  getBoardSearch,
+  setBoardSearch,
+  subscribeBoardSearch,
+} from "@/lib/boardSearch";
 import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
 import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
@@ -82,14 +87,14 @@ export default function Board() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<string>(() => getBoardScope().kind);
+  const [query, setQuery] = useState(() => getBoardSearch().query);
+  const [kind, setKind] = useState<string>(() => getBoardSearch().kind || getBoardScope().kind);
   // My Finds / My Losts narrow the board to the signed-in user's own reports.
   const [mine, setMine] = useState<boolean>(() => getBoardScope().mine);
-  const [category, setCategory] = useState("");
-  const [status, setStatus] = useState("");
-  const [from, setFrom] = useState("");
-  const [sort, setSort] = useState("newest");
+  const [category, setCategory] = useState(() => getBoardSearch().category);
+  const [status, setStatus] = useState(() => getBoardSearch().status);
+  const [from, setFrom] = useState(() => getBoardSearch().from);
+  const [sort, setSort] = useState(() => getBoardSearch().sort);
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [payload, setPayload] = useState<SearchResponse | null>(null);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
@@ -108,6 +113,21 @@ export default function Board() {
   const controller = useRef<AbortController | null>(null);
 
   useEffect(() => subscribeHomeView(setHomeView), []);
+
+  // The compact search bar on the landing page shares its query and filters with the board.
+  useEffect(
+    () =>
+      subscribeBoardSearch((next) => {
+        setQuery(next.query);
+        setKind(next.kind);
+        setCategory(next.category);
+        setStatus(next.status);
+        setFrom(next.from);
+        setSort(next.sort);
+        setActiveChip(null);
+      }),
+    [],
+  );
 
   useEffect(() => {
     fetch("/api/auth/session")
@@ -128,6 +148,7 @@ export default function Board() {
       subscribeBoardScope((scope) => {
         setMine(scope.mine);
         setKind(scope.kind);
+        setBoardSearch({ kind: scope.kind });
       }),
     [],
   );
@@ -375,6 +396,7 @@ export default function Board() {
   const pickChip = useCallback((value: string) => {
     setActiveChip(value);
     setQuery(value);
+    setBoardSearch({ query: value });
   }, []);
 
   if (!hasLoadedOnce && loading) {
@@ -399,7 +421,7 @@ export default function Board() {
       <div className="sticky top-0 z-30">
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent transition-opacity duration-300 ${
+          className={`board-top-haze pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent transition-opacity duration-300 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -410,22 +432,39 @@ export default function Board() {
           onQuery={(value) => {
             setQuery(value);
             setActiveChip(null);
+            setBoardSearch({ query: value });
           }}
           kind={kind}
-          onKind={setKind}
+          onKind={(value) => {
+            setKind(value);
+            setBoardSearch({ kind: value });
+          }}
           category={category}
-          onCategory={setCategory}
+          onCategory={(value) => {
+            setCategory(value);
+            setBoardSearch({ category: value });
+          }}
           status={status}
-          onStatus={setStatus}
+          onStatus={(value) => {
+            setStatus(value);
+            setBoardSearch({ status: value });
+          }}
           from={from}
-          onFrom={setFrom}
+          onFrom={(value) => {
+            setFrom(value);
+            setBoardSearch({ from: value });
+          }}
           sort={sort}
-          onSort={setSort}
+          onSort={(value) => {
+            setSort(value);
+            setBoardSearch({ sort: value });
+          }}
           suggestions={suggestions}
           suggestionNote={suggestionNote}
           onPickSuggestion={(term) => {
             setQuery(term);
             setActiveChip(null);
+            setBoardSearch({ query: term });
           }}
         />
       </section>

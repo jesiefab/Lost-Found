@@ -36,6 +36,8 @@ export default function HomeExperience() {
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }, []);
 
+  const goToBrowse = useCallback(() => scrollToY(getBrowseTop()), [getBrowseTop, scrollToY]);
+
   // The landing page rides above the board. Crossing the boundary switches
   // the view so the sidebar belongs to the board only.
   useEffect(() => {
@@ -168,7 +170,7 @@ export default function HomeExperience() {
 
   return (
     <div className="relative">
-      <Landing children={undefined} />
+      <Landing onSearch={goToBrowse} />
       <div id="browse" ref={browseRef} className="relative min-h-screen">
         <Board />
       </div>
