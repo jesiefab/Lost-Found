@@ -194,6 +194,10 @@ export default function NotificationsWindow({
     <dialog
       ref={dialogRef}
       onClose={onClose}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.currentTarget.close();
+      }}
       aria-labelledby="notifications-window-title"
       className="mx-auto mb-auto mt-[6vh] w-full max-w-[620px] overflow-hidden rounded-xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >
