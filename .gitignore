@@ -1,21 +1,33 @@
+# Environment
 .env
 .env.*
 !.env.example
+
+# Dependencies
 node_modules/
-.vercel/
+
+# Next.js
 .next/
+out/
 next-env.d.ts
-lib/generated/
 *.tsbuildinfo
-.build.log
-.cloud-attachments/
-.freebuff/
+
+# Prisma generated client
+lib/generated/
+
+# Vercel
+.vercel/
+
+# Logs
+*.log
+
+# OS / editor
 .DS_Store
 Thumbs.db
-.dev.log
-.dev-db.log
-.typecheck.log
-.idea
-.codex
-.claude
-/lib/generated/prisma
+.idea/
+
+# Local tools
+.cloud-attachments/
+.freebuff/
+.codex/
+.claude/
