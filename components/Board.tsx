@@ -396,13 +396,13 @@ export default function Board() {
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
-      <section className="mx-auto max-w-7xl px-4 pb-6 pt-4">
+      <section className="w-full px-4 pb-6 pt-4 sm:px-6 lg:px-8">
         <SearchBar />
       </section>
       </div>
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-4">
+      <main className="w-full px-4 py-4 sm:px-6 lg:px-8">
         <section className="min-w-0">
           {mine && (
             <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-paper/70">

@@ -3,8 +3,8 @@
 import { createLayout, type AutoLayout } from "animejs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openItemWindow } from "@/lib/itemWindow";
-import ReportImage from "./ReportImage";
 import { getSidebarCollapsed, subscribeSidebarCollapsed } from "@/lib/sidebarState";
+import ReportImage from "./ReportImage";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
 const PAGE_SIZE = 50; // cards revealed per scroll step
@@ -13,8 +13,22 @@ const ENTER_MS = 620;
 const LEAVE_MS = 360;
 const ENTER_COLUMN_DELAY_MS = 55;
 const LEAVE_CLEANUP_MS = 460;
-// Matches the rail's CSS width transition (duration-200).
-const RAIL_TRANSITION_MS = 200;
+// Mobile widths use a minimum card width; COLUMN_GAP matches `gap-5` below.
+const MIN_COLUMN_WIDTH = 250;
+const COLUMN_GAP = 20;
+const RAIL_SETTLE_MS = 220;
+
+// Columns for the desktop board with the sidebar closed. Wider screens add
+// columns in steps; from 2560px up, each extra 320px adds one more column.
+function closedDesktopColumns(viewportWidth: number): number {
+  if (viewportWidth >= 2560) return 8 + Math.floor((viewportWidth - 2560) / 320);
+  if (viewportWidth >= 2304) return 7;
+  if (viewportWidth >= 2048) return 6;
+  if (viewportWidth >= 1600) return 5;
+  if (viewportWidth >= 1280) return 4;
+  if (viewportWidth >= 1024) return 3;
+  return 2;
+}
 
 type Entry = { item: PublicItem; exiting?: boolean };
 type Model = { columns: number; stacks: Entry[][] };
@@ -272,47 +286,50 @@ export default function ResultsList({
 
   const [model, setModel] = useState<Model>({ columns: 0, stacks: [] });
   const [columns, setColumns] = useState(0);
-
-  // A collapsed rail leaves more room, so the board gains one column: three
-  // while the rail is open, four while it is closed.
   const [railCollapsed, setRailCollapsed] = useState(getSidebarCollapsed);
-  useEffect(() => subscribeSidebarCollapsed(setRailCollapsed), []);
   const startedRef = useRef(false);
 
-  // The old CSS grid held the breakpoints; the layout engine needs the count,
-  // so the same Tailwind breakpoints are read from the viewport here.
+  useEffect(() => subscribeSidebarCollapsed(setRailCollapsed), []);
+
+  // The column count follows the screen width. On desktop, the closed-sidebar
+  // count is reduced by one while the rail is open. Mobile widths fit as many
+  // columns as the board width allows. The short wait lets the rail finish
+  // sliding before the cards rearrange.
   useLayoutEffect(() => {
-    const read = () => {
-      const width = window.innerWidth;
+    const root = rootRef.current;
+    if (!root) return;
+    let timer: number | null = null;
+    const measure = () => {
+      const width = root.clientWidth;
+      if (width <= 0) return;
+      const viewportWidth = window.innerWidth;
       const next =
-        width >= 1280
-          ? railCollapsed
-            ? 4
-            : 3
-          : width >= 1024
-            ? railCollapsed
-              ? 3
-              : 2
-            : width >= 640
-              ? 2
-              : 1;
+        viewportWidth >= 768
+          ? Math.max(
+              1,
+              closedDesktopColumns(viewportWidth) - (railCollapsed ? 0 : 1),
+            )
+          : Math.max(
+              1,
+              Math.floor((width + COLUMN_GAP) / (MIN_COLUMN_WIDTH + COLUMN_GAP)),
+            );
       setColumns((current) => (current === next ? current : next));
     };
-    // The rail glides for 200ms. If the board switches columns in the same
-    // frame, the layout engine measures and animates every card, which blocks
-    // the main thread and makes the rail jump to its new width. Let the rail
-    // finish first, then rearrange the cards.
-    let timer: number | null = null;
-    if (startedRef.current) {
-      timer = window.setTimeout(read, RAIL_TRANSITION_MS);
-    } else {
+    const schedule = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(measure, RAIL_SETTLE_MS);
+    };
+    if (!startedRef.current) {
       startedRef.current = true;
-      read();
+      measure();
+    } else {
+      schedule();
     }
-    window.addEventListener("resize", read);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
     return () => {
       if (timer !== null) window.clearTimeout(timer);
-      window.removeEventListener("resize", read);
+      observer.disconnect();
     };
   }, [railCollapsed]);
 
@@ -482,7 +499,7 @@ export default function ResultsList({
         </p>
       )}
 
-      <div ref={rootRef} className="flex items-start gap-5" aria-live="polite">
+      <div ref={rootRef} className="flex w-full items-start gap-5" aria-live="polite">
         {model.stacks.map((stack, columnIndex) => (
           <div key={columnIndex} className="flex min-w-0 flex-1 flex-col gap-5">
             {stack.map((entry) => (
