@@ -8,6 +8,8 @@
  * because the real database may already hold it.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import rawSnapshot from "../../data/snapshot.json";
 import { fromRow, type Comment, type Item, type ItemRow, type Message, type Notification, type NotificationType } from "../dsa/types";
 import { applyCleanFields, fieldsOf, validateCommentBody, validateMessageBody, validateNew, validatePatch } from "../validate";
@@ -107,6 +109,20 @@ export function memoryDelete(itemId: number, ownerToken: string): Item {
 
 // -- attached photos (offline demo only; the database keeps the real ones) --
 const imageMemory = new Map<number, PhotoBytes[]>();
+let imagesLoaded = false;
+
+function ensureImages(): void {
+  if (imagesLoaded) return;
+  imagesLoaded = true;
+  for (const row of payload.rows) {
+    try {
+      const data = readFileSync(join(process.cwd(), "data", "sample-images", `${row.id}.svg`));
+      imageMemory.set(row.id, [{ mime: "image/svg+xml", data: new Uint8Array(data) }]);
+    } catch {
+      // no sample image for this row
+    }
+  }
+}
 
 /** Replace a report's whole photo list, in the order given. */
 export function memorySaveImages(itemId: number, photos: PhotoBytes[]): void {
@@ -127,6 +143,7 @@ export function memorySaveImages(itemId: number, photos: PhotoBytes[]): void {
 }
 
 export function memoryGetImage(itemId: number, position = 0): PhotoBytes | null {
+  ensureImages();
   return imageMemory.get(itemId)?.[position] ?? null;
 }
 
