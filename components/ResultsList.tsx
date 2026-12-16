@@ -1,11 +1,22 @@
 "use client";
 
+import { createLayout, type AutoLayout } from "animejs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openItemWindow } from "@/lib/itemWindow";
 import { getSidebarCollapsed, subscribeSidebarCollapsed } from "@/lib/sidebarState";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
-const PAGE_SIZE = 20; // cards revealed per scroll step
+const PAGE_SIZE = 50; // cards revealed per scroll step
+const MOVE_MS = 720;
+const ENTER_MS = 620;
+const LEAVE_MS = 360;
+const ENTER_COLUMN_DELAY_MS = 55;
+const LEAVE_CLEANUP_MS = 460;
+// Matches the rail's CSS width transition (duration-200).
+const RAIL_TRANSITION_MS = 200;
+
+type Entry = { item: PublicItem; exiting?: boolean };
+type Model = { columns: number; stacks: Entry[][] };
 
 type Props = {
   payload: SearchPayload | null;
@@ -16,6 +27,22 @@ type Props = {
   onDelete: (item: PublicItem) => void;
   sort?: string;
 };
+
+function deal(items: PublicItem[], columns: number): PublicItem[][] {
+  const stacks: PublicItem[][] = Array.from({ length: columns }, () => []);
+  items.forEach((item, index) => stacks[index % columns].push(item));
+  return stacks;
+}
+
+function activeKey(model: Model): string {
+  const ids: number[] = [];
+  model.stacks.forEach((stack) => {
+    stack.forEach((entry) => {
+      if (!entry.exiting) ids.push(entry.item.id);
+    });
+  });
+  return `${model.columns}:${ids.join(",")}`;
+}
 
 function Action({
   label,
@@ -65,12 +92,14 @@ function StatusBadge({ status }: { status: ItemStatus }) {
 
 function Card({
   item,
+  exiting = false,
   onOpen,
   onStatus,
   onClaim,
   onDelete,
 }: {
   item: PublicItem;
+  exiting?: boolean;
   onOpen: Props["onOpen"];
   onStatus: Props["onStatus"];
   onClaim: Props["onClaim"];
@@ -82,13 +111,18 @@ function Card({
 
   return (
     <article
+      data-result-card=""
+      data-layout-id={String(item.id)}
       onClick={(event) => {
         // The whole card opens the report window, except for the arrow link and
         // the action buttons, which keep doing their own job.
         if ((event.target as HTMLElement).closest("a,button")) return;
         onOpen(item);
       }}
-      className="relative cursor-pointer rounded-[10px] bg-cream p-4 shadow-[0_10px_24px_rgba(27,32,18,0.18)]"
+      className={
+        "relative cursor-pointer rounded-[10px] bg-cream p-4 shadow-[0_10px_24px_rgba(27,32,18,0.18)]" +
+        (exiting ? " hidden" : "")
+      }
     >
       {item.image_url && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -165,46 +199,181 @@ export default function ResultsList({
 }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const layoutRef = useRef<AutoLayout | null>(null);
+  const modelRef = useRef<Model>({ columns: 0, stacks: [] });
+  const payloadRef = useRef<SearchPayload | null>(payload);
+  const lastAnimatedRef = useRef<string | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
 
-  // Cards are dealt across the columns in reading order, so the list loads left
-  // to right while every card keeps its own height. The grid classes decide how
-  // many columns there are; the count is read back from what they rendered, so
-  // the breakpoints live in one place only.
-  // Zero until the grid has been measured, so a wrong column count is never
-  // painted.
+  const [model, setModel] = useState<Model>({ columns: 0, stacks: [] });
   const [columns, setColumns] = useState(0);
-  const gridRef = useRef<HTMLDivElement | null>(null);
 
-  // A collapsed rail leaves more room, so the grid gains one column: three
+  // A collapsed rail leaves more room, so the board gains one column: three
   // while the rail is open, four while it is closed.
   const [railCollapsed, setRailCollapsed] = useState(getSidebarCollapsed);
   useEffect(() => subscribeSidebarCollapsed(setRailCollapsed), []);
+  const startedRef = useRef(false);
 
+  // The old CSS grid held the breakpoints; the layout engine needs the count,
+  // so the same Tailwind breakpoints are read from the viewport here.
   useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
     const read = () => {
-      const tracks = getComputedStyle(grid).gridTemplateColumns;
-      const count = tracks && tracks !== "none" ? tracks.split(" ").filter(Boolean).length : 1;
-      setColumns((current) => (current === count ? current : count));
+      const width = window.innerWidth;
+      const next =
+        width >= 1280
+          ? railCollapsed
+            ? 4
+            : 3
+          : width >= 1024
+            ? railCollapsed
+              ? 3
+              : 2
+            : width >= 640
+              ? 2
+              : 1;
+      setColumns((current) => (current === next ? current : next));
     };
-    read();
-    const observer = new ResizeObserver(read);
-    observer.observe(grid);
-    // A width change that comes from the window also re-reads the grid, in case
-    // the observer is paused while the tab is hidden.
+    // The rail glides for 200ms. If the board switches columns in the same
+    // frame, the layout engine measures and animates every card, which blocks
+    // the main thread and makes the rail jump to its new width. Let the rail
+    // finish first, then rearrange the cards.
+    let timer: number | null = null;
+    if (startedRef.current) {
+      timer = window.setTimeout(read, RAIL_TRANSITION_MS);
+    } else {
+      startedRef.current = true;
+      read();
+    }
     window.addEventListener("resize", read);
     return () => {
-      observer.disconnect();
+      if (timer !== null) window.clearTimeout(timer);
       window.removeEventListener("resize", read);
     };
-    // The rail width changes the column classes, which can change the count
-    // without a size change on the grid itself.
   }, [railCollapsed]);
 
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [payload]);
+  // Anime.js layout replaces the grid: cards entering, leaving and swapping
+  // columns are animated from the state recorded before each DOM change.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const layout = createLayout(root, {
+      children: "[data-result-card]",
+      duration: MOVE_MS,
+      ease: "inOut(3)",
+      enterFrom: {
+        opacity: 0,
+        transform: "translateY(34px) scale(.92)",
+        duration: ENTER_MS,
+        // Cards enter in a soft left-to-right wave across the columns.
+        delay: (target) => {
+          if (!(target instanceof HTMLElement)) return 0;
+          const column = target.parentElement;
+          const parent = column?.parentElement;
+          if (!column || !parent) return 0;
+          const index = Array.prototype.indexOf.call(parent.children, column);
+          return index > 0 ? Math.min(index, 4) * ENTER_COLUMN_DELAY_MS : 0;
+        },
+        ease: "out(3)",
+      },
+      leaveTo: {
+        opacity: 0,
+        transform: "translateY(8px) scale(.9)",
+        duration: LEAVE_MS,
+        ease: "inOut(2)",
+      },
+      swapAt: { opacity: 1 },
+    });
+    layoutRef.current = layout;
+    return () => {
+      layoutRef.current = null;
+      layout.revert();
+    };
+  }, []);
+
+  // Build the rendered stacks from the payload. Cards that disappear stay one
+  // beat as hidden entries so the layout can animate them out.
+  useLayoutEffect(() => {
+    if (columns <= 0) return;
+    const payloadChanged = payloadRef.current !== payload;
+    if (payloadChanged) payloadRef.current = payload;
+
+    const limit = payloadChanged ? PAGE_SIZE : visibleCount;
+    const cap = payload ? payload.items.length : 0;
+    const listed = payload ? payload.items.slice(0, Math.min(limit, cap)) : [];
+
+    const current = modelRef.current;
+    const sameColumns = current.columns === columns && current.stacks.length === columns;
+    const nextStacks: Entry[][] = deal(listed, columns).map((stack) =>
+      stack.map((item) => ({ item })),
+    );
+
+    let exitingCount = 0;
+    if (sameColumns) {
+      const nextIds = new Set(listed.map((item) => item.id));
+      current.stacks.forEach((stack, columnIndex) => {
+        stack.forEach((entry) => {
+          if (entry.exiting || nextIds.has(entry.item.id)) return;
+          const ghost: Entry = { item: entry.item, exiting: true };
+          nextStacks[columnIndex]?.push(ghost);
+          exitingCount += 1;
+        });
+      });
+    }
+
+    const next: Model = { columns, stacks: nextStacks };
+    const structural =
+      activeKey(next) !== activeKey(current) || !sameColumns || exitingCount > 0;
+    if (!structural && !payloadChanged) return;
+
+    if (structural) {
+      const layout = layoutRef.current;
+      if (layout) {
+        // Only settle a running timeline: calling complete() on an already
+        // finished one re-applies stale inline transforms before record().
+        if (rootRef.current?.classList.contains("is-animated")) layout.timeline?.complete();
+        layout.record();
+      }
+    }
+    modelRef.current = next;
+    setModel(next);
+    if (payloadChanged) setVisibleCount(PAGE_SIZE);
+  }, [payload, visibleCount, columns]);
+
+  const modelKey = activeKey(model);
+
+  useLayoutEffect(() => {
+    const layout = layoutRef.current;
+    if (!layout || model.columns <= 0) return;
+    if (lastAnimatedRef.current === modelKey) return;
+    lastAnimatedRef.current = modelKey;
+    layout.animate();
+
+    const exits = model.stacks.flatMap((stack) =>
+      stack.filter((entry) => entry.exiting).map((entry) => entry.item.id),
+    );
+    if (!exits.length) return;
+    if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
+    exitTimerRef.current = window.setTimeout(() => {
+      exitTimerRef.current = null;
+      const current = modelRef.current;
+      const cleaned: Model = {
+        columns: current.columns,
+        stacks: current.stacks.map((stack) =>
+          stack.filter((entry) => !(entry.exiting && exits.includes(entry.item.id))),
+        ),
+      };
+      modelRef.current = cleaned;
+      setModel(cleaned);
+    }, LEAVE_CLEANUP_MS);
+  }, [model, modelKey]);
+
+  useEffect(
+    () => () => {
+      if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
+    },
+    [],
+  );
 
   const cap = payload ? payload.items.length : 0;
   const shown = payload ? payload.items.slice(0, Math.min(visibleCount, cap)) : [];
@@ -215,20 +384,17 @@ export default function ResultsList({
     if (!sentinel || !hasMore) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((count) => Math.min(count + PAGE_SIZE, cap));
-        }
+        if (!entries[0]?.isIntersecting) return;
+        // Cards sit out of flow while the layout animates, so the sentinel can
+        // look close to the viewport before the new cards settle.
+        if (rootRef.current?.classList.contains("is-animated")) return;
+        setVisibleCount((count) => Math.min(count + PAGE_SIZE, cap));
       },
       { rootMargin: "200px" },
     );
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, [hasMore, cap]);
-
-  const stacks: PublicItem[][] = Array.from({ length: columns }, () => []);
-  if (columns > 0) {
-    shown.forEach((item, index) => stacks[index % columns].push(item));
-  }
 
   const note = !payload
     ? ""
@@ -240,15 +406,6 @@ export default function ResultsList({
 
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-2">
-        <h2 className="font-mono text-[11px] uppercase tracking-wider text-paper/55">results</h2>
-        <span className="text-sm font-semibold text-paper">
-          {payload?.count ?? 0} {payload?.count === 1 ? "result" : "results"}
-        </span>
-        {loading && <span className="text-xs text-paper/45">searching…</span>}
-        <span className="text-xs text-paper/50">{note}</span>
-      </div>
-
       {payload && payload.count === 0 && (
         <p
           aria-live="polite"
@@ -261,20 +418,14 @@ export default function ResultsList({
         </p>
       )}
 
-      <div
-        ref={gridRef}
-        className={
-          "grid grid-cols-1 items-start gap-x-5 sm:grid-cols-2 " +
-          (railCollapsed ? "lg:grid-cols-3 xl:grid-cols-4" : "xl:grid-cols-3")
-        }
-        aria-live="polite"
-      >
-        {stacks.map((stack, columnIndex) => (
-          <div key={columnIndex} className="flex flex-col gap-5">
-            {stack.map((item) => (
+      <div ref={rootRef} className="flex items-start gap-5" aria-live="polite">
+        {model.stacks.map((stack, columnIndex) => (
+          <div key={columnIndex} className="flex min-w-0 flex-1 flex-col gap-5">
+            {stack.map((entry) => (
               <Card
-                key={item.id}
-                item={item}
+                key={entry.item.id}
+                item={entry.item}
+                exiting={entry.exiting}
                 onOpen={onOpen}
                 onStatus={onStatus}
                 onClaim={onClaim}
