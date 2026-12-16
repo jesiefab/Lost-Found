@@ -146,7 +146,7 @@ function Card({
         />
       )}
       {photos.length === 2 && (
-        <div className="grid aspect-video grid-cols-2 grid-rows-1 gap-1 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
+        <div className="grid aspect-video grid-cols-2 grid-rows-1 overflow-hidden rounded-[10px] border border-olive/20 bg-[#e9e9e6]">
           {photos.map((src, index) => (
             <ReportImage
               key={src}
