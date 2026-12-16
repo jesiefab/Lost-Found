@@ -483,9 +483,13 @@ export default function Board() {
           (signedIn ? "bg-red hover:bg-red-deep" : "bg-accent")
         }
       >
-        <span aria-hidden="true" className="text-base leading-none">
-          +
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/report-icon.svg"
+          alt=""
+          aria-hidden="true"
+          className="h-6 w-6 shrink-0 rounded-full object-contain"
+        />
         {signedIn ? "Report" : "sign in to report"}
       </button>
 

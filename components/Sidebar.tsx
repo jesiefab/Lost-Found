@@ -206,6 +206,7 @@ export default function Sidebar({
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenuOnExpand, setOpenMenuOnExpand] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const signIn = useCallback(() => postAuth("/api/auth/signin/google"), []);
@@ -274,6 +275,19 @@ export default function Sidebar({
     return () => document.removeEventListener("mousedown", handler);
   }, [menuOpen]);
 
+  // The account menu only fits inside the expanded sidebar. If the user opens
+  // it from the collapsed rail, show it as soon as the sidebar expands.
+  useEffect(() => {
+    if (collapsed) {
+      setMenuOpen(false);
+      return;
+    }
+    if (openMenuOnExpand) {
+      setMenuOpen(true);
+      setOpenMenuOnExpand(false);
+    }
+  }, [collapsed, openMenuOnExpand]);
+
   const activeKey: NavKey | null = pathname === "/"
     ? scope.mine && scope.kind === "found"
       ? "finds"
@@ -324,9 +338,17 @@ export default function Sidebar({
           <MenuIcon />
         </button>
         {!collapsed && (
-          <span className="truncate text-[13px] font-semibold tracking-wide text-paper">
-            Lost &amp; Found
-          </span>
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.svg"
+              alt=""
+              className="h-6 w-6 shrink-0 rounded-full object-contain"
+            />
+            <span className="truncate text-[13px] font-semibold tracking-wide text-paper">
+              Lost &amp; Found
+            </span>
+          </>
         )}
       </div>
 
@@ -459,17 +481,24 @@ export default function Sidebar({
 
             <button
               type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label="Account menu"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
+              onClick={() => {
+                if (collapsed) {
+                  setOpenMenuOnExpand(true);
+                  onToggle();
+                  return;
+                }
+                setMenuOpen((open) => !open);
+              }}
+              aria-label={collapsed ? "Expand sidebar" : "Account menu"}
+              aria-haspopup={collapsed ? undefined : "menu"}
+              aria-expanded={collapsed ? false : menuOpen}
               className="rounded-md p-1.5 text-paper/80 transition hover:bg-paper/10 hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
             >
               <GearIcon />
             </button>
           </div>
 
-          {menuOpen && (
+          {menuOpen && !collapsed && (
             <div
               role="menu"
               className="absolute bottom-full left-1 z-30 mb-2 w-44 overflow-hidden rounded-lg border border-olive/15 bg-paper p-1 text-ink/85 shadow-xl"
