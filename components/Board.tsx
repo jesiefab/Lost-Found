@@ -9,7 +9,7 @@ import {
   subscribeBoardSearch,
 } from "@/lib/boardSearch";
 import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
-import type { ItemStatus, PublicItem, SearchPayload, Suggestion } from "@/lib/dsa/types";
+import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
 import AlgorithmsPanel from "./AlgorithmsPanel";
 import type { EditValues } from "./EditItemDialog";
@@ -21,7 +21,6 @@ import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
 const DEBOUNCE_MS = 250;
-const SUGGEST_DEBOUNCE_MS = 150;
 
 type SearchResponse = SearchPayload & { store: StoreState };
 type Toast = { message: string; kind: "info" | "error" };
@@ -97,8 +96,6 @@ export default function Board() {
   const [sort, setSort] = useState(() => getBoardSearch().sort);
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [payload, setPayload] = useState<SearchResponse | null>(null);
-  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
-  const [suggestionNote, setSuggestionNote] = useState("type to see suggestions");
   const [roundTrip, setRoundTrip] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
@@ -171,25 +168,6 @@ export default function Board() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const loadSuggestions = useCallback(async (text: string) => {
-    const token = (text.split(/\s+/)[0] ?? "").toLowerCase();
-    if (token.length < 2) {
-      setSuggestions([]);
-      setSuggestionNote("type to see suggestions");
-      return;
-    }
-    try {
-      const data = (await api(`/api/suggest?prefix=${encodeURIComponent(token.slice(0, 16))}`)) as {
-        suggestions: Suggestion[];
-      };
-      setSuggestions(data.suggestions);
-      setSuggestionNote(data.suggestions.length ? "" : "no terms under that prefix");
-    } catch {
-      setSuggestions([]);
-      setSuggestionNote("suggestions unavailable");
-    }
-  }, []);
-
   const runSearch = useCallback(async () => {
     controller.current?.abort();
     if (mine && !signedIn) {
@@ -234,14 +212,6 @@ export default function Board() {
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [runSearch]);
-
-  // Suggestions follow what the user types, without waiting for the search.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      void loadSuggestions(query.trim());
-    }, SUGGEST_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [query, loadSuggestions]);
 
   useEffect(() => () => controller.current?.abort(), []);
 
@@ -418,6 +388,7 @@ export default function Board() {
         style={{ background: BOARD_BG }}
       />
 
+      {!onLanding && (
       <div className="sticky top-0 z-30">
         <div
           aria-hidden="true"
@@ -426,49 +397,10 @@ export default function Board() {
           }`}
         />
       <section className="mx-auto max-w-7xl px-4 pb-6 pt-4">
-        <SearchBar
-        scrolled={scrolled}
-          query={query}
-          onQuery={(value) => {
-            setQuery(value);
-            setActiveChip(null);
-            setBoardSearch({ query: value });
-          }}
-          kind={kind}
-          onKind={(value) => {
-            setKind(value);
-            setBoardSearch({ kind: value });
-          }}
-          category={category}
-          onCategory={(value) => {
-            setCategory(value);
-            setBoardSearch({ category: value });
-          }}
-          status={status}
-          onStatus={(value) => {
-            setStatus(value);
-            setBoardSearch({ status: value });
-          }}
-          from={from}
-          onFrom={(value) => {
-            setFrom(value);
-            setBoardSearch({ from: value });
-          }}
-          sort={sort}
-          onSort={(value) => {
-            setSort(value);
-            setBoardSearch({ sort: value });
-          }}
-          suggestions={suggestions}
-          suggestionNote={suggestionNote}
-          onPickSuggestion={(term) => {
-            setQuery(term);
-            setActiveChip(null);
-            setBoardSearch({ query: term });
-          }}
-        />
+        <SearchBar />
       </section>
       </div>
+      )}
 
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">

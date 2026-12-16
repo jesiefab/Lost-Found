@@ -1,11 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { BOARD_BG } from "@/lib/boardBackground";
-import LandingSearch from "./LandingSearch";
+import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
+import SearchBar from "./SearchBar";
 
 type Props = {
   onSearch: () => void;
 };
 
 export default function Landing({ onSearch }: Props) {
+  const [homeView, setHomeView] = useState<HomeView>(getHomeView);
+
+  useEffect(() => subscribeHomeView(setHomeView), []);
+
   return (
     <section id="landing" className="landing" aria-label="MSU-IIT Lost and Found">
       <header className="landing-top">
@@ -19,7 +27,9 @@ export default function Landing({ onSearch }: Props) {
           />
         </div>
 
-        <LandingSearch onSearchAction={onSearch} />
+        {homeView === "landing" && (
+          <SearchBar variant="landing" onSearchAction={onSearch} />
+        )}
 
         <h1 className="landing-title">
           <span className="landing-title-top">MSU - IIT’s</span>
