@@ -15,6 +15,7 @@ import SearchBar from "./SearchBar";
 import StoreBadge from "./StoreBadge";
 
 const DEBOUNCE_MS = 250;
+const SUGGEST_DEBOUNCE_MS = 150;
 
 type SearchResponse = SearchPayload & { store: StoreState };
 type Toast = { message: string; kind: "info" | "error" };
@@ -185,14 +186,13 @@ export default function Board() {
       setRoundTrip(performance.now() - started);
       setPayload(response);
       setHasLoadedOnce(true);
-      void loadSuggestions(trimmed);
     } catch (error) {
       if ((error as Error).name === "AbortError") return;
       showToast((error as Error).message, "error");
     } finally {
       if (!next.signal.aborted) setLoading(false);
     }
-  }, [query, kind, mine, signedIn, category, status, from, sort, loadSuggestions, showToast]);
+  }, [query, kind, mine, signedIn, category, status, from, sort, showToast]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -200,6 +200,14 @@ export default function Board() {
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [runSearch]);
+
+  // Suggestions follow what the user types, without waiting for the search.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void loadSuggestions(query.trim());
+    }, SUGGEST_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [query, loadSuggestions]);
 
   useEffect(() => () => controller.current?.abort(), []);
 
@@ -390,36 +398,14 @@ export default function Board() {
           onFrom={setFrom}
           sort={sort}
           onSort={setSort}
+          suggestions={suggestions}
+          suggestionNote={suggestionNote}
+          onPickSuggestion={(term) => {
+            setQuery(term);
+            setActiveChip(null);
+          }}
         />
       </section>
-
-      <div className="mx-auto max-w-7xl px-4 pt-4">
-          <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-paper/50">
-            suggestions
-          </h2>
-          <div className="flex flex-wrap items-center gap-1.5 text-sm text-paper/55">
-            {suggestions.length === 0 ? (
-              <p>{suggestionNote}</p>
-            ) : (
-              suggestions.map((suggestion) => (
-                <button
-                  key={suggestion.term}
-                  type="button"
-                  onClick={() => {
-                    setQuery(suggestion.term);
-                    setActiveChip(null);
-                  }}
-                  className="inline-flex max-w-[16rem] items-baseline gap-1.5 rounded-full border border-paper/20 bg-paper/10 px-2.5 py-1 text-[13px] text-paper/90 transition hover:border-paper/40 hover:bg-paper/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper/70"
-                >
-                  <span className="truncate">{suggestion.term}</span>
-                  <span className="font-mono text-[10px] tabular-nums text-paper/55">
-                    {suggestion.df}
-                  </span>
-                </button>
-              ))
-            )}
-          </div>
-      </div>
 
       <main className="mx-auto max-w-7xl px-4 py-4">
         <section className="min-w-0">

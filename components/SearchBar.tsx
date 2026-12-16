@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Suggestion } from "@/lib/dsa/types";
 
 type Props = {
   query: string;
   onQuery: (value: string) => void;
+  suggestions: Suggestion[];
+  suggestionNote: string;
+  onPickSuggestion: (term: string) => void;
   kind: string;
   onKind: (value: string) => void;
   category: string;
@@ -24,6 +28,9 @@ const STATUSES = ["open", "claimed", "returned"] as const;
 export default function SearchBar({
   query,
   onQuery,
+  suggestions,
+  suggestionNote,
+  onPickSuggestion,
   kind,
   onKind,
   category,
@@ -36,38 +43,115 @@ export default function SearchBar({
   onSort,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !suggestOpen) return;
     const handler = (event: MouseEvent) => {
       if (!containerRef.current?.contains(event.target as Node)) {
         setOpen(false);
+        setSuggestOpen(false);
       }
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
+  }, [open, suggestOpen]);
+
+  const showSuggestions = suggestOpen && !open && query.trim().length >= 2;
 
   return (
     <div ref={containerRef} className="relative flex flex-wrap items-center gap-2">
       <label className="sr-only" htmlFor="search">
         Search
       </label>
-      <input
-        id="search"
-        type="search"
-        autoComplete="off"
-        placeholder="payong, carved handle, cellphone…"
-        className="field w-full max-w-md"
-        value={query}
-        onChange={(event) => onQuery(event.target.value)}
-      />
+      {/* The suggestions hang off the input's own box, so they match its width
+          and not the wider row that also holds the Filters button. */}
+      <div className="relative min-w-[12rem] flex-1">
+        <input
+          id="search"
+          type="search"
+          autoComplete="off"
+          placeholder="payong, carved handle, cellphone…"
+          className="field w-full"
+          value={query}
+          onChange={(event) => {
+            onQuery(event.target.value);
+            setSuggestOpen(true);
+          }}
+          onFocus={() => setSuggestOpen(true)}
+        />
+
+        {showSuggestions && (
+          <div
+            id="suggestions-list"
+            role="listbox"
+            aria-label="Search suggestions"
+            className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-lg border border-olive/25 bg-paper py-1 shadow-lg"
+          >
+            {suggestions.length === 0 ? (
+              <p className="px-4 py-2.5 text-sm text-ink/55">
+                {suggestionNote || "no terms under that prefix"}
+              </p>
+            ) : (
+              <div className="max-h-72 overflow-y-auto">
+                {suggestions.map((suggestion) => {
+                  const typed = query.trim();
+                  const matches = suggestion.term.toLowerCase().startsWith(typed.toLowerCase());
+                  return (
+                    <button
+                      key={suggestion.term}
+                      type="button"
+                      role="option"
+                      aria-selected={false}
+                      onClick={() => {
+                        setSuggestOpen(false);
+                        onPickSuggestion(suggestion.term);
+                      }}
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-ink transition hover:bg-cream focus:bg-cream focus:outline-none"
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-ink/55"
+                      >
+                        <circle cx="9" cy="9" r="5.5" />
+                        <path d="M13.5 13.5 17 17" strokeLinecap="round" />
+                      </svg>
+                      <span className="min-w-0 flex-1 truncate">
+                        {matches ? (
+                          <>
+                            <span>{suggestion.term.slice(0, typed.length)}</span>
+                            <span className="font-bold">
+                              {suggestion.term.slice(typed.length)}
+                            </span>
+                          </>
+                        ) : (
+                          suggestion.term
+                        )}
+                      </span>
+                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink/45">
+                        {suggestion.df}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="field"
+        onClick={() => {
+          setOpen((value) => !value);
+          setSuggestOpen(false);
+        }}
+        className="field shrink-0"
         aria-expanded={open}
         aria-controls="filters-panel"
       >
