@@ -3,6 +3,7 @@
 import { createLayout, type AutoLayout } from "animejs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openItemWindow } from "@/lib/itemWindow";
+import ReportImage from "./ReportImage";
 import { getSidebarCollapsed, subscribeSidebarCollapsed } from "@/lib/sidebarState";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 
@@ -120,69 +121,78 @@ function Card({
         onOpen(item);
       }}
       className={
-        "relative cursor-pointer rounded-[10px] bg-cream p-4 shadow-[0_10px_24px_rgba(27,32,18,0.18)]" +
+        "relative cursor-pointer rounded-[10px] shadow-[0_10px_24px_rgba(27,32,18,0.18)]" +
         (exiting ? " hidden" : "")
       }
     >
+      {/* The photo runs edge to edge at the top; the text card below overlaps
+          its bottom edge and uses the full column width. */}
       {item.image_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <ReportImage
           src={item.image_url}
           alt={`Photo attached to #${item.id}`}
-          loading="lazy"
-          className="mb-3 max-h-56 w-full rounded-[6px] border border-olive/20 object-cover"
+          boxClassName="aspect-video rounded-[10px] border border-olive/20"
+          className="h-full w-full object-cover"
+          loadingClassName=""
         />
       )}
 
-      <div className="flex items-start gap-2">
-        <KindBadge kind={item.kind} />
-        <h3 className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-ink">
-          <button
-            type="button"
-            onClick={() => onOpen(item)}
-            className="text-left hover:underline"
-          >
-            {item.title}
-          </button>
-        </h3>
-        <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink/55">
-          <StatusBadge status={item.status} />
-          <span className="font-mono">#{item.id}</span>
-          <button
-            type="button"
-            onClick={() => openItemWindow(item.id)}
-            aria-label={`Open report #${item.id} in its own window`}
-            className="relative z-10 text-olive hover:text-olive-deep"
-          >
-            →
-          </button>
-        </span>
-      </div>
+      <div
+        className={
+          "relative z-10 rounded-[10px] bg-cream p-4 " +
+          (item.image_url ? "-mt-3" : "")
+        }
+      >
+        <div className="flex items-start gap-2">
+          <KindBadge kind={item.kind} />
+          <h3 className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-ink">
+            <button
+              type="button"
+              onClick={() => onOpen(item)}
+              className="text-left hover:underline"
+            >
+              {item.title}
+            </button>
+          </h3>
+          <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink/55">
+            <StatusBadge status={item.status} />
+            <span className="font-mono">#{item.id}</span>
+            <button
+              type="button"
+              onClick={() => openItemWindow(item.id)}
+              aria-label={`Open report #${item.id} in its own window`}
+              className="relative z-10 text-olive hover:text-olive-deep"
+            >
+              →
+            </button>
+          </span>
+        </div>
 
-      <p className="mt-1.5 font-serif text-[12.5px] leading-snug text-ink/60">{meta}</p>
+        <p className="mt-1.5 font-serif text-[12.5px] leading-snug text-ink/60">{meta}</p>
 
-      {item.description && (
-        <p className="mt-2 whitespace-pre-line font-serif text-[15px] leading-[1.45] text-ink/85">
-          {item.description}
-        </p>
-      )}
-
-      {item.tags.length > 0 && (
-        <p className="mt-2 font-serif text-[11.5px] uppercase tracking-[0.04em] text-ink/45">
-          {item.tags.join(" · ")}
-        </p>
-      )}
-
-      <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
-        {!item.mine && item.kind !== "lost" && (
-          <Action label="I think this is mine" onClick={() => onClaim(item)} />
+        {item.description && (
+          <p className="mt-2 whitespace-pre-line font-serif text-[15px] leading-[1.45] text-ink/85">
+            {item.description}
+          </p>
         )}
-        {item.mine && (
-          <>
-            <Action label="Returned" onClick={() => onStatus(item, "returned")} />
-            <Action label="Delete" onClick={() => onDelete(item)} danger />
-          </>
+
+        {item.tags.length > 0 && (
+          <p className="mt-2 font-serif text-[11.5px] uppercase tracking-[0.04em] text-ink/45">
+            {item.tags.join(" · ")}
+          </p>
         )}
+
+        <div className="relative z-10 mt-3 flex flex-wrap gap-1.5">
+          {!item.mine && item.kind !== "lost" && (
+            <Action label="I think this is mine" onClick={() => onClaim(item)} />
+          )}
+          {item.mine && (
+            <>
+              <Action label="Returned" onClick={() => onStatus(item, "returned")} />
+              <Action label="Delete" onClick={() => onDelete(item)} danger />
+            </>
+          )}
+        </div>
       </div>
     </article>
   );

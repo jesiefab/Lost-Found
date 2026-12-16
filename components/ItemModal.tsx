@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 import EditItemDialog, { type EditValues } from "./EditItemDialog";
 import ImageLightbox from "./ImageLightbox";
+import ReportImage from "./ReportImage";
 import { useItemComments } from "./useItemComments";
 
 type Props = {
@@ -44,11 +45,12 @@ function PhotoGallery({
         aria-label={`Open the photo of #${itemId}`}
         className="mt-3 block w-full cursor-zoom-in"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ReportImage
           src={photos[0]}
           alt={`Photo attached to #${itemId}`}
-          className="max-h-[320px] w-full rounded-lg border border-olive/20 object-cover"
+          boxClassName="rounded-lg border border-olive/20"
+          className="max-h-[320px] w-full object-cover"
+          loadingClassName="min-h-[220px]"
         />
       </button>
     );
@@ -63,11 +65,12 @@ function PhotoGallery({
             aria-label={`Open photo ${index + 1} of ${photos.length}`}
             className="block h-[104px] w-full cursor-zoom-in overflow-hidden rounded-lg border border-olive/20"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ReportImage
               src={src}
               alt={`Photo ${index + 1} of #${itemId}`}
+              boxClassName="h-full w-full"
               className="h-full w-full object-cover"
+              loadingClassName=""
             />
           </button>
         </li>
