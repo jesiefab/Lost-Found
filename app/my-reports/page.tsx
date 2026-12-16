@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 import { BOARD_BG } from "@/lib/boardBackground";
+import { askConfirm } from "@/lib/confirmDialog";
 import { openItemWindow } from "@/lib/itemWindow";
 
 type Toast = { message: string; kind: "info" | "error" };
@@ -116,7 +117,13 @@ function MyReportsContent() {
   }
 
   async function removeItem(item: PublicItem) {
-    if (!window.confirm(`Delete #${item.id} “${item.title}”?`)) return;
+    const confirmed = await askConfirm({
+      title: "Delete this report?",
+      message: "This report will be removed from the board. This cannot be undone.",
+      detail: `#${item.id} “${item.title}”`,
+      confirmLabel: "Delete report",
+    });
+    if (!confirmed) return;
     try {
       await api(`/api/items/${item.id}`, { method: "DELETE" });
       showToast(`#${item.id} deleted`);

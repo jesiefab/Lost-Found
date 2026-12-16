@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { askConfirm } from "@/lib/confirmDialog";
 
 /** One comment as `/api/items/[id]/comments` returns it. */
 export type CommentView = {
@@ -93,11 +94,16 @@ export function useItemComments(itemId: number | null) {
     }
   }, [draft, itemId, reload]);
 
-  /** Returns null when the delete was cancelled at the confirm prompt. */
+  /** Returns null when the delete was cancelled at the verification window. */
   const remove = useCallback(
     async (commentId: number): Promise<CommentResult | null> => {
       if (itemId === null) return { ok: false, error: "no report" };
-      if (typeof window !== "undefined" && !window.confirm("Delete this comment?")) return null;
+      const confirmed = await askConfirm({
+        title: "Delete this comment?",
+        message: "The comment will be removed from this report. This cannot be undone.",
+        confirmLabel: "Delete comment",
+      });
+      if (!confirmed) return null;
       try {
         const response = await fetch(`/api/items/${itemId}/comments/${commentId}`, {
           method: "DELETE",

@@ -11,6 +11,7 @@ import {
 import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
 import type { ItemStatus, PublicItem, SearchPayload } from "@/lib/dsa/types";
 import type { StoreState } from "@/lib/store/types";
+import { askConfirm } from "@/lib/confirmDialog";
 import AlgorithmsPanel from "./AlgorithmsPanel";
 import type { EditValues } from "./EditItemDialog";
 import ItemModal from "./ItemModal";
@@ -275,7 +276,13 @@ export default function Board() {
 
   const removeItem = useCallback(
     async (item: PublicItem) => {
-      if (!window.confirm(`Delete #${item.id} “${item.title}”?`)) return;
+      const confirmed = await askConfirm({
+        title: "Delete this report?",
+        message: "This report will be removed from the board. This cannot be undone.",
+        detail: `#${item.id} “${item.title}”`,
+        confirmLabel: "Delete report",
+      });
+      if (!confirmed) return;
       try {
         await api(`/api/items/${item.id}`, {
           method: "DELETE",
@@ -331,7 +338,12 @@ export default function Board() {
   );
 
   const clearSamples = useCallback(async () => {
-    if (!window.confirm("Delete all 500 sample rows? Real rows are kept.")) return;
+    const confirmed = await askConfirm({
+      title: "Delete sample rows?",
+      message: "All 500 sample rows will be removed. Real reports are kept.",
+      confirmLabel: "Delete samples",
+    });
+    if (!confirmed) return;
     try {
       const data = (await api("/api/samples", { method: "DELETE" })) as { removed: number };
       showToast(`Removed ${data.removed} sample rows`);

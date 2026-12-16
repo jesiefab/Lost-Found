@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { openItemWindow } from "@/lib/itemWindow";
 import { getHomeView, subscribeHomeView, type HomeView } from "@/lib/homeView";
+import ConfirmDialogHost from "./ConfirmDialogHost";
 import ItemWindowHost from "./ItemWindowHost";
 import MessagesWindow from "./MessagesWindow";
 import NotificationsWindow from "./NotificationsWindow";
@@ -132,6 +133,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       {/* One report window for every page, so a click never leaves the page. */}
       <ItemWindowHost />
+
+      {/* One verification window for every delete action in the app. */}
+      <ConfirmDialogHost />
     </div>
   );
 }

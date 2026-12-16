@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import ItemModal from "./ItemModal";
 import type { EditValues } from "./EditItemDialog";
+import { askConfirm } from "@/lib/confirmDialog";
 import { subscribeItemWindow } from "@/lib/itemWindow";
 import type { ItemStatus, PublicItem } from "@/lib/dsa/types";
 
@@ -135,7 +136,13 @@ export default function ItemWindowHost() {
 
   const removeItem = useCallback(
     async (target: PublicItem) => {
-      if (!window.confirm(`Delete #${target.id} “${target.title}”?`)) return;
+      const confirmed = await askConfirm({
+        title: "Delete this report?",
+        message: "This report will be removed from the board. This cannot be undone.",
+        detail: `#${target.id} “${target.title}”`,
+        confirmLabel: "Delete report",
+      });
+      if (!confirmed) return;
       try {
         await api(`/api/items/${target.id}`, { method: "DELETE" });
         setItem(null);
