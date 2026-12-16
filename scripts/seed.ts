@@ -39,7 +39,7 @@ async function main(): Promise<number> {
     const existing = await prisma.item.count({ where: { isSample: true } });
 
     if (existing === rows.length) {
-      console.log(`sample rows already present (${existing}) — nothing to do.`);
+      console.log(`sample rows already present (${existing}).`);
     } else {
       if (existing) {
         console.log(`removing ${existing} existing sample rows...`);
@@ -67,6 +67,23 @@ async function main(): Promise<number> {
         });
         console.log(`  inserted ${Math.min(start + CHUNK, rows.length)}/${rows.length}`);
       }
+    }
+
+    // Seed one placeholder photo per sample item.
+    const sampleIds = rows.map((r) => Number(r.id));
+    await prisma.itemImage.deleteMany({ where: { itemId: { in: sampleIds.map((id) => BigInt(id)) } } });
+    const imageRows = rows.map((r) => {
+      const svg = readFileSync(join(process.cwd(), "data", "sample-images", `${Number(r.id)}.svg`));
+      return {
+        itemId: BigInt(Number(r.id)),
+        position: 0,
+        mime: "image/svg+xml",
+        data: svg,
+      };
+    });
+    for (let start = 0; start < imageRows.length; start += CHUNK) {
+      await prisma.itemImage.createMany({ data: imageRows.slice(start, start + CHUNK) });
+      console.log(`  images ${Math.min(start + CHUNK, imageRows.length)}/${imageRows.length}`);
     }
 
     await prisma.$executeRawUnsafe(

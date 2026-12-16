@@ -257,6 +257,10 @@ export default function MessagesWindow({
     <dialog
       ref={dialogRef}
       onClose={handleDialogClose}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.currentTarget.close();
+      }}
       aria-labelledby="messages-window-title"
       className="m-auto w-full max-w-[800px] overflow-hidden rounded-2xl border border-olive/20 bg-paper p-0 shadow-[0_28px_70px_rgba(10,14,8,0.45)] backdrop:bg-olive-deep/25"
     >

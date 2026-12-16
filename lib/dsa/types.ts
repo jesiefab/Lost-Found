@@ -9,7 +9,7 @@
 export const KINDS = ["lost", "found"] as const;
 export type ItemKind = (typeof KINDS)[number];
 
-export const STATUSES = ["open", "claimed", "returned"] as const;
+export const STATUSES = ["open", "returned"] as const;
 export type ItemStatus = (typeof STATUSES)[number];
 
 /** One report carries at most five photos. */
@@ -322,7 +322,7 @@ export function fromRow(row: Partial<ItemRow> & { id: number | string }): Item {
     category: text(row.category) || "other",
     location: text(row.location),
     dateIso: text(row.date_iso),
-    status: (text(row.status) || "open") as ItemStatus,
+    status: (text(row.status) === "returned" ? "returned" : "open") as ItemStatus,
     reporter: text(row.reporter),
     tags: Array.isArray(tags) ? tags.map((tag) => String(tag)) : [],
     isSample: Boolean(row.is_sample),
